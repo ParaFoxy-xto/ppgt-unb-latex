@@ -256,6 +256,7 @@ Localize e altere os seguintes comandos de declaração com os seus dados:
     \end{enumerate}
 \end{itemize}
 
+\newpage
 \section{Imagens, Citações e Nomenclaturas}
 
 O template conta com atalhos e pacotes configurados para otimizar o fluxo de trabalho e garantir aderência às normas sem esforço manual:
@@ -274,7 +275,9 @@ O template conta com atalhos e pacotes configurados para otimizar o fluxo de tra
         \item Use \texttt{\textbackslash citet\{chave\}} para citações \textbf{TEXTUAIS} (citação indireta integrada). O autor faz parte da frase e apenas o ano fica entre parênteses.\\ \textit{Exemplo no código:} Segundo \texttt{\textbackslash citet\{davis2004\}}, os acidentes...\\ \textit{Resultado no PDF:} Segundo Davis (2004), os acidentes...
         \item Use \texttt{\textbackslash citep\{chave\}} para citações com \textbf{PARÊNTESES} (no fim da afirmação). O autor e o ano ficam isolados entre parênteses no final da ideia.\\ \textit{Exemplo no código:} ... na modelagem de acidentes \texttt{\textbackslash citep\{davis2004\}}.\\ \textit{Resultado no PDF:} ... na modelagem de acidentes (DAVIS, 2004).
     \end{itemize}
-    
+
+    \item \textbf{Siglas e Símbolos:} Para gerar as listas pré-textuais, declare os termos ao longo do texto usando o comando \texttt{\textbackslash nomenclature\{<símbolo ou sigla>\}\{<descrição>\}}. O template oferece os atalhos \texttt{\textbackslash simbolo} e \texttt{\textbackslash sigla}. Fique tranquilo: o motor do \LaTeX \ cuidará de organizar todas as entradas em estrita ordem alfabética de forma autônoma durante a compilação.
+
     \begin{atencao}[Localização Automática do Arquivo .bib e Como Alterar]
     O arquivo de estilo \texttt{formatacao/ppgt-unb-format.sty} detecta e inclui automaticamente o seu arquivo de referências na seguinte ordem de busca prioritária:
     \begin{enumerate}
@@ -296,7 +299,6 @@ O template conta com atalhos e pacotes configurados para otimizar o fluxo de tra
     As referências que acompanham o arquivo padrão \texttt{bibliografia/referencias.bib} são apenas exemplos didáticos incluídos para demonstrar a formatação da norma do PPGT. Quando for escrever a sua dissertação real, \textbf{você pode apagar todo o conteúdo daquele arquivo} e colar diretamente as referências exportadas do seu gerenciador (Zotero, Mendeley, etc.). Apenas lembre-se de remover ou substituir as citações de teste usadas no texto dos capítulos para não gerar avisos de chaves não encontradas.
     \end{atencao}
     
-    \item \textbf{Siglas e Símbolos:} Para gerar as listas pré-textuais, declare os termos ao longo do texto usando o comando \texttt{\textbackslash nomenclature\{<símbolo ou sigla>\}\{<descrição>\}}. O template oferece os atalhos \texttt{\textbackslash simbolo} e \texttt{\textbackslash sigla}. Fique tranquilo: o motor do \LaTeX \ cuidará de organizar todas as entradas em estrita ordem alfabética de forma autônoma durante a compilação.
 \end{itemize}
 
 \section{Onde Redigir a Dissertação: Arquivo Principal vs. Capítulos}
@@ -364,6 +366,7 @@ Ao abrir o projeto todos os dias para redigir sua pesquisa, lembre-se:
 \end{itemize}
 \end{atencao}
 
+\newpage
 \subsection{Mapeamento Completo da Estrutura de Arquivos}
 
 Para manter o código organizado e facilitar a manutenção, o texto da dissertação não é escrito diretamente no arquivo principal. O repositório está organizado de forma modular:
@@ -435,6 +438,7 @@ Para o passo a passo completo, exemplos práticos e a explicação detalhada de 
 
 Esse comando posiciona o texto alinhado à direita em formato itálico com largura proporcional de 50\% da página, com espaçamento vertical ajustado. Vale ressaltar que o manual normativo do PPGT não prevê resumo no início de capítulos (trata-se de um recurso opcional mantido por compatibilidade com a FT/UnB). Por essa razão, o comando vem comentado por padrão no arquivo \texttt{capitulos/capitulo1-introducao.tex}, podendo ser ativado caso o seu orientador aprove essa formatação.
 
+\newpage
 \section{Ambientes de Compilação: Onde escrever e compilar seu código}
 
 Assim como o Word precisa do aplicativo instalado no computador para abrir arquivos \texttt{.docx}, o código \LaTeX \ precisa de um ``motor'' (compilador) e de uma interface (editor) para ler seus arquivos \texttt{.tex} e gerar o PDF final. Existem duas abordagens principais para montar o seu ambiente de trabalho:
@@ -497,15 +501,19 @@ Você precisa de um programa desenhado para escrever código confortavelmente (q
 
 \begin{itemize}
     \item \textbf{Opção A --- Pelo Editor (VS Code / TeXstudio):} Basta abrir o arquivo \texttt{principal.tex} e acionar o comando padrão de compilação do seu editor. O arquivo \texttt{.latexmkrc} na raiz cuidará da compilação de bibliografia, índices e siglas automaticamente.
+    
     \item \textbf{Opção B --- Pelo Terminal com \texttt{latexmk}:}
 \begin{verbatim}
 latexmk -pdf principal.tex
 \end{verbatim}
+
+\newpage
     \item \textbf{Opção C --- Via \texttt{Makefile} (Linux / macOS):}
 \begin{verbatim}
 make        # Compila principal.tex e gera principal.pdf
 make clean  # Limpa arquivos temporários e auxiliares
 \end{verbatim}
+
     \item \textbf{Opção D --- Compilação Manual Sequencial (100\% sem Perl no Windows):} Veja o bloco detalhado mais abaixo.
 \end{itemize}
 
@@ -575,6 +583,7 @@ No template do PPGT, esse processo é inteiramente abstraído. O comportamento d
 Para que a ordenação alfabética seja gerada corretamente, ferramentas auxiliares como o \textit{MakeIndex} entram em ação nos bastidores. Se você estiver usando o Overleaf, isso ocorre de forma invisível. Caso compile localmente, lembre-se de que pode ser necessário compilar o documento duas vezes para que a lista reflita as últimas siglas adicionadas.
 \end{atencao}
 
+\newpage
 \section{Apêndice B: Por que não utilizar o pacote \texttt{abntex2}?}
 
 Uma das primeiras inclinações ao modernizar um documento acadêmico brasileiro é importar o pacote \texttt{abntex2} para gerenciar a formatação. Neste projeto, essa prática foi terminantemente descartada por razões arquiteturais e normativas:
@@ -591,7 +600,7 @@ Uma das propriedades mais poderosas da divisão modular via comando \texttt{\tex
 
 Conforme a sua dissertação ou tese for crescendo em volume — atingindo dezenas ou centenas de páginas com tabelas, ilustrações em alta resolução e centenas de citações bibliográficas —, a compilação completa de todo o documento pode demandar alguns segundos. Para ter uma experiência de escrita fluida, ágil e instantânea enquanto você estiver trabalhando na redação ou revisão de um capítulo específico, o \LaTeX\ oferece o mecanismo nativo do \texttt{\textbackslash includeonly}.
 
-\subsection*{Como Ativar a Compilação Seletiva}
+\subsection{Como Ativar a Compilação Seletiva}
 
 No preâmbulo do seu arquivo \texttt{principal.tex} (isto é, em qualquer linha antes do comando \texttt{\textbackslash begin\{document\}}), adicione a instrução informando o caminho do capítulo que você deseja compilar:
 
@@ -601,7 +610,7 @@ No preâmbulo do seu arquivo \texttt{principal.tex} (isto é, em qualquer linha 
 
 Ao acionar a compilação no seu editor (VS Code, TeXstudio ou Overleaf), o compilador processará e gerará o arquivo PDF contendo \textbf{exclusivamente as páginas daquele capítulo específico}, concluindo a compilação em 1 a 2 segundos.
 
-\subsection*{Por que a Numeração e as Referências Não Quebram? (A Lógica dos Arquivos \texttt{.aux})}
+\subsection{Por que a Numeração e as Referências Não Quebram? (A Lógica dos Arquivos \texttt{.aux})}
 
 Um receio comum ao compilar apenas um capítulo isolado é a possibilidade de a numeração de páginas, figuras, tabelas e citações ficar errada (como se o capítulo começasse na página 1). No \LaTeX, isso \textbf{não acontece}:
 
@@ -618,7 +627,7 @@ Um receio comum ao compilar apenas um capítulo isolado é a possibilidade de a 
 
 O resultado é um PDF enxuto e ultrarrápido de gerar, com toda a fidelidade matemática e integridade da sua dissertação intactas.
 
-\subsection*{Compilando Múltiplos Capítulos em Conjunto}
+\subsection{Compilando Múltiplos Capítulos em Conjunto}
 
 Caso você queira compilar mais de um capítulo simultaneamente (por exemplo, a metodologia e os resultados para analisar o encadeamento dos tópicos), basta listar os caminhos separados por vírgula (podendo quebrá-los em linhas para evitar que o código ultrapasse a margem da página):
 
@@ -629,7 +638,7 @@ Caso você queira compilar mais de um capítulo simultaneamente (por exemplo, a 
 }
 \end{verbatim}
 
-\subsection*{Como Voltar à Compilação Completa da Dissertação}
+\subsection{Como Voltar à Compilação Completa da Dissertação}
 
 Quando você terminar a sessão de escrita do dia ou quiser gerar o documento completo para envio ao orientador ou depósito na secretaria, você não precisa apagar a linha: basta desativá-la inserindo o caractere de comentário \texttt{\%} no início:
 
@@ -647,7 +656,7 @@ Ao recompilar, o \LaTeX\ voltará a processar integralmente todos os elementos p
     \item \textbf{Adequação às Normas PPGT, Migração para Biber e Documentação (2026):} \href{https://github.com/zaymuel}{Samuel Seixas Martin}.
 \end{itemize}
 
-\subsection*{Licença}
+\subsection{Licença}
 Este trabalho está licenciado sob a licença \textbf{Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)}. É permitido copiar, redistribuir, remixar, transformar e criar a partir deste material em qualquer suporte ou formato, exclusivamente para \textbf{fins não comerciais}, desde que seja atribuído o devido crédito ao(s) autor(es) original(is) e indicado se foram feitas alterações. Consulte os termos completos em: \url{https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br}.
 
 
