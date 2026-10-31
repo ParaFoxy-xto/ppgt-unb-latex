@@ -241,7 +241,7 @@ Localize e altere os seguintes comandos de declaração com os seus dados:
 
 \begin{itemize}
     \item \textbf{Título do Trabalho:} Utilize \texttt{\textbackslash title\{Seu Título Aqui\}}. Se houver subtítulo, a norma exige que seja separado do título principal por dois pontos (:). \textbf{Aviso crítico de geometria:} O título \textbf{não deve ultrapassar 5 linhas} para não comprometer o alinhamento da caixa geométrica azul da capa (caso precise forçar quebras de linha manuais, utilize \texttt{\textbackslash\textbackslash}).
-    \item \textbf{Nome e Contato do Autor:} A lógica de partículas e Ficha Catalográfica exige que o nome seja dividido em \texttt{\textbackslash ultimosobrenomeautor\{...\}} e \texttt{\textbackslash prenomesautor\{...\}}. Preencha também \texttt{\textbackslash autoremail\{...\}} e \texttt{\textbackslash autorendereco\{...\}}.
+    \item \textbf{Nome e Contato do Autor:} A lógica de partículas e Ficha Catalográfica exige que o nome seja dividido em \texttt{\textbackslash ultimosobrenomeautor\{...\}} e \texttt{\textbackslash prenomesautor\{...\}}. Preencha também \texttt{\textbackslash autoreemail\{...\}} e \texttt{\textbackslash autorendereco\{...\}}.
     \item \textbf{Código Cutter da BCE:} Acesse \url{https://ficha.bce.unb.br/ficha/}, gere sua ficha catalográfica na Biblioteca Central (BCE/UnB) e preencha o código fornecido no comando \\ \texttt{\textbackslash codigocutter\{XXXXX\}}.
     \item \textbf{Palavras-chave:} Declare os termos indexadores individualmente usando os comandos \\ \texttt{\textbackslash palavrachavei\{...\}} até \texttt{\textbackslash palavrachavevi\{...\}}.
     \item \textbf{Orientador, Coorientador e Banca Examinadora:} Preencha os dados do orientador (nome direto em \texttt{\textbackslash orientadorficha\{...\}} para a folha de rosto, invertido em \\ \texttt{\textbackslash orientadorfichainverso\{Sobrenome, Nome\}} para a ficha catalográfica e formato completo da banca em \texttt{\textbackslash membrodabancai\{...\}}). Caso haja coorientador, basta descomentar o bloco de 4 linhas correspondente (ele é opcional e vem comentado por padrão). Os demais examinadores são configurados em \texttt{\textbackslash membrodabancaii} e \texttt{\textbackslash membrodabancaiii}.
@@ -299,7 +299,72 @@ O template conta com atalhos e pacotes configurados para otimizar o fluxo de tra
     \item \textbf{Siglas e Símbolos:} Para gerar as listas pré-textuais, declare os termos ao longo do texto usando o comando \texttt{\textbackslash nomenclature\{<símbolo ou sigla>\}\{<descrição>\}}. O template oferece os atalhos \texttt{\textbackslash simbolo} e \texttt{\textbackslash sigla}. Fique tranquilo: o motor do \LaTeX \ cuidará de organizar todas as entradas em estrita ordem alfabética de forma autônoma durante a compilação.
 \end{itemize}
 
-\section{Estrutura do Projeto e Inclusão de Capítulos}
+\section{Onde Redigir a Dissertação: Arquivo Principal vs. Capítulos}
+
+Uma das principais dúvidas de quem está iniciando no \LaTeX\ ou migrando de trabalhos menores é: \textit{``Onde eu devo digitar o texto da minha dissertação?''}.
+
+\subsection{A Superação do Paradigma do Arquivo Único}
+
+Na maioria dos tutoriais básicos de \LaTeX, bem como na redação de artigos curtos para conferências, relatórios de estágio ou trabalhos de disciplinas (geralmente estruturados com a classe \\ \texttt{\textbackslash documentclass\{article\}}), os usuários são apresentados quase que exclusivamente ao \textbf{paradigma de arquivo único}. Nesse modelo:
+\begin{itemize}
+    \item Existe apenas um único arquivo \texttt{.tex} isolado (por exemplo, \texttt{artigo.tex});
+    \item O autor declara o preâmbulo com pacotes, abre o ambiente com \texttt{\textbackslash begin\{document\}} e digita todo o texto corrido do início ao fim até o \texttt{\textbackslash end\{document\}}.
+\end{itemize}
+
+Para documentos breves de 5 a 15 páginas, o paradigma de arquivo único é perfeitamente funcional. No entanto, quando entramos na escala de uma \textbf{Dissertação de Mestrado ou Tese de Doutorado}, trabalhos que facilmente atingem 100 páginas, com dezenas de tabelas, figuras, centenas de equações matemáticas e ampla bibliografia, a tentativa de concentrar tudo em um único arquivo conduz a um colapso de produtividade:
+\begin{itemize}
+    \item \textbf{Carga Cognitiva e Perda de Foco:} Ter que navegar e rolar uma barra de rolagem de mais de 10.000 linhas de código para encontrar o parágrafo da metodologia que você precisa revisar gera cansaço mental e dispersão.
+    \item \textbf{Degradação de Desempenho no Editor:} Editores de código como o VS Code e plataformas na nuvem como o Overleaf sofrem lentidão perceptível (travamentos no autocompletar de comandos e atraso no cursor) ao manipular arquivos textuais excessivamente volumosos.
+    \item \textbf{Depuração Penosa de Erros de Sintaxe:} Um erro pontual de digitação (como uma chave \texttt{\{} esquecida aberta ou um símbolo de porcentagem \texttt{\%} desatento) dentro de um arquivo monolítico de milhares de linhas transforma a depuração em um pesadelo investigativo.
+    \item \textbf{Conflitos Inviáveis de Colaboração (Git e Overleaf):} Caso seu orientador ou coautor faça anotações na introdução enquanto você trabalha nos resultados, manter todo o texto no mesmo arquivo causará conflitos de mesclagem (\textit{merge conflicts}) constantes e difíceis de solucionar.
+\end{itemize}
+
+Por esses motivos, documentos acadêmicos de grande porte no \LaTeX\ utilizam rigorosamente uma \textbf{arquitetura modular}.
+
+\subsection{A Divisão Estrita de Responsabilidades}
+
+O projeto foi meticulosamente dividido para que cada arquivo tenha uma responsabilidade única e bem definida. Compreender essa divisão é essencial para manter seu trabalho saudável:
+
+\begin{enumerate}
+    \item \textbf{O Arquivo Principal (\texttt{principal.tex}) — O Maestro / Orquestrador:}
+    \begin{itemize}
+        \item Atua estritamente como a espinha dorsal e orquestrador de todo o documento;
+        \item Contém a declaração da classe do documento (\texttt{\textbackslash documentclass[12pt, openright, twoside, a4paper]\{report\}}), o carregamento do pacote de regras do PPGT \\ (\texttt{formatacao/ppgt-unb-format.sty}) e as variáveis institucionais (título, autor, orientador, banca examinadora, data da defesa e metadados da Ficha Catalográfica);
+        \item Inicia o ambiente principal (\texttt{\textbackslash begin\{document\}}), renderiza as capas, os termos formais e gera automaticamente as listas pré-textuais (Sumário, Tabelas, Figuras, Símbolos e Quadros);
+        \item \textbf{O que você NÃO deve fazer:} \textbf{Jamais escreva os parágrafos da sua dissertação no \texttt{principal.tex}.} O arquivo principal não contém o texto corrido da sua pesquisa; ele apenas ``chama'' os capítulos na sequência desejada através dos comandos \texttt{\textbackslash include\{...\}}.
+    \end{itemize}
+
+    \item \textbf{A Pasta de Capítulos (\texttt{capitulos/}) — Onde a Dissertação é Realmente Escrita:}
+    \begin{itemize}
+        \item \textbf{É exclusivamente aqui que você redige o conteúdo da sua pesquisa.}
+        \item Cada capítulo do seu trabalho é um arquivo autônomo e isolado:
+        \begin{itemize}
+            \item \texttt{capitulo1-introducao.tex}: Contextualização, delimitação do problema, hipóteses e objetivos;
+            \item \texttt{capitulo2-revisao.tex}: Revisão da literatura e fundamentação teórica;
+            \item \texttt{capitulo3-materiais-metodos.tex}: Metodologia, coleta de dados, formulações e modelos matemáticos;
+            \item \texttt{capitulo4-resultados-analise.tex}: Experimentos, gráficos, quadros, tabelas e discussão dos dados;
+            \item \texttt{capitulo5-conclusao.tex}: Conclusões gerais e recomendações para trabalhos futuros;
+            \item \texttt{zz-apendices.tex} e \texttt{zz-anexos.tex}: Materiais complementares e autorizações.
+        \end{itemize}
+        \item \textbf{Anatomia dos Arquivos de Capítulos:} Repare com atenção que os arquivos dentro de \texttt{capitulos/} \textbf{não possuem preâmbulo, não possuem comando \texttt{\textbackslash documentclass} e não possuem \texttt{\textbackslash begin\{document\}} nem \texttt{\textbackslash end\{document\}}}. Eles começam diretamente com o comando de nível de capítulo (ex: \texttt{\textbackslash chapter\{INTRODUÇÃO\}}) e seguem direto com o texto corrido, seções (\texttt{\textbackslash section}), subseções (\texttt{\textbackslash subsection}), equações e figuras.
+    \end{itemize}
+
+    \item \textbf{A Pasta Pré-Textual (\texttt{capitulos-pretextuais/}):}
+    \begin{itemize}
+        \item Isola os textos personalizáveis que precedem a introdução: \texttt{00-declaracao\_iag.tex} (declaração obrigatória de uso de Inteligência Artificial Generativa), \\ \texttt{00-dedicatoria.tex}, \texttt{00-agradecimentos.tex}, \texttt{00-resumo.tex}, \\ \texttt{00-abstract.tex} e \texttt{00-resumoestendido.tex} (resumo de 2 a 5 páginas em português exigido quando a dissertação é redigida em inglês).
+    \end{itemize}
+\end{enumerate}
+
+\begin{atencao}[Regra de Ouro: Onde Escrever e Onde Não Escrever]
+Ao abrir o projeto todos os dias para redigir sua pesquisa, lembre-se:
+
+\begin{itemize}
+    \item \textbf{NÃO escreva no \texttt{principal.tex}.} Ele é apenas o maestro que orquestra a montagem do PDF.
+    \item \textbf{ESCREVA nos arquivos da pasta \texttt{capitulos/}.} É lá que sua introdução, fundamentação, metodologia, resultados e conclusões tomam forma de maneira organizada e limpa.
+\end{itemize}
+\end{atencao}
+
+\subsection{Mapeamento Completo da Estrutura de Arquivos}
 
 Para manter o código organizado e facilitar a manutenção, o texto da dissertação não é escrito diretamente no arquivo principal. O repositório está organizado de forma modular:
 
@@ -328,6 +393,8 @@ Para manter o código organizado e facilitar a manutenção, o texto da disserta
     \item \texttt{imagens/}: Diretório reservado para figuras e gráficos (\textbf{crie esta pasta na raiz do projeto} quando for inserir imagens).
 \end{itemize}
 
+\subsection{Como Adicionar, Renomear ou Reordenar Capítulos}
+
 No meio do arquivo \texttt{principal.tex}, você encontrará o bloco responsável por unir os capítulos textuais:
 
 \begin{verbatim}
@@ -349,6 +416,12 @@ Se você precisar alterar o nome de um capítulo, ou adicionar um capítulo inte
     
     \item Atualize o bloco de comandos \texttt{\textbackslash include\{...\}} no \texttt{principal.tex} para refletir o nome exato do novo arquivo, inserindo-o na ordem lógica desejada.
 \end{enumerate}
+
+\subsection{Compilação Seletiva Ultra-Rápida (\texttt{\textbackslash includeonly})}
+
+Conforme sua dissertação for crescendo em volume, o comando \texttt{\textbackslash include} permite acelerar a compilação gerando apenas o capítulo em que você está trabalhando naquele momento, sem perder a numeração de páginas ou referências do restante do documento.
+
+Para o passo a passo completo, exemplos práticos e a explicação detalhada de como os arquivos auxiliares (\texttt{.aux}) mantêm a integridade do trabalho, consulte o \textbf{\hyperref[apendice:includeonly]{Apêndice C: Compilação Seletiva Ultra-Rápida (\texttt{\textbackslash includeonly})}}.
 
 \subsection{Resumo ou Epígrafe do Capítulo (\texttt{\textbackslash resumodocapitulo})}
 
@@ -510,6 +583,61 @@ Uma das primeiras inclinações ao modernizar um documento acadêmico brasileiro
     \item \textbf{Divergência Normativa Explícita:} O manual de referências do programa é taxativo ao afirmar que estas normas não seguem o padrão definido pela Associação Brasileira de Normas Técnicas (ABNT). A simples inclusão do \texttt{abntex2} envenenaria o documento com padrões estruturais proibidos pela secretaria do programa, que exige formatações singulares como a ausência de ponto final após o ano e recuo de 1,25 cm nas referências.
     \item \textbf{Legado e Controle de Código:} Mesmo se adotássemos o \texttt{abntex2}, teríamos que modificar profundamente o seu comportamento padrão para forçar o enquadramento nas regras do PPGT. Alterar o núcleo de um pacote externo é tecnicamente custoso e extremamente frágil, pois qualquer atualização futura do \texttt{abntex2} poderia sobrescrever nossas customizações e quebrar a formatação da noite para o dia. Manter nossa própria camada de estilo \\ (\texttt{formatacao/ppgt-unb-format.sty} com BibLaTeX e Biber) isola o documento dessas instabilidades e garante controle total sobre regras críticas.
 \end{itemize}
+
+\section{Apêndice C: Compilação Seletiva Ultra-Rápida (\texttt{\textbackslash includeonly})}
+\label{apendice:includeonly}
+
+Uma das propriedades mais poderosas da divisão modular via comando \texttt{\textbackslash include} (em vez do comando simples \texttt{\textbackslash input}) é o suporte nativo à \textbf{compilação seletiva} através do comando \texttt{\textbackslash includeonly}.
+
+Conforme a sua dissertação ou tese for crescendo em volume — atingindo dezenas ou centenas de páginas com tabelas, ilustrações em alta resolução e centenas de citações bibliográficas —, a compilação completa de todo o documento pode demandar alguns segundos. Para ter uma experiência de escrita fluida, ágil e instantânea enquanto você estiver trabalhando na redação ou revisão de um capítulo específico, o \LaTeX\ oferece o mecanismo nativo do \texttt{\textbackslash includeonly}.
+
+\subsection*{Como Ativar a Compilação Seletiva}
+
+No preâmbulo do seu arquivo \texttt{principal.tex} (isto é, em qualquer linha antes do comando \texttt{\textbackslash begin\{document\}}), adicione a instrução informando o caminho do capítulo que você deseja compilar:
+
+\begin{verbatim}
+\includeonly{capitulos/capitulo3-materiais-metodos}
+\end{verbatim}
+
+Ao acionar a compilação no seu editor (VS Code, TeXstudio ou Overleaf), o compilador processará e gerará o arquivo PDF contendo \textbf{exclusivamente as páginas daquele capítulo específico}, concluindo a compilação em 1 a 2 segundos.
+
+\subsection*{Por que a Numeração e as Referências Não Quebram? (A Lógica dos Arquivos \texttt{.aux})}
+
+Um receio comum ao compilar apenas um capítulo isolado é a possibilidade de a numeração de páginas, figuras, tabelas e citações ficar errada (como se o capítulo começasse na página 1). No \LaTeX, isso \textbf{não acontece}:
+
+\begin{itemize}
+    \item Ao utilizar o comando \texttt{\textbackslash include\{capitulos/...\}}, o \LaTeX\ gera nos bastidores um arquivo auxiliar individual (\texttt{.aux}) para cada capítulo do projeto (por exemplo, \texttt{capitulo1-introducao.aux}, \texttt{capitulo2-revisao.aux}, etc.);
+    \item Quando o comando \texttt{\textbackslash includeonly\{capitulos/capitulo3-materiais-metodos\}} está ativo, o compilador pula a renderização visual dos capítulos 1 e 2, mas \textbf{lê os arquivos \texttt{.aux} pré-compilados desses capítulos anteriores};
+    \item Com isso, o motor do \LaTeX\ preserva com exatidão matemática:
+    \begin{itemize}
+        \item O número exato da última página do capítulo anterior (iniciando o Capítulo 3 na página correta);
+        \item As numerações sequenciais de equações, tabelas e figuras anteriores;
+        \item Todas as referências cruzadas (\texttt{\textbackslash autoref}) e citações bibliográficas (\texttt{\textbackslash citet} e \texttt{\textbackslash citep}) já mapeadas no trabalho.
+    \end{itemize}
+\end{itemize}
+
+O resultado é um PDF enxuto e ultrarrápido de gerar, com toda a fidelidade matemática e integridade da sua dissertação intactas.
+
+\subsection*{Compilando Múltiplos Capítulos em Conjunto}
+
+Caso você queira compilar mais de um capítulo simultaneamente (por exemplo, a metodologia e os resultados para analisar o encadeamento dos tópicos), basta listar os caminhos separados por vírgula (podendo quebrá-los em linhas para evitar que o código ultrapasse a margem da página):
+
+\begin{verbatim}
+\includeonly{
+  capitulos/capitulo3-materiais-metodos,
+  capitulos/capitulo4-resultados-analise
+}
+\end{verbatim}
+
+\subsection*{Como Voltar à Compilação Completa da Dissertação}
+
+Quando você terminar a sessão de escrita do dia ou quiser gerar o documento completo para envio ao orientador ou depósito na secretaria, você não precisa apagar a linha: basta desativá-la inserindo o caractere de comentário \texttt{\%} no início:
+
+\begin{verbatim}
+%\includeonly{capitulos/capitulo3-materiais-metodos}
+\end{verbatim}
+
+Ao recompilar, o \LaTeX\ voltará a processar integralmente todos os elementos pré-textuais, capítulos, apêndices e a lista final de referências bibliográficas.
 
 \section{Autoria, Histórico e Licença}
 

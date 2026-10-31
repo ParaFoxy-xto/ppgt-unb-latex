@@ -149,7 +149,40 @@ O repositório está organizado de forma modular para manter a raiz limpa:
 
 ---
 
-## 6. Configuração Inicial dos Metadados
+## 6. Onde Redigir a Dissertação: Arquivo Principal vs. Capítulos
+
+Ao contrário de documentos acadêmicos menores (como artigos de conferência, relatórios curtos ou tarefas de disciplina), que costumam seguir o **paradigma de arquivo único** (onde todo o preâmbulo, pacotes e texto ficam concentrados em um único arquivo `.tex`), uma dissertação de mestrado ou tese de doutorado é um trabalho extenso que adota uma **arquitetura modular**.
+
+> [!IMPORTANT]
+> **Você NÃO deve redigir o texto da sua dissertação dentro de `principal.tex`!**  
+> Todo o corpo da sua pesquisa (parágrafos, seções, equações, tabelas e figuras) deve ser escrito exclusivamente dentro dos respectivos arquivos na pasta **`capitulos/`**.
+
+### Divisão de Responsabilidades
+
+1. **Arquivo Principal (`principal.tex`) — O Orquestrador / Maestro:**
+   - Atua exclusivamente como o "esqueleto" e maestro do trabalho.
+   - Contém a declaração da classe do documento, importação dos pacotes de estilo (`formatacao/ppgt-unb-format.sty`) e configuração dos metadados institucionais (título, autor, orientador, banca examinadora e data da defesa).
+   - Não contém o texto corrido da dissertação. Ele apenas organiza a sequência estrutural e "chama" os arquivos de capítulos na ordem correta através do comando `\include{capitulos/...}`.
+2. **Pasta de Capítulos (`capitulos/`) — Onde a Pesquisa é Escrita:**
+   - É aqui que você passa a maior parte do seu tempo de escrita.
+   - Cada capítulo é um arquivo `.tex` dedicado (`capitulo1-introducao.tex`, `capitulo2-revisao.tex`, `capitulo3-materiais-metodos.tex`, `capitulo4-resultados-analise.tex`, `capitulo5-conclusao.tex`, além de apêndices e anexos).
+   - **Atenção:** Os arquivos de capítulos **não** possuem `\documentclass`, preâmbulo ou `\begin{document}`. Eles começam diretamente com o comando de título do capítulo (ex.: `\chapter{INTRODUÇÃO}`) e fluem com o texto corrido, seções (`\section`), subseções (`\subsection`) e figuras.
+3. **Pasta Pré-Textual (`capitulos-pretextuais/`):**
+   - Arquivos dedicados para redigir a Dedicatória, Agradecimentos, Resumo em Português, Abstract em Inglês, Resumo Estendido e a Declaração de Uso de IAG.
+
+### Dica de Produtividade: Compilação Rápida com `\includeonly`
+
+Ao trabalhar intensamente em um capítulo específico (por exemplo, `capitulos/capitulo3-materiais-metodos.tex`), você pode acelerar a compilação adicionando no preâmbulo de `principal.tex` (antes de `\begin{document}`):
+
+```latex
+\includeonly{capitulos/capitulo3-materiais-metodos}
+```
+
+O $\LaTeX$ compilará apenas esse capítulo em 1 a 2 segundos, mantendo a numeração das páginas, das tabelas e as referências cruzadas de todo o restante do trabalho perfeitamente preservadas. Para voltar a compilar a dissertação inteira, basta comentar essa linha.
+
+---
+
+## 7. Configuração Inicial dos Metadados
 
 No preâmbulo de `principal.tex`, preencha as variáveis institucionais:
 
@@ -174,7 +207,7 @@ No preâmbulo de `principal.tex`, preencha as variáveis institucionais:
 
 ---
 
-## 7. Citações e Referências
+## 8. Citações e Referências
 
 O template adota o sistema **Autor-Data** configurado em conformidade com as exigências do PPGT:
 
@@ -188,13 +221,13 @@ Para mais informações, consulte o guia completo no arquivo `manual-usuario.tex
 
 ---
 
-## 8. Autoria
+## 9. Autoria
 
 - **Autor original da base FT-UnB**: [Prof. D.Sc. Geovany Araújo Borges (UnB)](https://lara.unb.br/~gaborges/).
 - **Colaboradores históricos**: Nathalie Pinheiro, André Calmon, Renan Utida, [Manoel Campos da Silva Filho](https://github.com/manoelcampos), Gabriel Amaro Baxto.
 - **Adequação às Normas PPGT, Migração para Biber e Documentação (2026)**: [Samuel Seixas Martin](https://github.com/zaymuel).
 
-## 9. Licença e Direitos de Uso
+## 10. Licença e Direitos de Uso
 
 Este projeto está licenciado sob a **[Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br)**.
 
