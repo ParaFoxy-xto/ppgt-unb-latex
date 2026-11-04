@@ -55,8 +55,14 @@
 \usepackage{caption}            % configura legenda 
     \captionsetup{font=small}	% tamanho da fonte 10pt
 \usepackage{footmisc}           % precisa ir antes de hyperref, senao referencias a rodapes quebram
-\usepackage{hyperref}
-% \usepackage[colorlinks=true]{hyperref}
+\usepackage{amsmath}
+\usepackage[
+  colorlinks=true,
+  linkcolor=Black,
+  % citecolor=NavyBlue,
+  urlcolor=NavyBlue,
+  breaklinks=true
+]{hyperref}
 
 
 % \usepackage{enotez}      % <-- instead of \usepackage{endnotes}
@@ -127,7 +133,7 @@
 
 \section{Introdução: A Transição do Microsoft Word}
 
-\lettrine{O}{} objetivo primário desta base de código é eliminar a dependência de editores visuais como o Microsoft Word. O Programa de Pós-Graduação em Transportes (PPGT) do Departamento de Engenharia Civil e Ambiental da Faculdade de Tecnologia (FT) da Universidade de Brasília (UnB) possui diretrizes tipográficas rigorosas que frequentemente sofrem desconfiguração acidental em processadores de texto convencionais. O \LaTeX \ retira do autor a carga mental de microgerenciar a formatação página por página, permitindo foco total na pesquisa, na matemática e na qualidade do texto.
+\lettrine{O}{} objetivo primário deste \textit{template} é eliminar a dependência de editores visuais como o Microsoft Word. O Programa de Pós-Graduação em Transportes (PPGT) do Departamento de Engenharia Civil e Ambiental da Faculdade de Tecnologia (FT) da Universidade de Brasília (UnB) possui diretrizes tipográficas rigorosas que frequentemente sofrem desconfiguração acidental em processadores de texto convencionais. O \LaTeX \ retira do autor a carga mental de microgerenciar a formatação página por página, permitindo foco total na pesquisa, na matemática e na qualidade do texto.
 
 \subsection{Quando o Orientador Exigir Arquivo Word (.docx): A Conversão Direta}
 
@@ -144,6 +150,7 @@ Existe um método nativo, simples e de altíssima fidelidade que preserva integr
 
 Dessa forma, você pode manter seu fluxo de trabalho profissional e rigoroso no \LaTeX, gerando uma cópia em \texttt{.docx} apenas quando estritamente requisitado por terceiros.
 
+\newpage
 \section{Principais Dificuldades na Adaptação}
 
 A migração de um processador de texto visual para um sistema de preparação de documentos algorítmico impõe desafios iniciais notórios:
@@ -197,35 +204,65 @@ Para os iniciantes na linguagem \LaTeX \, alguns comandos fundamentais substitue
     Atenção ao rigor do PPGT: o manual especifica que palavras que se desejam dar destaque devem ser escritas entre aspas duplas ou com as iniciais em maiúsculo, e não com o negrito, que é reservado estritamente para títulos de seções, numeração de ilustrações e elementos estruturais.
     \end{atencao}
 
-    \item \textbf{Listas Não Ordenadas (\texttt{itemize}):} Cria listas com marcadores (bullet points). Utiliza-se o ambiente \texttt{\textbackslash begin\{itemize\}} e \texttt{\textbackslash end\{itemize\}}, declarando cada nova linha interna com o comando \texttt{\textbackslash item}.
-    \item \textbf{Listas Numeradas (\texttt{enumerate}):} Cria listas sequenciais e numeradas automaticamente. O funcionamento lógico é idêntico ao ambiente de marcadores, bastando usar \texttt{\textbackslash begin\{enumerate\}} e \texttt{\textbackslash end\{enumerate\}}.
-    \item \textbf{Aspas Duplas (\texttt{``...''}):} O caractere de aspas retas do teclado (\verb|"|) não funciona corretamente no LaTeX. Para criar aspas duplas tipograficamente exatas, utilize duas crases juntas para abrir (\verb|``|) e dois apóstrofos simples para fechar (\verb|''|).
-    \item \textbf{Aspas Simples (\texttt{`...'}):} Para criar aspas simples tipograficamente corretas, utilize uma crase (\verb|`|) para abrir e um apóstrofo simples (\verb|'|) para fechar. O manual do PPGT recomenda o uso de aspas simples para citações dentro de citações, mantendo a consistência tipográfica.
-    \item \textbf{Parágrafos e Quebras de Linha:} O \LaTeX \ separa drasticamente a forma como você digita da forma como o documento é impresso. No Word, apertar a tecla \texttt{Enter} quebra a linha imediatamente, mas se você fizer o mesmo no \LaTeX, você será solenemente ignorado e o texto continuará fluindo no mesmo parágrafo no PDF, porque uma única quebra de linha no código-fonte é para critérios de organização do código e não para espaçamento visual no documento final.
+    \newpage
+    \item \textbf{Listas de Itens e Numerações (\texttt{itemize} e \texttt{enumerate}):} O \LaTeX\ estrutura listas com alinhamento e recuo visual padronizados, dividindo-as em dois ambientes principais:
+    \begin{itemize}
+        \item \textbf{Listas Não Ordenadas (\texttt{itemize}):} Cria listas com marcadores (\textit{bullet points}). Envolve-se o bloco com \texttt{\textbackslash begin\{itemize\}} e \texttt{\textbackslash end\{itemize\}}, declarando cada item com \texttt{\textbackslash item}.
+        \item \textbf{Listas Numeradas (\texttt{enumerate}):} Cria sequências numeradas automaticamente (1, 2, 3...). O funcionamento lógico é idêntico, bastando envolver os itens com \\ \texttt{\textbackslash begin\{enumerate\}} e \texttt{\textbackslash end\{enumerate\}}.
+    \end{itemize}
 
-    Para iniciar um novo parágrafo e garantir que o espaçamento entre parágrafos seja aplicado corretamente (conforme exigido pelas normas do PPGT), é estritamente necessário \textbf{deixar uma linha em branco no código} (ou seja, apertar \texttt{Enter} duas vezes). Cada bloco de texto separado por uma linha em branco no código será interpretado como um novo parágrafo autônomo.
+    \item \textbf{Aspas (Duplas e Simples):} O caractere de aspas retas do teclado (\verb|"|) não deve ser usado no \LaTeX, pois gera aspas verticais de máquina de escrever sem curvatura de abertura e fechamento:
+    \begin{itemize}
+        \item \textbf{Aspas Duplas (\texttt{``...''}):} Utilize duas crases consecutivas para abrir (\verb|``|) e dois apóstrofos simples para fechar (\verb|''|).
+        \item \textbf{Aspas Simples (\texttt{`...'}):} Utilize uma única crase para abrir (\verb|`|) e um apóstrofo simples para fechar (\verb|'|). O manual do PPGT prescreve o uso de aspas simples para citações contidas no interior de outra citação (citação de segunda mão).
+    \end{itemize}
+    \item \textbf{Parágrafos e Quebras de Linha:} O \LaTeX\ opera sob uma lógica estritamente semântica: uma quebra de linha simples (\texttt{Enter}) no código-fonte é interpretada apenas como um espaço entre palavras, permitindo organizar o código livremente sem afetar a mancha de texto final. Para iniciar um \textbf{novo parágrafo} com o recuo e espaçamento normativos do PPGT, basta \textbf{deixar uma linha em branco no código} (ou seja, pressionar \texttt{Enter} duas vezes).
 
     \begin{atencao}[A Ilusão do Espaçamento e a Quebra Forçada]
-    A transição do Word geralmente traz dois vícios de formatação que quebram o documento no LaTeX:
-
-    \textbf{1. Apertar Enter várias vezes para criar espaço:} No Word, se você apertar \texttt{Enter} dez vezes, criará um buraco enorme na página. No LaTeX, não importa se você deixou uma ou vinte linhas em branco no código; o compilador entenderá apenas que um novo parágrafo começou e aplicará exatamente o mesmo espaçamento padrão da norma. O motor tipográfico ignora espaços vazios redundantes.
-
-    \textbf{2. O uso indevido do \texttt{\textbackslash\textbackslash}:} Evite usar duas barras invertidas (\texttt{\textbackslash\textbackslash}) no meio de um texto corrido. Elas forçam uma quebra de linha bruta, jogando o texto para baixo sem o espaçamento semântico do novo parágrafo. O comando \texttt{\textbackslash\textbackslash} não significa ``novo parágrafo'', mas sim ``corte esta linha aqui'', devendo ser reservado para tabelas ou equações matemáticas.
-
-    \vspace{0.3cm}
-    \textbf{O QUE FAZER ENTÃO?} \\
-    Se você realmente precisar manipular o espaço vertical de forma manual, utilize os comandos estruturais corretos:
+    Dois hábitos comuns herdados de processadores como o Word devem ser evitados:
     \begin{itemize}
-        \item \textbf{Para pular de página:} Use \texttt{\textbackslash newpage} ou \texttt{\textbackslash clearpage}. (Vale lembrar que o comando \texttt{\textbackslash chapter} já inicia uma nova página automaticamente).
-        \item \textbf{Para adicionar um espaço específico:} Use \texttt{\textbackslash vspace\{2cm\}} para forçar exatamente 2 centímetros de espaço vertical entre dois elementos.
-        \item \textbf{Para empurrar texto para o rodapé:} Use \texttt{\textbackslash vfill}. Esse comando funciona como uma ``mola'', preenchendo todo o espaço vazio disponível e empurrando o conteúdo seguinte para a margem inferior da página.
+        \item \textbf{1. Apertar Enter várias vezes para criar espaço:} No Word, se você apertar \texttt{Enter} dez vezes, criará um buraco enorme na página. No LaTeX, não importa se você deixou uma ou vinte linhas em branco no código; o compilador entenderá apenas que um novo parágrafo começou e aplicará exatamente o mesmo espaçamento padrão da norma. O motor tipográfico ignora espaços vazios redundantes.
+        \item \textbf{2. O uso indevido de \texttt{\textbackslash\textbackslash}:} Jamais use duas barras invertidas (\texttt{\textbackslash\textbackslash}) para separar parágrafos no texto corrido. O comando apenas corta a linha bruscamente sem gerar o espaçamento semântico de um parágrafo (reserve-o estritamente para tabelas, equações e quebras manuais de títulos longos).
+    \end{itemize}
+    Para manipular o espaçamento vertical de forma intencional e semântica, utilize os comandos adequados:
+    \begin{itemize}
+        \item \textbf{Espaço vertical pontual:} \texttt{\textbackslash vspace\{2cm\}} para afastar elementos específicos;
+        \item \textbf{Quebra de página:} \texttt{\textbackslash newpage} ou \texttt{\textbackslash clearpage} (lembrando que \texttt{\textbackslash chapter} já inicia uma nova página automaticamente);
+        \item \textbf{Mola elástica até a margem inferior (\texttt{\textbackslash vfill}):} consome todo o espaço residual da página, empurrando o conteúdo seguinte até a margem inferior (muito útil em capas, epígrafes e dedicatórias; diferentemente de \texttt{\textbackslash footnote\{...\}}, que insere notas explicativas de rodapé).
     \end{itemize}
     \end{atencao}
 
-    \item \textbf{Fórmulas Matemáticas:} Para inserir equações na mesma linha do texto, envolva a expressão com cifrões (ex: \texttt{\$E=mc\textasciicircum 2\$}). Para equações destacadas, centralizadas e numeradas automaticamente, utilize o ambiente \texttt{\textbackslash begin\{equation\}} e \texttt{\textbackslash end\{equation\}}.
+    \item \textbf{Equações e Fórmulas Matemáticas (Numeradas, Não Numeradas e Referências):} O \LaTeX\ possui o mecanismo mais avançado do mundo para tipografia matemática, estruturado da seguinte forma:
+    \begin{itemize}
+        \item \textbf{Equações em Linha (\textit{Inline}):} Para expressões que fluem naturalmente no meio da frase, envolva-as com cifrões simples: \texttt{\$E = mc\textasciicircum 2\$} produz $E = mc^2$.
+        \item \textbf{Equações Destacadas de Linha Única (\texttt{equation}):} Para fórmulas individuais de uma só linha que serão discutidas e referenciadas, utilize o ambiente \texttt{\textbackslash begin\{equation\}} e \texttt{\textbackslash end\{equation\}}. A expressão é centralizada e recebe numeração sequencial automática à direita (ex.: (3.1)). \textbf{Atenção:} o ambiente \texttt{equation} não permite quebras de linha com \texttt{\textbackslash\textbackslash} nem alinhamento com \texttt{\&}.
+        \item \textbf{Fórmulas de Múltiplas Linhas (\texttt{align} vs. \texttt{split}):}
+        Para deduzir uma fórmula ao longo de várias etapas ou apresentar um sistema de equações:
+        \begin{itemize}
+            \item \textbf{Múltiplas linhas com numeração individual (\texttt{align}):} Permite quebrar linhas com \texttt{\textbackslash\textbackslash} e definir o ponto de alinhamento vertical com \texttt{\&} (geralmente antes do sinal de igual, ex.: \texttt{\&=}), atribuindo um número independente para \textbf{cada linha da fórmula};
+            \item \textbf{Múltiplas linhas com numeração única (\texttt{split}):} Se você tiver uma derivação de várias linhas alinhadas que deve receber apenas \textbf{um único número global}, aninhe o ambiente \texttt{split} dentro de \texttt{equation}:
+\begin{verbatim}
+\begin{equation}
+  \begin{split}
+    y &= a x^2 + b x + c \\
+      &= x(a x + b) + c
+  \end{split}
+  \label{eq:parabola}
+\end{equation}
+\end{verbatim}
+        \end{itemize}
+        \item \textbf{A Convenção do Asterisco (\texttt{*}) para Equações NÃO Numeradas (\texttt{equation*}, \texttt{align*} e \texttt{\textbackslash[ \textbackslash]}):} No \LaTeX, adicionar um asterisco (\texttt{*}) ao final do nome de um ambiente ou comando estrutural (como \texttt{equation*}, \texttt{align*} ou mesmo \texttt{\textbackslash section*}) é a convenção universal para \textbf{suprimir a numeração automática}, mantendo todo o restante da formatação e do alinhamento intactos:
+        \begin{itemize}
+            \item \textbf{Linha única sem número (\texttt{equation*} ou \texttt{\textbackslash[ \textbackslash]}):} Para deduções rápidas de uma só linha que não serão citadas depois, use \texttt{\textbackslash begin\{equation*\}}...\texttt{\textbackslash end\{equation*\}} ou o atalho equivalente \texttt{\textbackslash[ ... \textbackslash]};
+            \item \textbf{Múltiplas linhas sem número (\texttt{align*}):} Funciona de forma idêntica ao \texttt{align}, mas sem numerar nenhuma linha (ideal para cálculos intermediários). Caso queira omitir o número de apenas uma linha específica dentro de um \texttt{align} numerado normal, insira \texttt{\textbackslash nonumber} antes do \texttt{\textbackslash\textbackslash} daquela linha.
+        \end{itemize}
+        \item \textbf{Como Referenciar Equações no Texto:} Adicione sempre um marcador dentro da equação numerada usando \texttt{\textbackslash label\{eq:nomedaequacao\}}. No texto corrido, \textbf{jamais digite o número da equação à mão}; utilize \texttt{\textbackslash autoref\{eq:nomedaequacao\}}, que imprime o nome completo com maiúscula seguido do número (ex.: \texttt{aplicando a \\ \textbackslash autoref\{eq:modelo\}} gera \textit{aplicando a Equação (3.1)}) como um link clicável direto para a fórmula.
+    \end{itemize}
     \item \textbf{O Desafio das Tabelas e Quadros:} A formatação nativa de tabelas no \LaTeX \ pode ser frustrante inicialmente. A recomendação de ouro é utilizar ferramentas visuais online, como o \href{https://www.tablesgenerator.com/}{TablesGenerator.com}. Você constrói sua tabela graficamente (ou cola do Excel) e o site gera o código \LaTeX \ pronto para ser copiado para o seu documento. Para inserir um \textbf{Quadro} (destinado a conteúdo textual ou conceitual), basta envolver a estrutura com \texttt{\textbackslash begin\{quadro\}} e \texttt{\textbackslash end\{quadro\}} (em vez de \texttt{table}); o template cuidará de numerá-lo separadamente e listá-lo na Lista de Quadros.
 
     \item \textbf{Referências Cruzadas Inteligentes (\texttt{\textbackslash autoref}):} Jamais digite textualmente nomes e números como ``Figura 1'' ou ``Tabela 2''. O \LaTeX \ atualiza a numeração dinamicamente de acordo com a posição dos elementos. Adicione um \texttt{\textbackslash label\{nome-do-marcador\}} imediatamente após criar a legenda da sua figura ou tabela, e cite-a no texto exclusivamente com \\ \texttt{\textbackslash autoref\{nome-do-marcador\}}. O comando \texttt{\textbackslash autoref} identifica automaticamente a natureza do elemento e imprime o prefixo correto com a inicial maiúscula (ex: Figura 1, Tabela 2, Seção 3.1), transformando tudo em um link clicável e evitando inconsistências no texto.
+
+    \item \textbf{Links no PDF e o Padrão Monocromático do PPGT (\texttt{hyperref}):} As normas do PPGT e da Biblioteca Central (BCE/UnB) exigem sobriedade tipográfica e texto estritamente monocromático (\textbf{sem links coloridos}). Por isso, o arquivo oficial (\texttt{principal.tex}) já vem configurado com a opção \texttt{hidelinks} no comando \texttt{\textbackslash hypersetup}, mantendo os links 100\% clicáveis no PDF, mas sem caixas visuais ou cores. (Neste manual, mantemos links internos em preto e destacamos apenas URLs externas em azul para fins de consulta).
     \item \textbf{Hifenização e Quebra de Palavras:} O motor moderno do \LaTeX \ (com os pacotes \texttt{babel} em português e codificação \texttt{T1}) separa silabicamente de forma automática quase 100\% das palavras da língua portuguesa com acentuação correta. Caso surja alguma palavra estrangeira em inglês, nome de software ou termo composto que quebre incorretamente na margem direita (ou cause aviso de \textit{Overfull \textbackslash hbox}), você dispõe de duas soluções:
     \begin{itemize}
         \item \textbf{Hífen discricionário no texto (\texttt{\textbackslash-}):} Insira \texttt{\textbackslash-} exatamente onde a palavra pode ser dividida (ex.: \texttt{feed\textbackslash-back} ou \texttt{bench\textbackslash-mark}). O \LaTeX \ só exibirá o hífen se a palavra realmente precisar ser quebrada no fim da linha.
@@ -438,7 +475,6 @@ Para o passo a passo completo, exemplos práticos e a explicação detalhada de 
 
 Esse comando posiciona o texto alinhado à direita em formato itálico com largura proporcional de 50\% da página, com espaçamento vertical ajustado. Vale ressaltar que o manual normativo do PPGT não prevê resumo no início de capítulos (trata-se de um recurso opcional mantido por compatibilidade com a FT/UnB). Por essa razão, o comando vem comentado por padrão no arquivo \texttt{capitulos/capitulo1-introducao.tex}, podendo ser ativado caso o seu orientador aprove essa formatação.
 
-\newpage
 \section{Ambientes de Compilação: Onde escrever e compilar seu código}
 
 Assim como o Word precisa do aplicativo instalado no computador para abrir arquivos \texttt{.docx}, o código \LaTeX \ precisa de um ``motor'' (compilador) e de uma interface (editor) para ler seus arquivos \texttt{.tex} e gerar o PDF final. Existem duas abordagens principais para montar o seu ambiente de trabalho:
@@ -507,7 +543,6 @@ Você precisa de um programa desenhado para escrever código confortavelmente (q
 latexmk -pdf principal.tex
 \end{verbatim}
 
-\newpage
     \item \textbf{Opção C --- Via \texttt{Makefile} (Linux / macOS):}
 \begin{verbatim}
 make        # Compila principal.tex e gera principal.pdf
