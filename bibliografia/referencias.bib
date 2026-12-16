@@ -1,5 +1,76 @@
-% This file was created with JabRef 2.3.1.
-% Encoding: UTF-8
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% AVISO IMPORTANTE: ENTRADAS DE EXEMPLO / BASE LIMPA
+% 
+% Todas as referências presentes neste arquivo são apenas EXEMPLOS
+% DIDÁTICOS incluídos para ilustrar e testar a formatação das normas
+% do PPGT/UnB (artigos com v. X (Y), paginação com prefixo único "p.", 
+% sobrenomes de autores em caixa alta, livros, anais de congressos, etc.).
+%
+% SE VOCÊ QUISER COMEÇAR O SEU TRABALHO COM A BASE LIMPA:
+% Você pode APAGAR TUDO o que está neste arquivo e colar diretamente
+% as suas próprias referências bibliográficas exportadas do Zotero,
+% Mendeley, EndNote ou Google Acadêmico.
+%
+% (Lembre-se apenas: se apagar as chaves citadas nos capítulos de exemplo, 
+% como 'davis2004', 'brackstone1999' ou 'abdulsalam2015effect', lembre-se 
+% de substituir ou remover essas citações no texto dos seus capítulos para 
+% não gerar avisos de chave não encontrada).
+%
+% -------------------------------------------------------------------------
+% GUIA DE DECLARAÇÃO DE AUTORES NO .BIB (MOTOR BIBER):
+% O Biber aceita nomes de autores tanto na ordem direta quanto invertida:
+%   author = {Mark Brackstone and Mike McDonald}
+%   author = {Brackstone, Mark and McDonald, Mike}
+%
+% QUANDO É RECOMENDADO USAR VÍRGULA ("Sobrenome, Prenomes")?
+% O uso da vírgula é altamente recomendado para evitar ambiguidades em:
+% 
+% 1. Graus de parentesco (Júnior, Filho, Neto, Sobrinho):
+%    - CORRETO:   author = {Silva Júnior, José Augusto da}
+%    - EVITE:     author = {José Augusto da Silva Júnior} (o Biber pode entender que o sobrenome é só "Júnior")
+% 
+% 2. Sobrenomes compostos ou hispânicos:
+%    - CORRETO:   author = {García Márquez, Gabriel} ou {Espírito Santo, Maria}
+%    - EVITE:     author = {Gabriel García Márquez} (o Biber pode tratar "García" como prenome intermediário)
+% 
+% 3. Partículas nobres ou estrangeiras complexas:
+%    - CORRETO:   author = {van der Gassen, Win} ou {von Helmholtz, Hermann}
+%
+% DICA: Sempre utilize a palavra " and " (em inglês e minúsculas) para 
+% separar múltiplos autores dentro do campo author = {...}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+@article{aarts2006driving,
+  title={Driving speed and the risk of road crashes: A review},
+  author={Aarts, Letty and van Schagen, Ingrid},
+  journal={Accident Analysis and Prevention},
+  volume={38},
+  number={2},
+  pages={215--224},
+  year={2006},
+  publisher={Elsevier},
+  doi={10.1016/j.aap.2005.07.004}
+}
+
+@book{aashto2010highway,
+  title={Highway Safety Manual},
+  author={{American Association of State Highway and Transportation Officials}},
+  year={2010},
+  publisher={AASHTO},
+  address={Washington, D.C.}
+}
+
+@article{abdulsalam2015effect,
+  title={The effect of automated speed cameras on fatal traffic collisions in Kuwait},
+  author={Abdulsalam, Amal J. and Hassan, Yasser and Abd El Halim, A. E. H. O.},
+  journal={Journal of Engineering Research},
+  volume={3},
+  number={4},
+  pages={17--29},
+  year={2015},
+  publisher={Kuwait University},
+  url={https://journals.ku.edu.kw/jer/index.php/JER/article/view/871}
+}
 
 @ARTICLE{soares2007ginga,
   author = {Soares, L.F.G. and Rodrigues, R.F. and Moreno, M.F.},
@@ -12,11 +83,169 @@
   number = {1}
 }
 
-@comment{jabref-meta: selector_publisher:}
 
-@comment{jabref-meta: selector_author:}
+% a. Trabalho Publicado em Revista Técnica
+@article{davis2004,
+  author  = {Davis, G. A.},
+  title   = {Possible aggregation biases in road safety research and a mechanism approach to accident modeling},
+  journal = {Accident Analysis and Prevention},
+  volume  = {36},
+  pages   = {1119--1127},
+  year    = {2004}
+}
 
-@comment{jabref-meta: selector_journal:}
+@article{brackstone1999,
+  author    = {Brackstone, M. and McDonald, M.},
+  title     = {Car-following: a historical review},
+  journal   = {Transportation Research Part F: Traffic Psychology and Behaviour},
+  publisher = {National Research Council},
+  address   = {Washington, D.C.},
+  volume    = {2},
+  pages     = {181--196},
+  year      = {1999}
+}
 
-@comment{jabref-meta: selector_keywords:}
+% b. Trabalho Publicado em Anais de Congressos
+@inproceedings{cunha2006,
+  author       = {Cunha, A. B. L. N. and Setti, J. R.},
+  title        = {Calibração do modelo de desempenho de caminhões do CORSIM através de um algoritmo genético},
+  booktitle    = {Anais do XX Congresso de Pesquisa e Ensino em Transportes},
+  organization = {ANPET},
+  address      = {Rio de Janeiro},
+  volume       = {1},
+  pages        = {88--99},
+  year         = {2006}
+}
 
+@inproceedings{barcelo2003,
+  author    = {Barceló, J. and Dumont, A. and Montero, L. and Perarnau, J. and Torday, A.},
+  title     = {Safety indicators for microsimulation--based assessments},
+  booktitle = {Proceedings of the 82nd Annual Meeting of the Transportation Research Board},
+  address   = {Washington, D.C., USA},
+  year      = {2003}
+}
+
+% c. Trabalho Publicado como Capítulo de Livro
+@incollection{janbu1973,
+  author    = {Janbu, N.},
+  title     = {Slope stability computations},
+  booktitle = {Embankment-Dam Engineering - Casagrande Volume},
+  editor    = {Hirschfeld, R. C. and Poulos, S. J.},
+  publisher = {John Wiley},
+  address   = {New York, USA},
+  pages     = {47--86},
+  year      = {1973}
+}
+
+% d. Livro
+@book{vargas1985,
+  author    = {Vargas, M.},
+  title     = {Metodologia da Pesquisa Tecnológica},
+  publisher = {Globo},
+  address   = {Rio de Janeiro, RJ},
+  note      = {243 p.},
+  year      = {1985}
+}
+
+@book{ferraz2012,
+  author    = {Ferraz, C. and Raia Jr, A. and Bezerra, B. and Bastos, T. and Rodrigues, K.},
+  title     = {Segurança Viária},
+  publisher = {Suprema Gráfica e Editora LTDA},
+  address   = {São Carlos},
+  note      = {321 p.},
+  year      = {2012}
+}
+
+% e. Relatórios, Monografias, Dissertações e Teses
+@phdthesis{cunto2008,
+  author  = {Cunto, F. J. C.},
+  title   = {Assessing Safety Performance of Transportation Systems using Microscopic Simulation},
+  school  = {Department of Civil and Environmental Engineering, University of Waterloo},
+  address = {Ontário, Canadá},
+  year    = {2008}
+}
+
+@techreport{gettman2003,
+  author      = {Gettman, D. and Head, L.},
+  title       = {Surrogate Safety Measures From Traffic Simulation Models},
+  institution = {Federal Highway Administration},
+  type        = {report},
+  number      = {RD-03-050},
+  address     = {McLean, VA, USA},
+  year        = {2003}
+}
+
+@mastersthesis{souza2012,
+  author  = {Souza, M. L. R.},
+  title   = {Procedimento para Avaliação de Projetos de Rodovias Rurais Visando a Segurança Viária},
+  type    = {Dissertação de Mestrado em Transportes, Publicação T.DM -- 005/2012},
+  school  = {Departamento de Engenharia Civil e Ambiental, Universidade de Brasília},
+  address = {Brasília, DF},
+  note    = {206 p.},
+  year    = {2012}
+}
+
+@manual{dnit2006,
+  author       = {{DNIT}},
+  title        = {Departamento Nacional de Infraestrutura de Transportes. Diretrizes Básicas para Estudos e Projetos Rodoviários: escopos básicos / instrução de serviço},
+  organization = {Instituto de Pesquisas Rodoviárias},
+  address      = {Brasília},
+  note         = {Publicação 726. 484 p.},
+  year         = {2006}
+}
+
+% f. Trabalhos em Língua Estrangeira Diferente das Línguas Oficiais
+@book{marsal1975,
+  author    = {Marsal, R. J. and Resendiz, D.},
+  title     = {Earth and Earth-Rock Dams (in Spanish)},
+  publisher = {Limusa},
+  address   = {Ciudad de Mexico, Mexico},
+  note      = {546 p.},
+  year      = {1975}
+}
+
+% 6. Exemplo de Referência Bibliográfica
+@mastersthesis{goncalves2011,
+  author  = {Gonçalves, A. B.},
+  title   = {Estudo da Velocidade Operacional dos Veículos em Trechos Viários de Rodovias de Pista Simples},
+  type    = {Publicação T.DM-005A/2011},
+  school  = {Departamento de Engenharia Civil e Ambiental, Universidade de Brasília},
+  address = {Brasília, DF},
+  note    = {118 p.},
+  year    = {2011}
+}
+@misc{teste_junior,
+  author = {Silva Júnior, José Augusto da},
+  title  = {Teste de sobrenome composto com grau de parentesco},
+  year   = {2026}
+}
+
+@misc{teste_braganca,
+  author = {Bragança, Pedro de Alcântara Francisco Antônio João Carlos Xavier de Paula Miguel Rafael Joaquim José Gonzaga Pascoal Cipriano Serafim de},
+  title  = {Teste de nome de realeza com partículas},
+  year   = {1822}
+}
+
+@misc{teste_rousseau,
+  author = {Rousseau, Jean-Jacques},
+  title  = {Teste de prenome com hífen},
+  year   = {1762}
+}
+
+@misc{teste_garcia,
+  author = {García-Márquez, Gabriel José de la Concordia},
+  title  = {Teste de sobrenome duplo com hífen e partículas},
+  year   = {1967}
+}
+
+@misc{teste_gassen,
+  author = {van der Gassen, Win},
+  title  = {Teste com partículas holandesas},
+  year   = {2026}
+}
+
+@misc{teste_vinci,
+  author = {Vinci, Leonardo di ser Piero da},
+  title  = {Teste com partículas italianas clássicas},
+  year   = {1500}
+}

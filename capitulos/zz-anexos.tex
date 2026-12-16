@@ -1,0 +1,27 @@
+\anexos
+
+% =========================================================================
+% INSTRUÇÕES SOBRE ANEXOS:
+% Anexos são documentos e certidões NÃO ELABORADOS PELO AUTOR (documentos externos).
+%
+% COMO ADICIONAR MÚLTIPLOS ANEXOS:
+% Se o seu trabalho possuir mais de um anexo (ex: Anexo B, C, etc.),
+% você NÃO precisa criar novos arquivos. Basta declarar um novo \chapter{...}
+% seguido de um \label{anexo:...} abaixo, e o LaTeX nomeará automaticamente
+% as letras maiúsculas sequenciais (ANEXO B, ANEXO C...) no texto e no Sumário.
+% =========================================================================
+
+\chapter{DOCUMENTO COMPROBATÓRIO OU AUTORIZAÇÃO EXTERNA}
+\label{anexo:autorizacao}
+
+Este é um exemplo de anexo. Segundo as normas acadêmicas vigentes (ABNT e PPGT), os \textbf{anexos} são documentos, textos ou certidões que \textbf{não} foram elaborados pelo próprio autor do trabalho, servindo apenas para fundamentação, ilustração ou comprovação da pesquisa (por exemplo: formulários oficiais de órgãos públicos, pareceres consubstanciados de Comitê de Ética em Pesquisa, manuais técnicos ou leis).
+
+\paragraph*{Como adicionar múltiplos anexos:} Caso sua pesquisa requeira mais de um anexo, basta adicionar um novo comando \texttt{\textbackslash chapter\{Título\}} seguido do respectivo rótulo \texttt{\textbackslash label\{anexo:nome\}} neste mesmo arquivo (ou em arquivos adicionais incluídos via \texttt{\textbackslash include}). O compilador atribuirá autonomamente as letras sequenciais (ANEXO B, ANEXO C, etc.) tanto no corpo do documento quanto no Sumário.
+
+% -------------------------------------------------------------------------
+% EXEMPLO DE SEGUNDO ANEXO (descomente e adapte se necessário):
+% -------------------------------------------------------------------------
+% \chapter{PARECER CONSUBSTANCIADO DO COMITÊ DE ÉTICA EM PESQUISA (CEP)}
+% \label{anexo:parecer_cep}
+%
+% Insira aqui o conteúdo do Anexo B...

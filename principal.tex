@@ -1,152 +1,229 @@
 \documentclass[a4paper,12pt,openright,titlepage,oneside]{book}
 
-%\usepackage[english,brazil]{babel} 
-%Define regra de gramática para separar síbalas {babel}
-%e altera os títulos (como chapters, sections, references) para português
-\usepackage[brazil]{babel}
-
-% Define uso de caracteres acentuados no PDF gerado
-% e permite copiar corretamente o texto do PDF.
+% =========================================================================
+% CONFIGURAÇÕES REGIONAIS E TIPOGRÁFICAS
+% =========================================================================
+% Suporte a múltiplos idiomas no babel (o último da lista é o ativo por padrão):
+\usepackage[english,brazilian]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 
-% Adição do pacote do template da UnB
-\usepackage{template-FT-UnB/ft2unb}
+% =========================================================================
+% SELEÇÃO DO IDIOMA DA DISSERTAÇÃO OU TESE:
+% - Por padrão, o documento é redigido em português (brazilian).
+% - Caso sua dissertação/tese seja redigida integralmente em inglês:
+%     1. Comente a linha \selectlanguage{brazilian} e descomente \selectlanguage{english};
+%     2. Descomente a inclusão do Resumo Estendido na seção pré-textual (logo após o Abstract).
+% =========================================================================
+\selectlanguage{brazilian}
+%\selectlanguage{english}
 
-\DeclareGraphicsExtensions{.jpg,.pdf,.mps,.png,.gif, .eps}
-\graphicspath{imagens} %define diretório de imagens
+% Pacote de formatação oficial do PPGT / FT / UnB (Biber + BibLaTeX)
+\usepackage{formatacao/ppgt-unb-format}
 
-%Arquivo com lista com hifenização correta de algumas palavras.
-%Defina novas palavras no arquivo a medida que verificar que a hifenização automática
-%etá errada para tais palavras.
-\input{hifenizacao}
+% Fonte Times New Roman para o documento (Normas PPGT)
+\usepackage{mathptmx}
 
-% ALTERE OS VALORES DENTRO DAS CHAVES DOS COMANDOS NESTA SEÇÃO PARA INCLUIR OS SEUS DADOS E DADOS DA SUA
-% DISSERTAÇÃO DE MESTRADO OU TESE DE DOUTORADO
-% -----------------------------------------------------------------------------------------------------
+\DeclareGraphicsExtensions{.jpg,.pdf,.mps,.png,.gif,.eps}
+% Diretório de figuras e gráficos: crie uma pasta chamada "imagens" na raiz do projeto
+% (ou clique em "New Folder" -> "imagens" no Overleaf) para armazenar suas figuras.
+\graphicspath{{imagens/}}
 
-%\onehalfspacing
-\title{TÍTULO DA DISSERTAÇÃO/TESE}
-\author{NOME DO AUTOR}
-\date{2011-03-16} %data da defesa
+% Arquivo com lista de regras de hifenização customizadas
+\input{formatacao/hifenizacao}
 
-\grau{Mestre} %Mestre ou Doutor
-\area{Transportes} %Nome do curso
-\siglaarea{ENC} %Sigla do departamento (ENC = Engenharia Civil e Ambiental)
-\tipodemonografia{Dissertação} %Dissertação ou Tese
-\programa{Mestrado} %Mestrado ou Doutorado
-\autorendereco{ENDEREÇO DO AUTOR.} %Endereço do autor da dissertação/tese
-\totalpgs{147} %total de páginas atualmente na sua dissertação
-\dia{16} %dia da defesa
-\mes{Junho} %mês da defesa
-\ano{2011} %ano da defesa
-\numpublicacao{T.DM-XXX/AAAA} %número da publicação (após a defesa, tal número deve ser obtido na secretaria)
+% =========================================================================
+% METADADOS DA DISSERTAÇÃO OU TESE (PREENCHA COM SEUS DADOS)
+% =========================================================================
 
-\titulolinhai{TÍTULO DA DISSERTAÇÃO/TESE}
-\titulolinhaii{}
-\titulolinhaiii{}
-\titulolinhaiv{}
+% ALERTA CRÍTICO DE GEOMETRIA: O título DEVE ter no MÁXIMO 5 linhas.
+% Ultrapassar este limite quebrará o alinhamento da caixa azul na capa.
+\title{Título da Dissertação de Mestrado ou Tese de Doutorado}
+% Caso o título possua subtítulo ou quebras de linha manuais, use \\:
+% \title{PRIMEIRA LINHA DO TÍTULO \\ SEGUNDA LINHA DO TÍTULO}
 
-\autori{NOME DO AUTOR}
-%Caso seu nome não caiba em uma única linha, divida ele nos comandos abaixo
-%\autorii{} 
-%\autoriii{}
+% Informe o último sobrenome e os prenomes separadamente:
+\ultimosobrenomeautor{Último Sobrenome}
+\prenomesautor{Todos os outros nomes e sobrenomes do Autor}
+% O comando \author{...} é configurado automaticamente: prenomes + último sobrenome.
 
-\membrodabancai{Prof. Dr. NOME DO ORIENTADOR, Titulação (Instituição)}
+% Data da defesa no formato ISO (AAAA-MM-DD): dia, mês e ano são extraídos automaticamente
+\date{2026-10-22}
+
+\grau{Mestre} % Mestre ou Doutor
+\area{Transportes} % Nome do programa
+\siglaarea{ENC} % Sigla do departamento (ENC = Departamento de Engenharia Civil e Ambiental)
+\tipodemonografia{Dissertação} % Dissertação ou Tese
+\titulacao{Mestrado} % Mestrado ou Doutorado
+\autoremail{autor@aluno.unb.br}
+\autorendereco{Brasília, DF, Brasil}
+\numpublicacao{} % Número de publicação (fornecido pela secretaria após a defesa; deixe vazio se ainda não tiver)
+
+% Palavras-chave do trabalho (de 3 a 6 palavras-chave):
+\palavrachavei{Palavra-chave 1}
+\palavrachaveii{Palavra-chave 2}
+\palavrachaveiii{Palavra-chave 3}
+\palavrachaveiv{Palavra-chave 4}
+\palavrachavev{}
+\palavrachavevi{}
+
+% =========================================================================
+% ORIENTADOR (FOLHA DE ROSTO, FICHA CATALOGRÁFICA E BANCA EXAMINADORA)
+% =========================================================================
+\orientadorficha{Nome do Orientador}
+\membrodabancai{Prof. Dr. \orientadorfichastr, Titulação (Instituição)}
 \membrodabancaifuncao{Orientador}
-\membrodabancaii{Prof. Dr. NOME DO EXAMINADOR, Titulação (Instituição)}
-\membrodabancaiifuncao{Examinador interno}
-\membrodabancaiii{Prof. Dr. NOME DO EXAMINADOR, Titulação (Instituição)}
-\membrodabancaiiifuncao{Examinador externo}
-\membrodabancaiv{}
-\membrodabancaivfuncao{}
-\membrodabancav{}
-\membrodabancavfuncao{}
-% -----------------------------------------------------------------------------------------------------
 
-%line-numbers, inputencoding=utf8/latin1
-%Define o estilo para listagens de código fonte
+% =========================================================================
+% COORIENTADOR (OPCIONAL — DESCOMENTE APENAS SE HOUVER COORIENTADOR)
+% =========================================================================
+% Se NÃO houver coorientador, mantenha as 3 linhas abaixo comentadas (padrão).
+% Se HOUVER coorientador, basta descomentar e preencher os dados:
+%\coorientadorficha{Nome do Coorientador}
+%\membrodabancaiv{Prof. Dr. \coorientadorfichastr, Titulação (Instituição)}
+%\membrodabancaivfuncao{Co-orientador}
+
+% =========================================================================
+% DEMAIS MEMBROS DA BANCA EXAMINADORA (FOLHA DE APROVAÇÃO)
+% =========================================================================
+\membrodabancaii{Prof. Dr. Nome do Examinador Interno, Titulação (UnB)}
+\membrodabancaiifuncao{Examinador interno}
+
+\membrodabancaiii{Prof. Dr. Nome do Examinador Externo, Titulação (Instituição Externa)}
+\membrodabancaiiifuncao{Examinador externo}
+
+% =========================================================================
+% GUIA RÁPIDO DE CITAÇÕES BIBLIOGRÁFICAS (BIBER / BIBLATEX)
+% =========================================================================
+% 1. Citação TEXTUAL / INTEGRADA (autor na frase, ano entre parênteses):
+%    Use: \citet{chave} ou \textcite{chave}
+%    Exemplo: Conforme demonstrado por \citet{davis2004}, os acidentes...
+%    Resultado no PDF: Conforme demonstrado por Davis (2004), os acidentes...
+%
+% 2. Citação PARENTÉTICA (autor e ano isolados entre parênteses no final da ideia):
+%    Use: \citep{chave} ou \parencite{chave}
+%    Exemplo: ...em abordagens de segurança viária \citep{davis2004}.
+%    Resultado no PDF: ...em abordagens de segurança viária (DAVIS, 2004).
+% =========================================================================
+
+% Configuração de exibição de códigos-fonte (listings)
 \lstset{
-  numbers=left, %numeração de linhas à esquerda
+  numbers=left,
   stepnumber=1,
   firstnumber=1,
   numberstyle=\tiny,
   extendedchars=true,
   frame=none,
-  basicstyle=\footnotesize,
+  basicstyle=\footnotesize\ttfamily,
   stringstyle=\ttfamily,
   showstringspaces=false,
-  %language=Java, %deve ser definida na inclusão de cada trecho de código, pois podem existir linguagens diferentes em exemplos diferentes
   breaklines=true,
   breakautoindent=true,
-  %estilos de comentário de uma e várias linhas
-  morecomment=[l]{--}, morecomment=[s]{/*}{*/}, morecomment=[s]{<!--}{-->}, morecomment=[s]{--[[}{--]]}
 }
 
 % Adição de metadados no PDF (propriedades do documento PDF)
 \makeatletter
-	 \hypersetup{
-		 pdftoolbar=true,        % show Acrobat’s toolbar?
-		 pdfmenubar=true,        % show Acrobat’s menu?
-		 pdffitwindow=false,     % window fit to page when opened
-		 pdfstartview={FitH},    % fits the width of the page to the window	 
-		 pdftitle={\@title},
-		 pdfauthor={\@author},
-		 pdfsubject={\tipodemonografianome \ de\ \programastr \ em\ \areastr},   % subject of the document
-		 pdfcreationdate={\pdfdate}
-	 }
+\hypersetup{
+  hidelinks,              % Texto monocromático (preto) sem bordas, em estrita conformidade com as normas do PPGT/BCE
+  pdftoolbar=true,        % Show Acrobat’s toolbar?
+  pdfmenubar=true,        % Show Acrobat’s menu?
+  pdffitwindow=false,     % Window fit to page when opened
+  pdfstartview={FitH},    % Fits the width of the page to the window
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  pdfsubject={\tipodemonografianome\ de\ \titulacaostr\ em\ \areastr}, % Subject of the document
+  pdfcreationdate={\pdfdate},
+  plainpages=false,   % Diferencia numeração romana (i, ii) de arábica (1, 2) nos links internos
+  pdfpagelabels=true  % Exibe a numeração correta (ex: 'ii' ou '1') no leitor de PDF
+}
 \makeatother
 
-
 \makeindex
-\makenomenclature %Necessário para gerar lista de siglas
 
+% lista de siglas
+\makenomenclature
 
 \begin{document}
-	
-	% Ordem dos elementos pré-textuais conforme PPGT:
-	% DEDICATÓRIA (opcional)
-	\include{capitulos/agradecimentos}
-	% RESUMO
-	\include{capitulos/resumo}
-	% ABSTRACT
-  	\include{capitulos/abstract}
-	
-	% ÍNDICE (sumário)
-	\pdfbookmark[0]{Sumário}{sumario}
-	\sumario
-	
-	% LISTA DE TABELAS
-	\pdfbookmark[0]{Lista de Tabelas}{listatabelas}
-	\listadetabelas
-	
-	% LISTA DE FIGURAS
-	\pdfbookmark[0]{Lista de Figuras}{listafiguras}
-	\listadefiguras
-	
-	% LISTA DE SÍMBOLOS, NOMENCLATURA E ABREVIAÇÕES
-	\renewcommand{\nomname}{LISTA DE SÍMBOLOS, NOMENCLATURA E ABREVIAÇÕES} %Define um caption à lista de siglas
-	\pdfbookmark[0]{Lista de Termos e Siglas}{nomenclatura}
-	\printnomenclature[2.5cm] 
-	
-	\mainmatter %Inicia a numeracao normal cardinal
-	\setcounter{page}{1} \pagenumbering{arabic} \pagestyle{plain}
 
-	\include{capitulos/introducao}
-	\include{capitulos/capitulo1}
-	\include{capitulos/capitulo2}
-	\include{capitulos/capitulo3}
-	\include{capitulos/conclusao}
+  % =======================================================================
+  % ELEMENTOS PRÉ-TEXTUAIS (ORDEM OFICIAL DO PPGT 2026)
+  % =======================================================================
+  % DECLARAÇÃO DE USO DE FERRAMENTAS DE INTELIGÊNCIA ARTIFICIAL GENERATIVA (pág. iv)
+  \include{capitulos-pretextuais/00-declaracao_iag}
 
-	%\bibliographystyle{bibliografia/abnt-num} % estilo bibliográfico ABNT numérico
-	\bibliographystyle{bibliografia/abnt-alf} % estilo bibliográfico ABNT alfabético (PPGT)
-	%\bibliographystyle{bibliografia/sbc}  % estilo bibliográfico da Sociedade Brasileira de Computação (SBC)
+  % DEDICATÓRIA (Opcional - pág. v)
+  \include{capitulos-pretextuais/00-dedicatoria}
 
-	%\renewcommand{\bibname}{REFERÊNCIAS BIBLIOGRÁFICAS} %Define o Caption da seção de bibliografia
-	%\addcontentsline{toc}{chapter}{REFERÊNCIAS BIBLIOGRÁFICAS}
-	
-	%não pode ter espaço entre os nomes dos arquivos bib
-	\bibliography{bibliografia/referencias}
+  % AGRADECIMENTOS (Opcional - pág. vi)
+  \include{capitulos-pretextuais/00-agradecimentos}
 
-	\include{capitulos/apendice}
+  % RESUMO EM PORTUGUÊS (Obrigatório - pág. vii)
+  \include{capitulos-pretextuais/00-resumo}
+
+  % ABSTRACT EM INGLÊS (Obrigatório - pág. viii)
+  \include{capitulos-pretextuais/00-abstract}
+
+  % RESUMO ESTENDIDO EM PORTUGUÊS (OBRIGATÓRIO SE A DISSERTAÇÃO FOR EM INGLÊS)
+  % Segundo normas da UnB, caso redija o trabalho em inglês, descomente a linha abaixo:
+  %\include{capitulos-pretextuais/00-resumoestendido}
+
+  % SUMÁRIO (ÍNDICE)
+  \pdfbookmark[0]{\contentsname}{indice}
+  \indice
+
+  % LISTA DE TABELAS
+  \pdfbookmark[0]{\listtablename}{listatabelas}
+  \listadetabelas
+
+  % LISTA DE FIGURAS
+  \pdfbookmark[0]{\listfigurename}{listafiguras}
+  \listadefiguras
+
+  % LISTA DE SÍMBOLOS, NOMENCLATURA E ABREVIAÇÕES
+  % Insira itens no texto com: \sigla{SIGLA}{Descrição} ou \simbolo{Símbolo}{Descrição}
+  \listadesimbolos
+
+  % LISTA DE QUADROS (PPGT)
+  \pdfbookmark[0]{\listquadroname}{listaquadros}
+  \listadequadros
+
+  % =======================================================================
+  % ELEMENTOS TEXTUAIS (CORPO PRINCIPAL DA DISSERTAÇÃO/TESE)
+  % =======================================================================
+  \mainmatter
+  \setcounter{page}{1}
+  \pagenumbering{arabic}
+
+  % Paginação no rodapé à direita conforme padrão do PPGT (2023)
+  \pagestyle{fancy}
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[R]{\thepage}
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \fancyfoot[R]{\thepage}%
+  }
+
+  % Capítulos do trabalho
+  \include{capitulos/capitulo1-introducao}
+  \include{capitulos/capitulo2-revisao}
+  \include{capitulos/capitulo3-materiais-metodos}
+  \include{capitulos/capitulo4-resultados-analise}
+  \include{capitulos/capitulo5-conclusao}
+
+  % =======================================================================
+  % ELEMENTOS PÓS-TEXTUAIS (REFERÊNCIAS, APÊNDICES E ANEXOS)
+  % =======================================================================
+  % REFERÊNCIAS BIBLIOGRÁFICAS (Normas PPGT com Biber / BibLaTeX)
+  % Apenas as referências citadas no texto serão impressas na versão final:
+  \printbibliography[heading=ppgt]
+
+  % APÊNDICES (Textos elaborados pelo próprio autor)
+  \include{capitulos/zz-apendices}
+
+  % ANEXOS (Textos e documentos NÃO elaborados pelo autor)
+  \include{capitulos/zz-anexos}
+
 \end{document}
+

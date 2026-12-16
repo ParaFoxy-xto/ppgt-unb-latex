@@ -1,0 +1,1371 @@
+%%
+%% This is file `formatacao/ppgt-unb-format.sty'.
+%% 
+%% Arquivo de estilo oficial do Programa de Pós-Graduação em Transportes (PPGT)
+%% da Faculdade de Tecnologia (FT) da Universidade de Brasília (UnB).
+%%
+%% Histórico de Desenvolvimento e Autoria:
+%% - 2026/12/16: Formatação igualada ao Modelo Oficial (.docx) do PPGT: legendas, títulos,
+%%               espaçamento 1,5 do Word, ficha catalográfica, folha de rosto e aprovação,
+%%               por Gabriel Amaro Baxto.
+%% - 2026/10/22: Migração completa para o motor Biber (BibLaTeX com UTF-8 nativo),
+%%               reestruturação didática em módulos, padronização de anexos/apêndices
+%%               com meia-risca en dash (–), separação entre template limpo (principal.tex)
+%%               e suíte de validação (comparativo.tex) e documentação pedagógica integral por Samuel Seixas Martin.
+%% - 2026/09/05: Atualização para conformidade com o Modelo Oficial de Dissertação/Tese
+%%               do PPGT (versão agosto/2026) por Samuel Seixas Martin.
+%% - 2025/11/09: Adaptação do modelo FT-UnB para o Programa de Pós-Graduação em Transportes
+%%               (Departamento de Engenharia Civil e Ambiental) por Gabriel Amaro Baxto.
+%% - 2011/05/27: Atualização para o modelo UnB com lista de símbolos e siglas,
+%%               contra-capa, ficha catalográfica e folha de assinaturas por Manoel Campos da Silva Filho. http://manoelcampos.com.
+%% - 2007/04/09: Suporte a informações bibliográficas, por Nathalie Pinheiro,
+%%               André Calmon e Renan Utida.
+%% - 2006/03/19: Versão 1.0 criada pelo Prof. Geovany Araújo Borges.
+%%
+\NeedsTeXFormat{LaTeX2e}[1994/06/01]
+\ProvidesPackage{formatacao/ppgt-unb-format}[2026/10/22 v2.0 PPGT/FT/UnB Dissertation Style]
+
+% =========================================================================
+% GUIA PEDAGÓGICO DE ARQUITETURA DO CÓDIGO TEX / LATEX
+% =========================================================================
+% O código interno do LaTeX difere consideravelmente de linguagens estruturadas
+% ou orientadas a objetos convencionais (como Python, TypeScript ou C++).
+% A seguir são esclarecidos os conceitos essenciais para sua leitura e manutenção:
+%
+% 1. O CARACTERE '@' E O NAMESPACE PRIVADO:
+%    No texto normal do usuário (.tex), o caractere '@' é tratado como pontuação
+%    (catcode 12). Dentro de pacotes (.sty) e classes (.cls), ele é temporariamente
+%    convertido em letra (catcode 11). Isso cria um "namespace privado": macros
+%    internas como \@makechapterhead ou \@author não podem ser invocadas nem
+%    sobrescritas acidentalmente no texto do autor comum.
+%
+% 2. CONSTANTES HISTÓRICAS E REGISTRADORES DO MOTOR TEX:
+%    Por motivos de otimização de memória na década de 1970, o TeX utiliza tokens
+%    globais compartilhados em vez de números literais:
+%    - \z@       : Representa a dimensão zero (0pt ou valor inteiro 0).
+%    - \p@       : Representa a dimensão de um ponto (1pt).
+%    - \m@ne     : Representa a constante inteira negativa -1.
+%    - \@M       : Representa a penalidade máxima infinita (10000), impedindo quebras.
+%    - \c@<nome> : O registrador numérico interno de um contador (ex: \c@chapter).
+%
+% 3. MECANISMO DE DUAS PASSADAS (TWO-PASS ENGINE COM .AUX):
+%    O LaTeX é um compilador de passagem sequencial de cima para baixo. Para saber
+%    o número total de páginas ou referências futuras na Ficha Catalográfica
+%    (página iii), o sistema escreve esses números no arquivo auxiliar (.aux)
+%    durante a Passada 1 com \immediate\write\@auxout, e lê os valores finais
+%    de volta na Passada 2.
+%
+% 4. MACROS DE EXPANSÃO TEXTUAL:
+%    - \def       : Define uma macro no escopo local corrente.
+%    - \gdef      : Define uma macro no escopo global (acessível em todo o documento).
+%    - \edef      : Executa expansão completa de todos os argumentos imediatamente.
+%    - \let       : Cria uma cópia estática de uma macro ou token existente.
+%
+% 5. PARSER DE TOKENS E SENTINELAS (PATTERN MATCHING):
+%    Como o TeX clássico não possui funções nativas de manipulação de strings
+%    (split, substring), laços de repetição sobre palavras utilizam macros com
+%    argumentos delimitados por espaço seguidos de um token sentinela de parada
+%    (ex: ENDINITIALS \@empty) para processar prenomes recursivamente.
+% =========================================================================
+
+% =========================================================================
+% SEÇÃO 1: PACOTES FUNDAMENTAIS E GEOMETRIA DA PÁGINA
+% =========================================================================
+\RequirePackage{graphicx}
+\RequirePackage{eso-pic} % Utilizado na capa (\capaprincipal) para posicionamento do logo UnB
+\RequirePackage[table]{xcolor}
+
+% Cor institucional padrão da Universidade de Brasília:
+\definecolor{unbblue}{HTML}{003a7a}
+
+% Geometria da página conforme as Normas do PPGT (2023):
+% Todas as margens com exatamente 25 mm (2,5 cm) e rodapé com 1,2 cm.
+\RequirePackage[a4paper, margin=2.5cm, footskip=1.2cm]{geometry} 
+
+% Macros auxiliares para acesso seguro a metadados do documento:
+\def\MyTitle{\begingroup\def\\{ }\@title\endgroup}
+\def\MyAuthor{\begingroup\def\\{, }\@author\endgroup}
+\def\MyDate{\@date}
+
+\RequirePackage{listings,lipsum}
+
+% Configuração das legendas de figuras, quadros e tabelas (Normas PPGT):
+% Igual ao modelo .docx do PPGT: fonte 12pt, centralizada, só o identificador em
+% negrito e separado do título por um espaço (ex.: "Figura 1.1 Título da figura").
+\RequirePackage{caption}
+\captionsetup{font=normalsize, labelfont=bf, textfont=md, labelsep=space, justification=centering}
+
+% Comando para indicação de fonte em elementos ilustrativos (bilingue: Fonte / Source):
+% Fonte tamanho 10pt (footnotesize), espaçada 6pt abaixo do elemento.
+% Igual ao modelo .docx: alinhada à esquerda em quadros e tabelas e centralizada em figuras.
+\def\fontename{Fonte}
+\def\ft@figuretype{figure}
+\newcommand{\fonte}[1]{%
+  \par\vspace{6pt}%
+  {\ifx\@captype\ft@figuretype\centering\else\raggedright\fi
+   \footnotesize \fontename: #1\par}%
+}
+
+% Ambiente flutuante personalizado para "Quadros" (PPGT):
+\RequirePackage{newfloat}
+
+% Pacote para geração da Lista de Símbolos, Nomenclatura e Abreviações:
+\RequirePackage{nomencl}
+\makenomenclature   % Inicializa a geração do arquivo .nlo
+
+\RequirePackage{hyperref, datetime}
+\RequirePackage{url}
+
+% Pacotes matemáticos e tipográficos fundamentais:
+\RequirePackage{array}
+\RequirePackage{subfigure}
+\RequirePackage{amsfonts}
+\RequirePackage{amstext}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage[thmmarks,amsmath]{ntheorem}
+\RequirePackage{boxedminipage}
+\RequirePackage{theorem}
+\RequirePackage{fancybox}
+\RequirePackage{enumerate}
+\RequirePackage{fancyhdr}
+\RequirePackage{ifthen}
+\RequirePackage{multirow}
+\RequirePackage{mathptmx}
+\RequirePackage{afterpage}
+\RequirePackage{rotating}
+\RequirePackage{makeidx}
+\RequirePackage{indentfirst}
+\RequirePackage{epigraph}
+\RequirePackage{latexsym}
+\RequirePackage{setspace}
+
+% 'notbib' desativa qualquer redefinição de bibliografia pelo tocbibind,
+% deixando o controle integral com o BibLaTeX/Biber:
+\RequirePackage[notlof,notlot,nottoc,notbib]{tocbibind}
+\RequirePackage{textcase}
+\RequirePackage{etoolbox} % Necessário para ganchos (\pretocmd, \AfterEndPreamble) e toggles
+\RequirePackage{tikz}
+
+% =========================================================================
+% SEÇÃO 2: SISTEMA DE REFERÊNCIAS BIBLIOGRÁFICAS (BIBLATEX COM BIBER)
+% =========================================================================
+% MOTIVAÇÃO DA MIGRAÇÃO PARA O MOTOR BIBER:
+% O BibTeX clássico dependia de arquivos de estilo compilados em C (.bst),
+% que não suportavam caracteres UTF-8 de forma nativa e quebravam com nomes
+% acentuados e pontuações brasileiras. O Biber lê diretamente o arquivo .bib
+% codificado em UTF-8, processa chaves, capitalização e ordenação com precisão
+% algorítmica e transfere os dados para o LaTeX via BibLaTeX.
+%
+% PARÂMETROS DO BIBLATEX CONFORME AS NORMAS DO PPGT (2019/2023):
+% - backend=biber   : Utiliza o executável moderno Biber para ordenação.
+% - style=authoryear: Adota o sistema institucional de chamada Autor-Data.
+% - natbib=true     : Permite o uso direto de \citet, \citep, \cite e aliases clássicos.
+% - giveninits=true : Converte prenomes de autores em iniciais maiúsculas (ex: Silva, J. A.).
+% - uniquename=init : Desambigua autores com mesmo sobrenome usando a inicial do prenome.
+% - maxcitenames=2  : No texto: cita até 2 autores por extenso (Autor1 & Autor2).
+% - mincitenames=1  : A partir de 3 autores: primeiro autor seguido de et al.
+% - maxbibnames=99  : Na lista bibliográfica: lista todos os autores sem truncar.
+% - minbibnames=1   : Garante exibição exaustiva na bibliografia final.
+% - dashed=false    : Não substitui autores idênticos consecutivos por travessão (proibido no PPGT).
+\RequirePackage{csquotes} % Recomendado pelo BibLaTeX quando o babel está ativo
+\RequirePackage[
+  backend=biber,
+  style=authoryear,
+  natbib=true,
+  giveninits=true,
+  uniquename=init,
+  maxcitenames=2,
+  mincitenames=1,
+  maxbibnames=99,
+  minbibnames=1,
+  dashed=false
+]{biblatex}
+
+% Localização e inclusão automática da base bibliográfica (.bib):
+\IfFileExists{bibliografia/referencias.bib}{%
+  \addbibresource{bibliografia/referencias.bib}%
+}{%
+  \IfFileExists{referencias.bib}{%
+    \addbibresource{referencias.bib}%
+  }{}%
+}
+
+% -------------------------------------------------------------------------
+% 2.1 Dimensões Físicas e Espaçamento da Bibliografia (Normas PPGT)
+% -------------------------------------------------------------------------
+\setlength{\bibhang}{1.25cm}             % Recuo especial da 2ª linha (hanging indent) de 1,25 cm
+\setlength{\bibitemsep}{0pt}             % Sem espaço extra entre referências (igual ao modelo .docx)
+\renewcommand*{\bibfont}{\singlespacing} % Espaçamento interlinear simples dentro de cada referência
+
+% -------------------------------------------------------------------------
+% 2.2 Ordenação e Delimitadores de Nomes de Autores
+% -------------------------------------------------------------------------
+% Formatação na bibliografia final: SOBRENOME, Iniciais para TODOS os autores:
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+
+% Delimitadores entre autores: vírgula entre os primeiros e ampersand (&) antes do último:
+\DeclareDelimFormat{multinamedelim}{\addcomma\space}
+\DeclareDelimFormat{finalnamedelim}{\addspace\&\space}
+\DeclareDelimFormat[bib,biblist]{finalnamedelim}{\addspace\&\space}
+
+% Padrão textual do "et al." em itálico e prefixo de páginas sempre "p." (sem "pp.") para o PPGT:
+\DefineBibliographyStrings{brazilian}{%
+  andothers = {\textit{et\addabbrvspace al\adddot}},%
+  page      = {p\adddot},%
+  pages     = {p\adddot},%
+}
+\DefineBibliographyStrings{english}{%
+  page      = {p\adddot},%
+  pages     = {p\adddot},%
+}
+
+% Pontuação entre ano e título na bibliografia (PPGT: sem ponto final após o ano):
+\DeclareDelimFormat[bib,biblist]{nametitledelim}{\addspace}
+\renewcommand*{\labelnamepunct}{\addspace}
+
+% Títulos de artigos e trabalhos em anais sem aspas (padrão PPGT):
+\DeclareFieldFormat[article,inproceedings,incollection,inbook,thesis,report,misc,online]{title}{#1}
+
+% Paginação sempre com prefixo "p." único (ex: p. 215-224), nunca "pp.":
+\DeclareFieldFormat{pages}{p\adddot\addnbspace #1}
+
+% Formatação de volume e número/fascículo para periódicos (Normas PPGT: v. X (Y)):
+\DeclareFieldFormat[article,periodical]{volume}{v\adddot\addnbspace #1}
+\DeclareFieldFormat[article,periodical]{number}{\mkbibparens{#1}}
+
+% Delimitador entre nome do periódico e volume (adiciona vírgula antes de "v. X (Y)"):
+\renewbibmacro*{journal+issuetitle}{%
+  \usebibmacro{journal}%
+  \setunit*{\addcomma\space}%
+  \iffieldundef{series}
+    {}
+    {\newunit
+     \printfield{series}%
+     \setunit*{\addcomma\space}}%
+  \usebibmacro{volume+number+eid}%
+  \setunit{\addspace}%
+  \usebibmacro{issue+date}%
+  \setunit{\addcolon\space}%
+  \usebibmacro{issue}%
+  \newunit}
+
+\renewbibmacro*{volume+number+eid}{%
+  \printfield{volume}%
+  \setunit*{\addspace}%
+  \printfield{number}%
+  \setunit{\addcomma\space}%
+  \printfield{eid}}
+
+% Remove o prefixo "In:" para artigos publicados em revistas/periódicos:
+\renewbibmacro*{in:}{%
+  \ifentrytype{article}{}{%
+    \bibstring{in}%
+    \printunit{\intitlepunct}%
+  }%
+}
+
+% -------------------------------------------------------------------------
+% 2.3 Controle de Capitalização dos Sobrenomes dos Autores (Regra Estrita PPGT)
+% -------------------------------------------------------------------------
+% O PPGT exige estritamente:
+% - Na Bibliografia: Sobrenome sempre em MAIÚSCULAS (ex: CUNHA, A. B. L. N. & SETTI, J. R.)
+% - Citações Parentéticas (\citep, \parencite, \cite): Sobrenome em MAIÚSCULAS (ex: CUNHA & SETTI, 2006)
+% - Citações Textuais Narrativas (\citet, \textcite): Iniciais em maiúsculo (ex: Cunha & Setti, 2006)
+\newtoggle{ft@uppercase@family}
+\togglefalse{ft@uppercase@family}
+
+\renewcommand*{\mkbibnamefamily}[1]{%
+  \iftoggle{ft@uppercase@family}{\MakeUppercase{#1}}{#1}%
+}
+
+\AtBeginBibliography{%
+  \toggletrue{ft@uppercase@family}%
+  \setlength{\bibhang}{1.25cm}%
+  \setlength{\bibitemsep}{0pt}%
+  \singlespacing%
+}
+
+\renewbibmacro*{cite}{%
+  \toggletrue{ft@uppercase@family}%
+  \iffieldundef{shorthand}
+    {\ifboolexpr{test {\ifnameundef{labelname}}
+                 or test {\iffieldundef{labelyear}}}
+       {\usebibmacro{cite:label}%
+        \setunit{\printdelim{nonameyeardelim}}}
+       {\printnames{labelname}%
+        \setunit{\printdelim{nameyeardelim}}}%
+     \usebibmacro{cite:labeldate+extradate}}
+    {\usebibmacro{cite:shorthand}}}
+
+\renewbibmacro*{textcite}{%
+  \togglefalse{ft@uppercase@family}%
+  \ifnameundef{labelname}
+    {\iffieldundef{shorthand}
+       {\usebibmacro{cite:label}%
+        \setunit{%
+          \global\booltrue{cbx:parens}%
+          \printdelim{nonameyeardelim}\bibopenparen}%
+        \ifnumequal{\value{citecount}}{1}
+          {\usebibmacro{prenote}}
+          {}%
+        \usebibmacro{cite:labeldate+extradate}}
+       {\usebibmacro{cite:shorthand}}}
+    {\printnames{labelname}%
+     \setunit{%
+       \global\booltrue{cbx:parens}%
+       \printdelim{nameyeardelim}\bibopenparen}%
+     \ifnumequal{\value{citecount}}{1}
+       {\usebibmacro{prenote}}
+       {}%
+     \usebibmacro{citeyear}}}
+
+% -------------------------------------------------------------------------
+% 2.4 Cabeçalho da Bibliografia no Sumário (TOC)
+% -------------------------------------------------------------------------
+% Igual ao modelo .docx: título em 12pt, negrito, alinhado à esquerda.
+\defbibheading{ppgt}[\bibname]{%
+  \def\ft@schapter@align{\raggedright}%
+  \chapter*{#1}%
+  \def\ft@schapter@align{\centering}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+}
+
+% Estilo menor para URLs em referências bibliográficas:
+\def\url@leostyle{%
+  \@ifundefined{selectfont}{\def\UrlFont{\sf}}{\def\UrlFont{\small\ttfamily}}}
+\urlstyle{leostyle}
+
+% =========================================================================
+% SEÇÃO 3: METADADOS SEMÂNTICOS DO TRABALHO
+% =========================================================================
+\newcommand{\numpublicacao}[1]{\def\numpublicacaostr{#1}}
+\newcommand{\siglapublicacao}[1]{\def\siglapublicacaostr{#1}}
+\newcommand{\autoremail}[1]{\def\autoremailstr{#1}}
+\newcommand{\autorendereco}[1]{\def\autorenderecostr{#1}}
+
+% =========================================================================
+% SEÇÃO 4: MOTOR DE DUAS PASSADAS (.AUX) PARA FICHA CATALOGRÁFICA
+% =========================================================================
+% Este bloco resolve automaticamente a quantidade de páginas pré-textuais
+% (em algarismos romanos, ex: "xiii") e a quantidade de páginas totais
+% (em algarismos arábicos, ex: "142 p.") exibidas na Ficha Catalográfica.
+\newif\ifft@manual@pretextual
+\ft@manual@pretextualfalse
+\def\ft@pretextual@pages{xiii} % Valor inicial padrão antes da primeira leitura do .aux
+
+\def\ft@save@pretextual@pages#1{%
+  \ifft@manual@pretextual\else
+    \gdef\ft@pretextual@pages{#1}%
+  \fi
+}
+
+\def\ft@set@pretextual#1{%
+  \ft@manual@pretextualtrue
+  \gdef\ft@pretextual@pages{#1}%
+}
+
+% Permite tanto uso como valor (\paginaspretextuais,) 
+% quanto definição manual (\paginaspretextuais{xii} ou \setpaginaspretextuais{xii})
+\newcommand{\paginaspretextuais}{%
+  \@ifnextchar\bgroup{\ft@set@pretextual}{\ft@pretextual@pages}%
+}
+\newcommand{\setpaginaspretextuais}[1]{\ft@set@pretextual{#1}}
+
+% Gravação do total de páginas pré-textuais no .aux na transição para o corpo principal:
+\def\ft@record@pretextual{%
+  \ifx\ft@pretextual@recorded\@undefined
+    \global\let\ft@pretextual@recorded\@empty
+    \if@openright\cleardoublepage\else\clearpage\fi
+    \edef\ft@last@roman{\romannumeral\numexpr\c@page-1\relax}%
+    \if@filesw
+      \immediate\write\@auxout{\string\ft@save@pretextual@pages{\ft@last@roman}}%
+    \fi
+  \fi
+}
+
+% Gancho em \mainmatter para capturar a virada das páginas preliminares:
+\@ifundefined{mainmatter}{}{%
+  \let\ft@orig@mainmatter\mainmatter
+  \renewcommand{\mainmatter}{%
+    \ft@record@pretextual
+    \ft@orig@mainmatter
+  }%
+}
+
+% Gancho para chamadas manuais de \pagenumbering{arabic}:
+\let\ft@orig@pagenumbering\pagenumbering
+\renewcommand{\pagenumbering}[1]{%
+  \def\ft@temp@arabic{arabic}%
+  \def\ft@temp@arg{#1}%
+  \ifx\ft@temp@arabic\ft@temp@arg
+    \ft@record@pretextual
+  \fi
+  \ft@orig@pagenumbering{#1}%
+}
+
+% Cálculo das páginas totais (arábicas):
+\def\ft@total@pages{1} % Valor padrão inicial
+
+\def\ft@save@total@pages#1{%
+  \gdef\ft@total@pages{#1}%
+}
+
+\newcommand{\totalpgsstr}{\ft@total@pages}
+
+\AtEndDocument{%
+  \clearpage % Descarrega todas as figuras e tabelas flutuantes pendentes
+  \if@filesw
+    \edef\ft@last@page{\the\numexpr\c@page-1\relax}%
+    \immediate\write\@auxout{\string\ft@save@total@pages{\ft@last@page}}%
+  \fi
+}
+
+% Palavras-chave:
+\def\palavrachaveistr{}
+\def\palavrachaveiistr{}
+\def\palavrachaveiiistr{}
+\def\palavrachaveivstr{}
+\def\palavrachavevstr{}
+\def\palavrachavevistr{}
+
+\newcommand{\palavrachavei}[1]{\def\palavrachaveistr{#1}}
+\newcommand{\palavrachaveii}[1]{\def\palavrachaveiistr{#1}}
+\newcommand{\palavrachaveiii}[1]{\def\palavrachaveiiistr{#1}}
+\newcommand{\palavrachaveiv}[1]{\def\palavrachaveivstr{#1}}
+\newcommand{\palavrachavev}[1]{\def\palavrachavevstr{#1}}
+\newcommand{\palavrachavevi}[1]{\def\palavrachavevistr{#1}}
+
+\newcommand{\palavraschave}{%
+  \palavrachaveistr%
+  \ifx\palavrachaveiistr\@empty\else, \palavrachaveiistr\fi%
+  \ifx\palavrachaveiiistr\@empty\else, \palavrachaveiiistr\fi%
+  \ifx\palavrachaveivstr\@empty\else, \palavrachaveivstr\fi%
+  \ifx\palavrachavevstr\@empty\else, \palavrachavevstr\fi%
+  \ifx\palavrachavevistr\@empty\else, \palavrachavevistr\fi%
+}
+
+% Extração automática de dia, mês e ano a partir do formato ISO (AAAA-MM-DD):
+\def\dianum{\the\day}
+\def\mesnum{\the\month}
+\def\anonome{\the\year}
+\def\mesnome{%
+  \ifcase\mesnum\or
+    Janeiro\or Fevereiro\or Março\or Abril\or Maio\or Junho\or
+    Julho\or Agosto\or Setembro\or Outubro\or Novembro\or Dezembro\fi
+}
+
+\def\ft@parse@iso@date#1-#2-#3\@nil{%
+  \def\anonome{#1}%
+  \def\mesnum{\number#2}%
+  \def\dianum{\number#3}%
+}
+
+\renewcommand{\date}[1]{%
+  \gdef\@date{#1}%
+  \in@{-}{#1}%
+  \ifin@
+    \ft@parse@iso@date#1\@nil
+  \fi
+}
+
+% Comandos legados para sobrescrita manual:
+\newcommand{\dia}[1]{\def\dianum{#1}}
+\newcommand{\mes}[1]{\def\mesnome{#1}}
+\newcommand{\ano}[1]{\def\anonome{#1}}
+
+% Membros da banca examinadora:
+\def\membrodabancainome{}
+\def\membrodabancaifuncaonome{Orientador}
+\def\membrodabancaiinome{}
+\def\membrodabancaiifuncaonome{Examinador interno}
+\def\membrodabancaiiinome{}
+\def\membrodabancaiiifuncaonome{Examinador externo}
+\def\membrodabancaivnome{}
+\def\membrodabancaivfuncaonome{Co-orientador}
+
+\newcommand{\membrodabancai}[1]{\def\membrodabancainome{#1}}
+\newcommand{\membrodabancaii}[1]{\def\membrodabancaiinome{#1}}
+\newcommand{\membrodabancaiii}[1]{\def\membrodabancaiiinome{#1}}
+\newcommand{\membrodabancaiv}[1]{\def\membrodabancaivnome{#1}}
+\newcommand{\membrodabancaifuncao}[1]{\def\membrodabancaifuncaonome{#1}}
+\newcommand{\membrodabancaiifuncao}[1]{\def\membrodabancaiifuncaonome{#1}}
+\newcommand{\membrodabancaiiifuncao}[1]{\def\membrodabancaiiifuncaonome{#1}}
+\newcommand{\membrodabancaivfuncao}[1]{\def\membrodabancaivfuncaonome{#1}}
+
+\newcommand{\orientador}[2][Orientador]{\membrodabancai{#2}\membrodabancaifuncao{#1}}
+\newcommand{\coorientador}[2][Co-orientador]{\membrodabancaiv{#2}\membrodabancaivfuncao{#1}}
+\newcommand{\examinadorinterno}[2][Examinador interno]{\membrodabancaii{#2}\membrodabancaiifuncao{#1}}
+\newcommand{\examinadorexterno}[2][Examinador externo]{\membrodabancaiii{#2}\membrodabancaiiifuncao{#1}}
+
+\newcommand{\tipodemonografia}[1]{\def\tipodemonografianome{#1}}
+\newcommand{\grau}[1]{\def\graunome{#1}}
+\newcommand{\area}[1]{\def\areastr{#1}}
+\newcommand{\siglaarea}[1]{\def\siglaareastr{#1}}
+\newcommand{\titulacao}[1]{\def\titulacaostr{#1}}
+
+% =========================================================================
+% SEÇÃO 5: MOTOR DE TRATAMENTO DE NOMES E EXTRAÇÃO DE INICIAIS
+% =========================================================================
+\def\ultimosobrenomeautorstr{}
+\def\prenomesautorstr{}
+
+% Nome completo configurado obrigatoriamente a partir de prenomes e último sobrenome
+\newcommand{\nomecompletoautor}{\prenomesautorstr\ \ultimosobrenomeautorstr}
+
+% Define @author a partir de \nomecompletoautor
+\def\ft@define@author{%
+  \gdef\@author{\nomecompletoautor}%
+}
+
+\newcommand{\ultimosobrenomeautor}[1]{%
+  \def\ultimosobrenomeautorstr{#1}%
+  \ft@define@author
+}
+\newcommand{\prenomesautor}[1]{%
+  \def\prenomesautorstr{#1}%
+  \ft@define@author
+}
+\newcommand{\sobrenomeautor}[1]{\ultimosobrenomeautor{#1}}
+
+% Inicializa @author a partir de \nomecompletoautor
+\ft@define@author
+
+% Nome formatado para a Ficha Catalográfica: SOBRENOME, PRENOMES
+\newcommand{\autorreferenciacatalografica}{%
+  \ifx\ultimosobrenomeautorstr\@empty
+    \begingroup
+      \def\\{, }%
+      \MakeTextUppercase{\@author}%
+    \endgroup
+  \else
+    \MakeTextUppercase{\ultimosobrenomeautorstr, \prenomesautorstr}%
+  \fi
+}
+
+% Extração recursiva de iniciais de prenomes (separados por espaço):
+\def\ft@process@initials#1 {%
+  \def\ft@temp{#1}%
+  \def\ft@stop{ENDINITIALS}%
+  \ifx\ft@temp\ft@stop
+    % Sentinela encontrado, encerra a recursão com segurança
+  \else
+    \ft@check@particle{#1}%
+    \expandafter\ft@process@initials
+  \fi
+}
+
+% A trava \@empty garante que o TeX preserve o espaço obrigatório após ENDINITIALS
+\def\ft@invoke@initials#1{\ft@process@initials#1 ENDINITIALS \@empty}
+
+\newcommand{\iniciais}[1]{%
+  \expandafter\ft@invoke@initials\expandafter{#1}%
+}
+
+% Filtro de partículas nobiliárquicas e estrangeiras (não geram iniciais):
+\def\ft@check@particle#1{%
+  \def\ft@temp{#1}%
+  \ifx\ft@temp\@empty\else % Proteção extra contra espaços duplicados
+    \ifthenelse{%
+      \equal{#1}{da}\OR\equal{#1}{de}\OR\equal{#1}{do}\OR%
+      \equal{#1}{das}\OR\equal{#1}{dos}\OR\equal{#1}{e}\OR%
+      \equal{#1}{Da}\OR\equal{#1}{De}\OR\equal{#1}{Do}\OR%
+      \equal{#1}{Das}\OR\equal{#1}{Dos}\OR\equal{#1}{E}\OR%
+      \equal{#1}{van}\OR\equal{#1}{von}\OR\equal{#1}{la}\OR\equal{#1}{di}\OR%
+      \equal{#1}{del}\OR\equal{#1}{du}\OR\equal{#1}{des}\OR\equal{#1}{der}\OR%
+      \equal{#1}{ten}\OR\equal{#1}{zu}\OR\equal{#1}{le}\OR\equal{#1}{y}%
+    }{%
+      % Partícula conectiva ignorada
+    }{%
+      \MakeTextUppercase{\expandafter\@car#1\@nil}.\space
+    }%
+  \fi
+}
+
+% Iniciais dos prenomes do autor (utiliza \prenomesautorstr ou inicial do autor)
+\newcommand{\iniciaisautor}{%
+  \ifx\prenomesautorstr\@empty
+    \MakeTextUppercase{\expandafter\@car\@author\@nil}.%
+  \else
+    \iniciais{\prenomesautorstr}%
+  \fi
+}
+
+% Nome formatado para referência bibliográfica na ficha: SOBRENOME, I. N.
+\newcommand{\autorreferenciabibliografica}{%
+  \ifx\ultimosobrenomeautorstr\@empty
+    \begingroup
+      \def\\{, }%
+      \MakeTextUppercase{\@author}%
+    \endgroup
+  \else
+    \MakeTextUppercase{\ultimosobrenomeautorstr}, \iniciaisautor
+  \fi
+}
+
+% Comandos legados de compatibilidade:
+\newcommand{\titulolinhai}[1]{\title{#1}}
+\newcommand{\titulolinhaii}[1]{\def\temp@t{#1}\ifx\temp@t\@empty\else\g@addto@macro\@title{\\#1}\fi}
+\newcommand{\titulolinhaiii}[1]{\def\temp@t{#1}\ifx\temp@t\@empty\else\g@addto@macro\@title{\\#1}\fi}
+\newcommand{\titulolinhaiv}[1]{\def\temp@t{#1}\ifx\temp@t\@empty\else\g@addto@macro\@title{\\#1}\fi}
+
+\newcommand{\autori}[1]{\author{#1}}
+\newcommand{\autorii}[1]{\def\temp@a{#1}\ifx\temp@a\@empty\else\g@addto@macro\@author{\\#1}\fi}
+\newcommand{\autoriii}[1]{\def\temp@a{#1}\ifx\temp@a\@empty\else\g@addto@macro\@author{\\#1}\fi}
+
+\def\autorinome{\@author}
+\def\autoriinome{}
+\def\autoriiinome{}
+
+% Desativa quebras de linha em strings PDF (evita avisos no hyperref)
+\pdfstringdefDisableCommands{%
+  \def\\{ }%
+}
+
+% =========================================================================
+% SEÇÃO 6: ELEMENTOS PRÉ-TEXTUAIS AUTOMÁTICOS
+% =========================================================================
+% -------------------------------------------------------------------------
+% 6.1 Capa Principal com Caixa Azul Dinâmica (TikZ)
+% -------------------------------------------------------------------------
+\newcommand{\capaprincipal}{
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\AddToShipoutPictureBG*{%
+  \AtPageUpperLeft{%
+    \raisebox{-\height}{\includegraphics[width=\paperwidth]{formatacao/logotipos/logo_unb.pdf}}%
+  }%
+}
+\begin{center}
+\vspace*{8cm}
+
+\vspace*{\fill}
+
+{\Large\bfseries\MakeUppercase{\@title}\par}
+\vspace{0.8cm}
+
+{\large\bfseries\MakeUppercase{\@author}\par}
+
+\vspace*{\fill}
+
+% Cálculo de coordenadas absolutas via TikZ para cobrir a metade inferior da página com a cor azul UnB:
+\smash{\tikz[remember picture, overlay] \fill[unbblue] (current page.west |- 0,0) rectangle (current page.south east);}
+
+\vspace*{\fill}
+
+{\color{white}
+{\large\bfseries\MakeUppercase{\tipodemonografianome\ de\ \titulacaostr\ em\ \areastr}\par}
+\vspace{\fill}
+
+{\Large\bfseries FACULDADE DE TECNOLOGIA}\\[1cm]
+{\huge\bfseries UNIVERSIDADE DE BRASÍLIA}
+}
+
+\end{center}
+\hypersetup{pageanchor=true}
+\end{titlepage}
+}
+
+% Tamanho de fonte exato em pontos (o modelo .docx usa 12, 14 e 16 pt):
+\newcommand{\ft@pt}[1]{\fontsize{#1}{\dimexpr #1pt*6/5\relax}\selectfont}
+
+% -------------------------------------------------------------------------
+% 6.2 Contracapa (Folha de Rosto: página i, número não exibido)
+% -------------------------------------------------------------------------
+\newcommand{\contracapa}{
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\thispagestyle{empty}
+\begin{center}
+{\ft@pt{14}\bfseries UNIVERSIDADE DE BRASÍLIA}\\[0.2cm]
+{\ft@pt{14}\bfseries FACULDADE DE TECNOLOGIA}\\[0.2cm]
+{\ft@pt{14}\bfseries DEPARTAMENTO DE ENGENHARIA CIVIL E AMBIENTAL}\\[0.2cm]
+
+\vspace*{1.0cm}
+\vspace*{\fill}
+
+{\ft@pt{16}\bfseries\MakeUppercase{\@title}\par}
+
+\vspace{1.0cm}
+
+{\ft@pt{16}\bfseries\MakeUppercase{\@author}\par}
+
+\vspace{1cm}
+\vspace*{\fill}
+
+{\ft@pt{14}\bfseries 
+\ifthenelse{\equal{\orientadorfichastr}{}}{%
+  ORIENTADOR:\space\MakeUppercase{\membrodabancainome}%
+}{%
+  ORIENTADOR:\space\MakeUppercase{\orientadorfichastr}%
+}
+
+\ifthenelse{\equal{\coorientadorfichastr}{}}{%
+  \ifthenelse{\equal{\membrodabancaivnome}{}}{}{%
+    \vspace{0.4cm}%
+    {\bfseries COORIENTADOR:\space\MakeUppercase{\membrodabancaivnome}\par}%
+  }%
+}{%
+  \vspace{0.4cm}%
+  {\bfseries COORIENTADOR:\space\MakeUppercase{\coorientadorfichastr}\par}%
+}
+}
+  
+\vspace*{\fill}
+
+{\ft@pt{14}\bfseries\MakeUppercase{\tipodemonografianome\ de\ \titulacaostr\ em\ \areastr}}
+\vspace*{\fill}
+
+\ifthenelse{\equal{\numpublicacaostr}{}}{}{{\ft@pt{14}\bfseries PUBLICAÇÃO:\space\numpublicacaostr}\\[0.2cm]}
+{\ft@pt{14}\bfseries\MakeUppercase{BRASÍLIA/DF:\space\mesnome/\anonome}}
+\end{center}
+\clearpage
+}
+
+% -------------------------------------------------------------------------
+% 6.3 Folha de Assinaturas (Folha de Aprovação: página ii, número visível)
+% -------------------------------------------------------------------------
+\newcommand{\capaassinaturas}{
+\clearpage
+\pagestyle{fancy}
+\thispagestyle{fancy}
+\renewcommand{\baselinestretch}{1.15}\selectfont
+  \begin{center}
+    {\ft@pt{14}\bfseries UNIVERSIDADE DE BRASÍLIA}\\
+    {\ft@pt{14}\bfseries FACULDADE DE TECNOLOGIA}\\
+    {\ft@pt{14}\bfseries DEPARTAMENTO DE ENGENHARIA CIVIL E AMBIENTAL}
+
+    \vspace*{\fill}
+    
+    {\ft@pt{14}\bfseries\MakeUppercase{\@title}\par}
+
+    \vspace*{\fill}
+
+    {\ft@pt{14}\bfseries\MakeUppercase{\@author}\par}
+  \end{center}
+
+  {\bfseries \MakeUppercase{\tipodemonografianome\ DE\ \titulacaostr\ SUBMETIDA AO PROGRAMA DE PÓS-GRADUAÇÃO EM \areastr\ DO DEPARTAMENTO DE ENGENHARIA CIVIL E AMBIENTAL DA FACULDADE DE TECNOLOGIA DA UNIVERSIDADE DE BRASÍLIA COMO PARTE DOS REQUISITOS NECESSÁRIOS PARA A OBTENÇÃO DO GRAU DE \graunome\ EM \areastr.}}
+
+  \vspace*{\fill}
+
+  {\bfseries APROVADA POR:}
+
+  \vspace{0.6cm}
+
+  \textbf{\begin{tabular}{l}
+  \ifthenelse{\equal{\membrodabancainome}{}}{}{%
+      \rule{8cm}{0.4pt} \\
+      \membrodabancainome \\
+      (\MakeUppercase{\membrodabancaifuncaonome}) \\[1cm]}%
+  \ifthenelse{\equal{\membrodabancaivnome}{}}{}{%
+      \rule{8cm}{0.4pt} \\
+      \membrodabancaivnome \\
+      (\MakeUppercase{\membrodabancaivfuncaonome}) \\[1cm]}%
+  \ifthenelse{\equal{\membrodabancaiinome}{}}{}{%
+      \rule{8cm}{0.4pt} \\
+      \membrodabancaiinome \\
+      (\MakeUppercase{\membrodabancaiifuncaonome}) \\[1cm]}%
+  \ifthenelse{\equal{\membrodabancaiiinome}{}}{}{%
+      \rule{8cm}{0.4pt} \\
+      \membrodabancaiiinome \\
+      (\MakeUppercase{\membrodabancaiiifuncaonome})}%
+  \end{tabular}
+  }
+
+  {\bfseries\MakeUppercase{BRASÍLIA/DF, \dianum\ DE\ \mesnome\ DE\ \anonome.}}
+\clearpage
+}
+
+\newcommand{\codigocutter}[1]{\def\codigocutterstr{#1}}
+\def\orientadorfichastr{}
+\def\orientadorfichainversostr{}
+\newcommand{\orientadorficha}[1]{\def\orientadorfichastr{#1}}
+\newcommand{\coorientadorficha}[1]{\def\coorientadorfichastr{#1}}
+\coorientadorficha{} % Inicializado vazio por padrão (opcional)
+\newcommand{\orientadorfichainverso}[1]{\def\orientadorfichainversostr{#1}}
+\newcommand{\coorientadorfichainverso}[1]{\def\coorientadorfichainversostr{#1}}
+\coorientadorfichainverso{} % Inicializado vazio por padrão (opcional)
+
+% Comando facilitador para configuração unificada de coorientador (opcional):
+\newcommand{\configurarcoorientador}[4][Co-orientador]{%
+  \coorientadorficha{#2}%
+  \coorientadorfichainverso{#3}%
+  \membrodabancaiv{#4}%
+  \membrodabancaivfuncao{#1}%
+}
+
+
+% -------------------------------------------------------------------------
+% 6.4 Ficha Catalográfica e Cessão de Direitos (página iii, número visível)
+% -------------------------------------------------------------------------
+% Formato igual ao modelo .docx do PPGT: quadro com autor, título, paginação
+% (pré-textuais em romanos + total em arábicos), palavras-chave numeradas e
+% entradas secundárias "I – ENC/FT/UnB" e "II – Título (série)".
+\newcommand{\fichakeys}[6]{%
+  \begin{tabular}{@{\hspace{1.25cm}} p{\dimexpr 0.5\linewidth - 1.25cm - \tabcolsep \relax} p{\dimexpr 0.5\linewidth - \tabcolsep \relax} @{}}
+    1 -- #1 \ifthenelse{\equal{#2}{}}{}{& 2 -- #2} \\
+    \ifthenelse{\equal{#3}{}}{}{3 -- #3 \ifthenelse{\equal{#4}{}}{}{& 4 -- #4} \\}%
+    \ifthenelse{\equal{#5}{}}{}{5 -- #5 \ifthenelse{\equal{#6}{}}{}{& 6 -- #6} \\}%
+    I -- \siglaareastr/FT/UnB & II -- Título (série)
+  \end{tabular}%
+}
+
+\newcommand{\fichacatalografica}{
+\clearpage
+\pagestyle{fancy}
+\thispagestyle{fancy}
+\renewcommand{\baselinestretch}{1.15}\selectfont
+\parskip=12pt
+\noindent{\bfseries FICHA CATALOGRÁFICA}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \parskip=0pt
+  \autorreferenciacatalografica\par
+  {\begingroup\def\\{ }\@title\endgroup}. Brasília, \anonome.\par
+  \paginaspretextuais, \totalpgsstr\ p., 210x297mm (\siglaareastr/FT/UnB, \graunome, \areastr, \anonome).\par
+  \tipodemonografianome\ de \titulacaostr\ -- Universidade de Brasília. Faculdade de Tecnologia. Departamento de Engenharia Civil e Ambiental.\par
+  \vspace{6pt}%
+  \fichakeys{\palavrachaveistr}{\palavrachaveiistr}{\palavrachaveiiistr}{\palavrachaveivstr}{\palavrachavevstr}{\palavrachavevistr}%
+}}
+
+\vspace*{\fill}
+
+\noindent{\bfseries REFERÊNCIA BIBLIOGRÁFICA}
+
+\noindent\autorreferenciabibliografica (\anonome). {\begingroup\def\\{ }\@title\endgroup}. %
+\ifthenelse{\equal{\numpublicacaostr}{}}{}{Publicação \numpublicacaostr. }%
+Departamento de Engenharia Civil e Ambiental, Universidade de Brasília, Brasília, DF, \totalpgsstr\ p.
+
+\vspace*{\fill}
+
+\noindent{\bfseries CESSÃO DE DIREITOS}
+
+\noindent AUTOR: \nomecompletoautor\\
+TÍTULO DA \MakeUppercase{\tipodemonografianome}: {\begingroup\def\\{ }\@title\endgroup}.\\
+GRAU: \graunome \qquad\qquad ANO: \anonome
+
+\noindent É concedida à Universidade de Brasília permissão para reproduzir cópias desta \MakeLowercase{\tipodemonografianome\ de \titulacaostr} e para emprestar ou vender tais cópias somente para propósitos acadêmicos e científicos. O autor reserva outros direitos de publicação e nenhuma parte dessa \MakeLowercase{\tipodemonografianome\ de \titulacaostr} pode ser reproduzida sem autorização por escrito do autor.
+
+\vspace*{\fill}
+
+\noindent\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\\
+\nomecompletoautor\\
+\autoremailstr\\
+\autorenderecostr
+\clearpage
+}
+
+% -------------------------------------------------------------------------
+% 6.5 Dedicatória e Agradecimentos
+% -------------------------------------------------------------------------
+\newcommand{\dedicatoriaautori}[1]{\def\dedicatoriaautorinome{#1}}
+\newcommand{\dedicatoriaautorii}[1]{\def\dedicatoriaautoriinome{#1}}
+\newcommand{\dedicatoriaautoriii}[1]{\def\dedicatoriaautoriiinome{#1}}
+
+\newcommand{\dedicatoria}{
+\begin{titlepage}
+\begin{center}
+\vspace*{\fill}
+\begin{flushright}
+\large
+\ifthenelse{\equal{\autoriinome}{}}{
+	\ifthenelse{\equal{\autoriiinome}{}}
+		{\bfseries Dedicatória \space}
+		{\bfseries Dedicatórias}}
+	{\bfseries Dedicatórias} 
+\end{flushright}
+\begin{center}
+	\ifthenelse{\equal{\autoriinome}{}}{
+		\begin{tabular}{p{0.90\textwidth}}
+			\textit{\dedicatoriaautorinome}\\
+		 \\
+		\raggedleft\textit{\autorinome}
+		\end{tabular}
+	}{
+	\ifthenelse{\equal{\autoriiinome}{}}{
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+			\textit{\dedicatoriaautorinome} & &
+			\textit{\dedicatoriaautoriinome}.
+		\end{tabular}
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+		& \\
+		\raggedleft\textit{\autoriinome} & &
+		\raggedleft\textit{\autorinome}
+		\end{tabular}
+	}{
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+		 	& \\
+			& & \textit{\dedicatoriaautorinome} 
+		\end{tabular}
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+			& \\
+			& & \raggedleft\textit{\autorinome}
+		\end{tabular}
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+			& \\
+			& & \textit{\dedicatoriaautoriinome}
+		\end{tabular}
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+			& \\
+			& & \raggedleft\textit{\autoriinome}
+		\end{tabular}
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+			& \\
+			& & \textit{\dedicatoriaautoriiinome}
+		\end{tabular}
+		\begin{tabular}{p{0.45\textwidth}p{0.01\textwidth}p{0.45\textwidth}}
+			& \\
+			& & \raggedleft\textit{\autoriiinome}
+		\end{tabular}
+	}
+	}
+\end{center}
+\vspace*{2cm}
+\end{center}
+\hypersetup{pageanchor=true}
+\end{titlepage}
+}
+
+\newcommand{\agradecimentosautori}[1]{\def\agradecimentosautorinome{#1}}
+\newcommand{\agradecimentosautorii}[1]{\def\agradecimentosautoriinome{#1}}
+\newcommand{\agradecimentosautoriii}[1]{\def\agradecimentosautoriiinome{#1}}
+
+\newcommand{\agradecimentos}{
+\begin{titlepage}
+\begin{flushleft}
+\large\bfseries Agradecimentos 
+\end{flushleft}
+\begin{center}
+	\vspace*{1cm}
+	\begin{tabular}{p{0.9\textwidth}}
+		\textit{\agradecimentosautorinome}\\
+	  \\
+  	\raggedleft\textit{\autorinome}\\
+	\end{tabular}
+	\vspace*{1cm}
+	\ifthenelse{\equal{\autoriinome}{}}{}{
+		\begin{tabular}{p{0.9\textwidth}}
+			\textit{\agradecimentosautoriinome}\\
+	  	\\
+	  	\raggedleft\textit{\autoriinome}\\
+		\end{tabular}
+	}
+	\vspace*{1cm}
+	\ifthenelse{\equal{\autoriiinome}{}}{}{
+		\begin{tabular}{p{0.9\textwidth}}
+			\textit{\agradecimentosautoriiinome}\\
+	  	\\
+	  	\raggedleft\textit{\autoriiinome}\\
+		\end{tabular}
+	}
+\end{center}
+\hypersetup{pageanchor=true}
+\end{titlepage}
+}
+
+% -------------------------------------------------------------------------
+% Resumo do Capítulo (Epígrafe / Síntese Opcional):
+% Posiciona um pequeno parágrafo introdutório alinhado à direita com 50%
+% da largura do texto (\textwidth), em itálico, logo abaixo de \chapter.
+% -------------------------------------------------------------------------
+\newcommand{\resumodocapitulo}[1]{%
+\vspace*{-0.8cm}%
+\begin{flushright}%
+	\begin{tabular}{p{0.5\textwidth}}%
+		\itshape #1\\%
+	\end{tabular}%
+	\vspace*{-0.5cm}%
+\end{flushright}%
+}
+
+\newcommand{\resumo}[2]{
+\begin{flushright}
+\hrule
+\vspace*{4mm}\large\bfseries\uppercase{#1} \\
+\end{flushright}
+{\normalsize\noindent#2}
+}
+
+\newcommand{\setfontarial}{}
+\newcommand{\setfonttimes}{}
+
+% =========================================================================
+% SEÇÃO 7: APÊNDICES E ANEXOS (NORMAS PPGT: EN DASH '–' AUTOMÁTICO)
+% =========================================================================
+% DIFERENÇA CONCEITUAL:
+% - Apêndice: Documento elaborado pelo PRÓPRIO autor (questionários, códigos).
+% - Anexo    : Documento NÃO elaborado pelo autor (certidões, autorizações).
+% Ambos compartilham a formatação exigida pelo PPGT com meia-risca en dash:
+% "APÊNDICE A – TÍTULO" ou "ANEXO A – TÍTULO" tanto no cabeçalho quanto no Sumário.
+\newif\if@inappendix
+\@inappendixfalse
+\newif\if@inanexos
+\@inanexosfalse
+
+\let\ft@orig@appendix\appendix
+\renewcommand{\appendix}{%
+  \ft@orig@appendix
+  \@inappendixtrue
+  \@inanexosfalse
+  \iflanguage{english}{%
+    \def\appendixname{APPENDIX}%
+    \gdef\Appendixautorefname{Appendix}%
+  }{%
+    \def\appendixname{APÊNDICE}%
+    \gdef\Appendixautorefname{Apêndice}%
+  }%
+}
+
+\newcommand{\anexos}{%
+  \clearpage
+  \@inanexostrue
+  \@inappendixfalse
+  \iflanguage{english}{%
+    \def\appendixname{ANNEX}%
+    \gdef\@chapapp{ANNEX}%
+    \gdef\Appendixautorefname{Annex}%
+  }{%
+    \def\appendixname{ANEXO}%
+    \gdef\@chapapp{ANEXO}%
+    \gdef\Appendixautorefname{Anexo}%
+  }%
+  \setcounter{chapter}{0}%
+  \setcounter{section}{0}%
+  \gdef\thechapter{\Alph{chapter}}%
+  \renewcommand{\theHchapter}{anexo.\Alph{chapter}}%
+}
+
+
+% =========================================================================
+% SEÇÃO 8: SUMÁRIO (TOC) E LISTAS ESPECIALIZADAS
+% =========================================================================
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 1.0em \@plus\p@
+    \setlength\@tempdima{1.5em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      {#1}\nobreak\hfil\dotfill \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+% Recuos iguais aos do Sumário do modelo .docx: 0,42 cm (1.1) e 0,85 cm (1.1.1)
+\renewcommand*\l@section{\@dottedtocline{1}{0.42cm}{2.3em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{0.85cm}{3.2em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{1.5em}{3.6em}}
+
+\newcommand{\indice}{
+	{\renewcommand{\@dotsep}{0.5}\parskip=0pt\def\ft@schapter@size{14}\tableofcontents}
+}
+
+% Lista de Figuras:
+\newcommand{\listadefiguras}{
+	\begingroup
+	\makeatletter
+	\renewcommand*\l@figure{\@dottedtocline{1}{0em}{6.5em}}
+	\let\oldnumberline\numberline
+	\renewcommand{\numberline}[1]{\figurename~##1\enspace}% Título logo após o número, como no .docx
+	\makeatother
+	{\renewcommand{\@dotsep}{0.5}\parskip=0pt\listoffigures}
+	\endgroup
+}
+
+% Lista de Códigos fonte (por Manoel Campos):
+\newcommand{\listadecodigosfonte}{
+	\begingroup
+	\makeatletter
+	\renewcommand*\l@lstlisting{\@dottedtocline{1}{0em}{6.5em}}
+	\let\oldnumberline\numberline
+	\renewcommand{\numberline}[1]{\lstlistingname~##1\enspace}% Título logo após o número, como no .docx
+	\makeatother
+	{\renewcommand{\@dotsep}{0.5}\parskip=0pt\lstlistoflistings}
+	\endgroup
+}
+
+% Lista de Tabelas:
+\newcommand{\listadetabelas}{
+	\begingroup
+	\makeatletter
+	\renewcommand*\l@table{\@dottedtocline{1}{0em}{6.5em}}
+	\let\oldnumberline\numberline
+	\renewcommand{\numberline}[1]{\tablename~##1\enspace}% Título logo após o número, como no .docx
+	\makeatother
+	{\renewcommand{\@dotsep}{0.5}\parskip=0pt\listoftables}
+	\endgroup
+}
+
+% Lista de Quadros (PPGT):
+\DeclareFloatingEnvironment[
+	fileext=loq,
+	listname={LISTA DE QUADROS},
+	name=Quadro,
+	placement=tbhp
+]{quadro}
+
+\newcommand{\listadequadros}{
+	\begingroup
+	\makeatletter
+	\renewcommand*\l@quadro{\@dottedtocline{1}{0em}{6.5em}}
+	\let\oldnumberline\numberline
+	\renewcommand{\numberline}[1]{\quadroname~##1\enspace}% Título logo após o número, como no .docx
+	\makeatother
+	{\renewcommand{\@dotsep}{0.5}\parskip=0pt\listofquadros}
+	\endgroup
+}
+
+% Lista de símbolos, nomenclatura e abreviações (PPGT):
+\newcommand{\listadesimbolos}[1][2.5cm]{%
+	\pdfbookmark[0]{\nomname}{nomenclatura}%
+	{\renewcommand{\@dotsep}{0.5}\parskip=0pt\printnomenclature[#1]}%
+}
+\newcommand{\listadenomenclaturas}[1][2.5cm]{\listadesimbolos[#1]}
+\newcommand{\listadesiglas}[1][2.5cm]{\listadesimbolos[#1]}
+
+% Atalhos semânticos para inclusão de itens na lista de símbolos:
+\newcommand{\simbolo}[2]{\nomenclature{#1}{#2}}
+\newcommand{\sigla}[2]{\nomenclature{#1}{#2}}
+
+% =========================================================================
+% SEÇÃO 9: ESPAÇAMENTOS, PARÁGRAFOS E TIPOGRAFIA
+% =========================================================================
+% Espaçamento "1,5 linhas" igual ao do Word: em Times 12pt o Word usa 13,8pt por linha
+% simples, logo 1,5 linhas = 20,7pt. O \baselineskip do LaTeX em 12pt é 14,5pt, então
+% o fator equivalente é 20,7 / 14,5 = 1,43 (com 1.5 as linhas ficariam mais espaçadas que no .docx).
+\renewcommand{\baselinestretch}{1.43}
+
+\newcommand{\PreserveBacklash}[1]{\let\temp=\\#1\let\\=\temp}
+
+% Parágrafos sem recuo na 1ª linha e com 18pt de espaçamento entre si (PPGT 2023):
+\setlength{\parindent}{0pt}
+\parskip=18pt
+
+% Redefinição de cleardoublepage para limpar páginas vazias
+\def\cleardoublepage{\clearpage\if@twoside \ifodd\c@page\else
+ \hbox{}
+ \vspace*{\fill}
+ \thispagestyle{empty}
+ \newpage
+ \if@twocolumn\hbox{}\newpage\fi\fi\fi}
+
+% =========================================================================
+% CONFIGURAÇÃO DINÂMICA DE IDIOMAS (PORTUGUÊS / INGLÊS) VIA BABEL
+% =========================================================================
+\addto\captionsbrazilian{%
+  \def\contentsname{ÍNDICE}%
+  \def\listfigurename{LISTA DE FIGURAS}%
+  \def\listtablename{LISTA DE TABELAS}%
+  \def\lstlistlistingname{LISTA DE CÓDIGOS FONTE}%
+  \def\nomname{LISTA DE SÍMBOLOS, NOMENCLATURA E ABREVIAÇÕES}%
+  \def\figurename{Figura}%
+  \def\tablename{Tabela}%
+  \def\lstlistingname{Listagem}%
+  \def\chaptername{Capítulo}%
+  \def\bibname{REFERÊNCIAS BIBLIOGRÁFICAS}%
+  \def\appendixname{APÊNDICE}%
+  \def\listquadroname{LISTA DE QUADROS}%
+  \def\quadroname{Quadro}%
+  \def\fontename{Fonte}%
+  % Prefixos para referências cruzadas (\autoref) com inicial maiúscula (PPGT):
+  \def\chapterautorefname{Capítulo}%
+  \def\sectionautorefname{Seção}%
+  \def\subsectionautorefname{Subseção}%
+  \def\subsubsectionautorefname{Item}%
+  \def\figureautorefname{Figura}%
+  \def\tableautorefname{Tabela}%
+  \def\quadroautorefname{Quadro}%
+  \def\equationautorefname{Equação}%
+  \def\Appendixautorefname{Apêndice}%
+}
+
+\addto\captionsenglish{%
+  \def\contentsname{CONTENTS}%
+  \def\listfigurename{LIST OF FIGURES}%
+  \def\listtablename{LIST OF TABLES}%
+  \def\lstlistlistingname{LIST OF SOURCE CODES}%
+  \def\nomname{LIST OF SYMBOLS, NOMENCLATURE AND ABBREVIATIONS}%
+  \def\figurename{Figure}%
+  \def\tablename{Table}%
+  \def\lstlistingname{Listing}%
+  \def\chaptername{Chapter}%
+  \def\bibname{BIBLIOGRAPHIC REFERENCES}%
+  \def\appendixname{APPENDIX}%
+  \def\listquadroname{LIST OF CHARTS}%
+  \def\quadroname{Chart}%
+  \def\fontename{Source}%
+  % Prefixos para referências cruzadas (\autoref) em inglês:
+  \def\chapterautorefname{Chapter}%
+  \def\sectionautorefname{Section}%
+  \def\subsectionautorefname{Subsection}%
+  \def\subsubsectionautorefname{Item}%
+  \def\figureautorefname{Figure}%
+  \def\tableautorefname{Table}%
+  \def\quadroautorefname{Chart}%
+  \def\equationautorefname{Equation}%
+  \def\Appendixautorefname{Appendix}%
+}
+
+% Ativação inicial conforme o idioma selecionado no preâmbulo:
+\iflanguage{english}{\captionsenglish}{\captionsbrazilian}
+
+% =========================================================================
+% SEÇÃO 10: FORMATAÇÃO DE CAPÍTULOS E SEÇÕES (NORMAS PPGT)
+% =========================================================================
+% Cabeçalho de capítulo numerado (igual ao modelo .docx):
+% - capítulos: 14pt, negrito, centralizado, 12pt de espaço até o texto;
+% - "APÊNDICE A – TÍTULO" e "ANEXO A – TÍTULO": 12pt, negrito, centralizado.
+% O \parskip de 18pt do parágrafo seguinte já entra no espaço, por isso o -6pt.
+\newif\ifft@bigchapter
+\def\@makechapterhead#1{%
+  \vspace*{0pt}%
+  \ft@bigchaptertrue
+  \if@inappendix\ft@bigchapterfalse\fi
+  \if@inanexos\ft@bigchapterfalse\fi
+  {\parindent \z@ \centering \normalfont\ifft@bigchapter\ft@pt{14}\else\ft@pt{12}\fi\bfseries
+    \ifnum \c@secnumdepth >\m@ne
+      \if@inappendix
+        \appendixname\ \thechapter\ \textendash\ %
+      \else
+        \if@inanexos
+          \appendixname\ \thechapter\ \textendash\ %
+        \else
+          \thechapter\quad
+        \fi
+      \fi
+    \fi
+    \interlinepenalty\@M
+    #1\par\nobreak
+    \vskip -6\p@
+  }}
+
+% Cabeçalho de capítulo não numerado (ex: Resumo, Abstract, Listas, Referências).
+% Igual ao modelo .docx: 12pt, negrito, centralizado e 18pt até o texto.
+% Exceções: o ÍNDICE usa 14pt (\indice) e as REFERÊNCIAS ficam à esquerda (\defbibheading).
+\def\ft@schapter@align{\centering}
+\def\ft@schapter@size{12}
+\def\@makeschapterhead#1{%
+  \vspace*{0pt}%
+  {\parindent \z@ \ft@schapter@align
+    \normalfont
+    \interlinepenalty\@M
+    \ft@pt{\ft@schapter@size}\bfseries  #1\par\nobreak
+  }}
+
+% Definição unificada do comando \@chapter:
+\def\@chapter[#1]#2{%
+  \ifnum \c@secnumdepth >\m@ne
+    \if@mainmatter
+      \refstepcounter{chapter}%
+      \typeout{\@chapapp\space\thechapter.}%
+      \if@inappendix
+        \addcontentsline{toc}{chapter}{\appendixname\ \thechapter\ \textendash\ #1}%
+      \else
+        \if@inanexos
+          \addcontentsline{toc}{chapter}{\appendixname\ \thechapter\ \textendash\ #1}%
+        \else
+          \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+        \fi
+      \fi
+    \else
+      \addcontentsline{toc}{chapter}{#1}%
+    \fi
+  \else
+    \addcontentsline{toc}{chapter}{#1}%
+  \fi
+  \chaptermark{#1}%
+  \addtocontents{lof}{\protect\addvspace{10\p@}}%
+  \addtocontents{lot}{\protect\addvspace{10\p@}}%
+  \if@twocolumn
+    \@topnewpage[\@makechapterhead{#2}]%
+  \else
+    \@makechapterhead{#2}%
+    \@afterheading
+  \fi
+}
+
+% -------------------------------------------------------------------------
+% 10.1 Seções e Subseções
+% -------------------------------------------------------------------------
+% Igual ao modelo .docx: 12pt antes do título; depois dele vale o \parskip de 18pt.
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-12\p@ \@plus -2\p@ \@minus -2\p@}%
+                                   {1sp}%
+                                   {\normalfont\fontsize{12}{14}\selectfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-12\p@ \@plus -2\p@ \@minus -2\p@}%
+                                     {1sp}%
+                                     {\normalfont\normalsize\bfseries}}
+
+% -------------------------------------------------------------------------
+% 10.2 Regra Específica do 3º Nível em Letras (PPGT)
+% -------------------------------------------------------------------------
+% Formato (a), (b), (c)... (em vez de 1.1.1) em itálico, sem negrito e não numerado no Sumário:
+\renewcommand{\thesubsubsection}{(\alph{subsubsection})}
+\renewcommand{\p@subsubsection}{}
+
+% Igual ao modelo .docx: recuo de 1,25 cm na primeira linha, sem espaço extra antes.
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{1.25cm}%
+                                     {-1sp}%
+                                     {1sp}%
+                                     {\normalfont\normalsize\itshape}}
+
+% Espaçamento do número do subitem: espaço simples para (a), e \quad para seções/subseções
+\def\@seccntformat#1{%
+  \csname the#1\endcsname
+  \csname #1@cntsep\endcsname
+}
+\def\section@cntsep{\quad}
+\def\subsection@cntsep{\quad}
+\def\subsubsection@cntsep{\space}
+\def\paragraph@cntsep{\quad}
+\def\subparagraph@cntsep{\quad}
+
+% =========================================================================
+% SEÇÃO 11: CABEÇALHOS, RODAPÉS E INICIALIZAÇÃO NO DOCUMENTO
+% =========================================================================
+% Paginação no rodapé à direita, sem linha horizontal no cabeçalho (PPGT 2023):
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\thepage}%
+}
+
+\AfterEndPreamble{%
+	\sloppy % Formata o texto de forma justificada sem transbordar margens
+}
+
+\AtBeginDocument{%
+	\ifx\prenomesautorstr\@empty
+	  \ifx\ultimosobrenomeautorstr\@empty\else
+	    \ft@define@author
+	  \fi
+	\else
+	  \ft@define@author
+	\fi
+	\setcounter{secnumdepth}{3} % Numeração de seções no texto até nível 3
+	\setcounter{tocdepth}{2}    % Profundidade do Sumário até nível 2 (PPGT)
+	\iflanguage{english}{\captionsenglish}{\captionsbrazilian}%
+	\pagestyle{empty}		
+	
+	% O grupo impede que o espaçamento 1,15 e o \parskip das folhas de rosto,
+	% aprovação e ficha vazem para o resto do documento:
+	\begingroup
+	\capaprincipal
+	\contracapa
+	\capaassinaturas
+	\fichacatalografica
+	\endgroup
+	\normalsize
+	\pagestyle{fancy}% Numeração no rodapé à direita também nas demais páginas pré-textuais
+}
