@@ -47,6 +47,10 @@
 \prenomesautor{Todos os outros nomes e sobrenomes do Autor}
 % O comando \author{...} é configurado automaticamente: prenomes + último sobrenome.
 
+% Código Cutter da BCE (https://ficha.bce.unb.br/ficha/). Deixe vazio para a ficha no formato do
+% modelo .docx do PPGT; preencha com o código gerado pela BCE para a ficha no formato da BCE.
+\codigocutter{}
+
 % Data da defesa no formato ISO (AAAA-MM-DD): dia, mês e ano são extraídos automaticamente
 \date{2026-10-22}
 
@@ -71,15 +75,17 @@
 % ORIENTADOR (FOLHA DE ROSTO, FICHA CATALOGRÁFICA E BANCA EXAMINADORA)
 % =========================================================================
 \orientadorficha{Nome do Orientador}
+\orientadorfichainverso{Orientador, Nome do} % usado na ficha da BCE
 \membrodabancai{Prof. Dr. \orientadorfichastr, Titulação (Instituição)}
 \membrodabancaifuncao{Orientador}
 
 % =========================================================================
 % COORIENTADOR (OPCIONAL — DESCOMENTE APENAS SE HOUVER COORIENTADOR)
 % =========================================================================
-% Se NÃO houver coorientador, mantenha as 3 linhas abaixo comentadas (padrão).
+% Se NÃO houver coorientador, mantenha as 4 linhas abaixo comentadas (padrão).
 % Se HOUVER coorientador, basta descomentar e preencher os dados:
 %\coorientadorficha{Nome do Coorientador}
+%\coorientadorfichainverso{Coorientador, Nome do}
 %\membrodabancaiv{Prof. Dr. \coorientadorfichastr, Titulação (Instituição)}
 %\membrodabancaivfuncao{Co-orientador}
 

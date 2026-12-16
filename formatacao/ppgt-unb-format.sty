@@ -5,6 +5,9 @@
 %% da Faculdade de Tecnologia (FT) da Universidade de Brasília (UnB).
 %%
 %% Histórico de Desenvolvimento e Autoria:
+%% - 2026/12/16: Integração do fork de Samuel Seixas Martin (manual em .tex, normas, suíte comparativa,
+%%               ficha da BCE com código Cutter) com a formatação do modelo .docx; 12 pt entre referências e
+%%               título REFERÊNCIAS BIBLIOGRÁFICAS, por Gabriel Amaro Baxto.
 %% - 2026/12/16: Formatação igualada ao Modelo Oficial (.docx) do PPGT: legendas, títulos,
 %%               espaçamento 1,5 do Word, ficha catalográfica, folha de rosto e aprovação,
 %%               por Gabriel Amaro Baxto.
@@ -195,7 +198,7 @@
 % 2.1 Dimensões Físicas e Espaçamento da Bibliografia (Normas PPGT)
 % -------------------------------------------------------------------------
 \setlength{\bibhang}{1.25cm}             % Recuo especial da 2ª linha (hanging indent) de 1,25 cm
-\setlength{\bibitemsep}{0pt}             % Sem espaço extra entre referências (igual ao modelo .docx)
+\setlength{\bibitemsep}{12pt}            % 12 pt entre referências (Normas de redação PPGT 2023; linha em branco no modelo .docx)
 \renewcommand*{\bibfont}{\singlespacing} % Espaçamento interlinear simples dentro de cada referência
 
 % -------------------------------------------------------------------------
@@ -212,11 +215,15 @@
 
 % Padrão textual do "et al." em itálico e prefixo de páginas sempre "p." (sem "pp.") para o PPGT:
 \DefineBibliographyStrings{brazilian}{%
+  bibliography = {REFERÊNCIAS BIBLIOGRÁFICAS},% título da seção, como no modelo .docx
+  references   = {REFERÊNCIAS BIBLIOGRÁFICAS},%
   andothers = {\textit{et\addabbrvspace al\adddot}},%
   page      = {p\adddot},%
   pages     = {p\adddot},%
 }
 \DefineBibliographyStrings{english}{%
+  bibliography = {BIBLIOGRAPHIC REFERENCES},%
+  references   = {BIBLIOGRAPHIC REFERENCES},%
   page      = {p\adddot},%
   pages     = {p\adddot},%
 }
@@ -283,7 +290,7 @@
 \AtBeginBibliography{%
   \toggletrue{ft@uppercase@family}%
   \setlength{\bibhang}{1.25cm}%
-  \setlength{\bibitemsep}{0pt}%
+  \setlength{\bibitemsep}{12pt}%
   \singlespacing%
 }
 
@@ -779,7 +786,10 @@
 \clearpage
 }
 
+% Código Cutter da BCE (https://ficha.bce.unb.br/ficha/). Vazio: ficha no formato do modelo .docx do PPGT.
+% Preenchido: ficha no formato gerado pela BCE, com o código à esquerda (contribuição de Samuel Seixas Martin).
 \newcommand{\codigocutter}[1]{\def\codigocutterstr{#1}}
+\codigocutter{}
 \def\orientadorfichastr{}
 \def\orientadorfichainversostr{}
 \newcommand{\orientadorficha}[1]{\def\orientadorfichastr{#1}}
@@ -813,7 +823,7 @@
   \end{tabular}%
 }
 
-\newcommand{\fichacatalografica}{
+\newcommand{\fichacatalograficappgt}{
 \clearpage
 \pagestyle{fancy}
 \thispagestyle{fancy}
@@ -856,6 +866,72 @@ GRAU: \graunome \qquad\qquad ANO: \anonome
 \autoremailstr\\
 \autorenderecostr
 \clearpage
+}
+
+% Ficha no formato gerado pela BCE (usada quando \codigocutter{} está preenchido):
+\newcommand{\fichacatalograficabce}{
+\clearpage
+\pagestyle{fancy}
+\thispagestyle{fancy}
+\renewcommand{\baselinestretch}{1.15}\selectfont
+{\large\bfseries FICHA CATALOGRÁFICA}
+
+  \noindent
+  \begin{tabular}{|p{2cm} p{13cm}|}
+    \hline
+    & \vspace{-0.2cm} \autorreferenciacatalografica \\
+    \codigocutterstr & \quad {\begingroup\def\\{ }\@title\endgroup} / \nomecompletoautor; orientador \orientadorfichastr\ifthenelse{\equal{\coorientadorfichastr}{}}{}{; coorientador \coorientadorfichastr}. Brasília, \anonome. \\[0.2cm]
+    & \quad \totalpgsstr\ p. \\[0.6cm]
+    & \quad \tipodemonografianome \ (\titulacaostr\ em \areastr) Universidade de Brasília, \anonome.\\[0.6cm]
+    & \quad 1. \palavrachaveistr. %
+      \ifthenelse{\equal{\palavrachaveiistr}{}}{}{2. \palavrachaveiistr. }%
+      \ifthenelse{\equal{\palavrachaveiiistr}{}}{}{3. \palavrachaveiiistr. }%
+      \ifthenelse{\equal{\palavrachaveivstr}{}}{}{4. \palavrachaveivstr. }%
+      \ifthenelse{\equal{\palavrachavevstr}{}}{}{5. \palavrachavevstr. }%
+      \ifthenelse{\equal{\palavrachavevistr}{}}{}{6. \palavrachavevistr. }%
+      I. \orientadorfichainversostr, orient. %
+      \ifthenelse{\equal{\coorientadorfichastr}{}}{}{II. \coorientadorfichainversostr, co-orient. }%
+      \ifthenelse{\equal{\coorientadorfichastr}{}}{II. Título.}{III. Título.}\\
+  		\hline
+  	\end{tabular}
+
+    \vspace*{\fill}
+
+  	\begin{tabular}{p{15cm}}
+      {\large\bfseries REFERÊNCIA BIBLIOGRÁFICA}\\[0.3cm]
+      \autorreferenciabibliografica (\anonome)\ {\begingroup\def\\{ }\@title\endgroup}. %
+      \ifthenelse{\equal{\numpublicacaostr}{}}{}{Publicação \numpublicacaostr. }%
+      Departamento de Engenharia Civil e Ambiental, Universidade de Brasília, Brasília, DF, \totalpgsstr\ p.\\
+    \end{tabular}
+  	
+  	\vspace*{\fill}
+  	
+  	\begin{tabular}{p{15cm}}
+    {\large\bfseries CESSÃO DE DIREITOS}\\[0.3cm]
+    AUTOR: \nomecompletoautor \\ 
+    TÍTULO: {\begingroup\def\\{ }\@title\endgroup}. \\ 
+    GRAU: \graunome \quad\quad ANO: \anonome
+  	\end{tabular}    
+  	
+  	\vspace*{\fill}
+  	
+  	\begin{tabular}{p{15cm}}    
+    É concedida à Universidade de Brasília permissão para reproduzir cópias desta \MakeLowercase\tipodemonografianome\ de \titulacaostr\ e para emprestar ou vender tais cópias somente para propósitos acadêmicos e científicos. O autor se reserva a outros direitos de publicação e nenhuma parte desta \MakeLowercase\tipodemonografianome\ de \titulacaostr\ pode ser reproduzida sem a autorização por escrito do autor.
+  	\end{tabular}        
+  	
+  	\vspace*{\fill}
+
+  	\begin{tabular}{p{14cm}}
+  	  \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \\
+      \nomecompletoautor \\ 
+      \autoremailstr \\
+      \autorenderecostr
+  	\end{tabular}
+\clearpage
+}
+
+\newcommand{\fichacatalografica}{%
+  \ifthenelse{\equal{\codigocutterstr}{}}{\fichacatalograficappgt}{\fichacatalograficabce}%
 }
 
 % -------------------------------------------------------------------------

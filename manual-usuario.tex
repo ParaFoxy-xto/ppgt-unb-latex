@@ -1,0 +1,698 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+
+% Pacotes básicos 
+% encoding
+%--------------------------------------
+\usepackage{iftex} % Carrega o pacote que permite detectar qual motor TeX está em uso
+
+\iftutex % Verifica se a compilação está sendo feita por um motor Unicode (XeTeX ou LuaTeX)
+  \usepackage{fontspec} % Carrega o pacote para manipulação de fontes do sistema operacional
+  % Define "EB Garamond" como fonte principal, com números proporcionais e o estilo alternativo ss06
+  \setmainfont{EB Garamond}[Numbers={Proportional},RawFeature={+ss06}]
+\else % Caso a compilação esteja usando o motor tradicional (pdfTeX)
+  \usepackage[T1]{fontenc}      % Configura a codificação da fonte para o padrão europeu T1
+  \usepackage[utf8]{inputenc}       % Define a codificação de entrada como UTF-8 para conversão automática de acentos
+\fi
+%--------------------------------------
+% ----------------------------------------------------------
+% \usepackage{lmodern}			% Usa a fonte Latin Modern	
+\usepackage{Acorn}
+\usepackage{lettrine}
+
+% \setmainfont{QTCloisteredMonk}
+% \setmainfont{QTLondonScroll}
+% \setmainfont{QTHeidelbergType}
+% \usepackage{Typocaps}
+% \usepackage{ebgaramond}
+% \usepackage{libertine}
+
+\usepackage[dvipsnames]{xcolor}
+% \renewcommand{\LettrineFontHook}{\color{BrickRed}\Typocapsfamily{}}
+\renewcommand{\LettrineFontHook}{\color{BrickRed}\Acornfamily{}}
+\setcounter{DefaultLines}{4}
+
+% \newcommand*\initfamily{\usefont{U}{Acorn}{xl}{n}}
+
+% Hyphenation rules
+%--------------------------------------
+\usepackage{hyphenat}
+\hyphenation{mate-mática recu-perar}
+%--------------------------------------
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}		    	% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\graphicspath{ {./imagens/} }      % define diretório raiz para imagens, então é só colocar o nome do arquivo em \includegraphics{nomedoarquivo}
+\usepackage{microtype} 			% para melhorias de justificação
+\usepackage{ifthen}		    	% para montar condicionais
+\usepackage[brazil]{babel}		% para utilizar termos em português
+\usepackage[autostyle]{csquotes}    % fazer as aspas aparecerem corretamente
+% \MakeOuterQuote{"}
+% \usepackage[final]{pdfpages}    % para incluir páginas de arquivos PDF
+% \usepackage{lipsum}				% para geração de lorem ipsum
+\usepackage{float} 		        % Para a figura ficar na posição correta
+\usepackage{caption}            % configura legenda 
+    \captionsetup{font=small}	% tamanho da fonte 10pt
+\usepackage{footmisc}           % precisa ir antes de hyperref, senao referencias a rodapes quebram
+\usepackage{amsmath}
+\usepackage[
+  colorlinks=true,
+  linkcolor=Black,
+  % citecolor=NavyBlue,
+  urlcolor=NavyBlue,
+  breaklinks=true
+]{hyperref}
+
+
+% \usepackage{enotez}      % <-- instead of \usepackage{endnotes}
+% \let\footnote=\endnote
+
+% \makeatletter
+% \def\enoteheading{\section*{\notesname
+%   \@mkboth{\MakeUppercase{\notesname}}{\MakeUppercase{\notesname}}}%
+%   \mbox{}\par\vskip-2.3\baselineskip\noindent\rule{.5\textwidth}{0.4pt}\par\vskip\baselineskip}
+% \makeatother
+
+% \usepackage[
+% backend=biber,
+% style=numeric,
+% sorting=none                    % sort pela ordem de ocorrência
+% ]{biblatex}                     % usa o biblatex, ferramenta + moderna para a bibliografia
+%     \addbibresource{references.bib}     % puxa as entries de bibliografia desse arquivo
+
+
+% https://tex.stackexchange.com/questions/13756/quote-environment-with-reference-at-the-end-right
+\def\signed #1{{\leavevmode\unskip\nobreak\hfil\penalty50\hskip2em
+  \hbox{}\nobreak\hfil(#1)%
+  \parfillskip=0pt \finalhyphendemerits=0 \endgraf}}
+
+\newsavebox\mybox
+\newenvironment{aquote}[1]
+  {\savebox\mybox{#1}\begin{quote}}
+  {\signed{\usebox\mybox}\end{quote}}
+  
+% https://tex.stackexchange.com/a/74609
+\usepackage{fourier-orns}
+\newcommand{\ornamento}{
+\noindent
+    \parbox{\textwidth}{%
+        {\color{BrickRed}\raisebox{-2.1pt}[10pt][10pt]{\leafright} \hrulefill \raisebox{-2.1pt}[10pt][10pt]{~~~\decofourleft \decotwo\decofourright~~~} \hrulefill \raisebox{-2.1pt}[10pt][10pt]{ \leafleft}}
+    }%
+}
+
+\usepackage{tcolorbox}
+% Criação de um ambiente padrão para alertas e armadilhas comuns
+\newtcolorbox{atencao}[1][Ponto de Atenção]{
+  colback=red!5!white,      % Fundo levemente avermelhado
+  colframe=red!75!black,    % Borda vermelha escura
+  fonttitle=\bfseries,      % Título em negrito
+  title=#1                  % Permite mudar o título se necessário
+}
+
+% Criação de um ambiente padrão para notas e avisos informativos
+\newtcolorbox{nota}[1][Nota Informativa]{
+  colback=NavyBlue!5!white, % Fundo azul suave
+  colframe=NavyBlue!75!black, % Borda azul escuro
+  fonttitle=\bfseries,      % Título em negrito
+  title=#1                  % Permite mudar o título se necessário
+}
+
+\title{Manual do Template \LaTeX \ PPGT \\ Guia de Transição e Uso}
+\author{Samuel Seixas Martin}
+\date{\today}
+
+% first section starts at 0
+\renewcommand{\theenumi}{\Roman{enumi}}
+
+\begin{document}
+\maketitle
+\ornamento
+\tableofcontents
+\vspace{0.5cm}
+
+\section{Introdução: A Transição do Microsoft Word}
+
+\lettrine{O}{} objetivo primário deste \textit{template} é eliminar a dependência de editores visuais como o Microsoft Word. O Programa de Pós-Graduação em Transportes (PPGT) do Departamento de Engenharia Civil e Ambiental da Faculdade de Tecnologia (FT) da Universidade de Brasília (UnB) possui diretrizes tipográficas rigorosas que frequentemente sofrem desconfiguração acidental em processadores de texto convencionais. O \LaTeX \ retira do autor a carga mental de microgerenciar a formatação página por página, permitindo foco total na pesquisa, na matemática e na qualidade do texto.
+
+\subsection{Quando o Orientador Exigir Arquivo Word (.docx): A Conversão Direta}
+
+Um receio frequente entre novos pesquisadores é: \textit{``E se meu orientador ou coautor não usar \LaTeX\ e exigir o texto em formato Microsoft Word (.docx) para fazer anotações?''}.
+
+Existe um método nativo, simples e de altíssima fidelidade que preserva integralmente a diagramação do documento sem necessitar de conversores externos ou softwares pagos:
+
+\begin{enumerate}
+    \item Abra o aplicativo Microsoft Word no seu computador com a tela inicial vazia (isto é, com \textbf{nenhum documento aberto}).
+    \item Localize o arquivo \texttt{principal.pdf} compilado no seu gerenciador de arquivos.
+    \item \textbf{Arraste o arquivo PDF diretamente para o centro da janela principal do Word} e solte.
+    \item O Microsoft Word fará uma conversão automática e direta, reconstruindo parágrafos, tabelas, equações e títulos em um documento \texttt{.docx} editável com máxima fidelidade visual.
+\end{enumerate}
+
+Dessa forma, você pode manter seu fluxo de trabalho profissional e rigoroso no \LaTeX, gerando uma cópia em \texttt{.docx} apenas quando estritamente requisitado por terceiros.
+
+\newpage
+\section{Principais Dificuldades na Adaptação}
+
+A migração de um processador de texto visual para um sistema de preparação de documentos algorítmico impõe desafios iniciais notórios:
+
+\begin{itemize}
+    \item \textbf{Paradigma Visual vs. Lógico:} No Word, opera-se no modelo WYSIWYG (\textit{What You See Is What You Get}), onde a formatação é aplicada diretamente na tela. No \LaTeX, trabalha-se com estrutura semântica (declarando o que é um capítulo, uma citação ou uma equação), confiando ao motor tipográfico a responsabilidade pelo layout final. O autor precisa abrir mão da ilusão de ``controle manual'' em prol da consistência sistêmica.
+    \item \textbf{Curva de Aprendizado e Depuração de Erros:} A regra de que cada chave aberta \texttt{\{} precisa ter sua correspondente fechada \texttt{\}}, declarar ambientes estritos (\texttt{\textbackslash begin} e \texttt{\textbackslash end}) e compilar o código repetidamente exige uma postura metódica. Diferente do Word, onde erros tipográficos apenas sujam a página, no \LaTeX \ um erro de sintaxe pode interromper toda a compilação.
+    \item \textbf{Gestão de Elementos Flutuantes (Floats):} Tabelas, quadros e figuras não ficam ``presos'' exatamente na linha de código onde foram declarados. O algoritmo do \LaTeX \ calcula matematicamente o local ideal (topo, base da página ou página isolada) para não gerar espaços em branco ou quebrar o fluxo de leitura, o que muitas vezes frustra quem está acostumado a ``empurrar'' imagens no texto com a tecla Enter (isso é muito bom também, porque sabemos como é frustrante no Word tentar manter o layout manualmente, especialmente quando adicionamos mais texto).
+\end{itemize}
+
+\section{Estruturação Lógica: Capítulos e Seções}
+
+Uma das diferenças mais drásticas na transição do Word para o \LaTeX \ é o abandono da formatação visual em favor da estruturação semântica. No Word, o autor frequentemente seleciona o texto e aplica formatações manuais (negrito, tamanho de fonte) para simular um título. No \LaTeX, o usuário apenas declara a função lógica daquele bloco de texto, e o motor tipográfico consulta o arquivo de estilo para aplicar as normas do PPGT de forma padronizada.
+
+A hierarquia estrutural do documento é construída utilizando a seguinte cascata de comandos:
+
+\begin{itemize}
+    \item \textbf{Nível Primário (Capítulos):} Declarado via \texttt{\textbackslash chapter\{Título\}}. Este comando inicia automaticamente uma nova página e aplica a formatação primária (ex: \textbf{1 INTRODUÇÃO}).
+    \item \textbf{Nível Secundário (Seções ou Subcapítulos):} Declarado via \texttt{\textbackslash section\{Título\}}. Subdivide o capítulo recebendo o segundo nível de numeração (ex: \textbf{1.1 Objetivo}).
+    \item \textbf{Nível Terciário (Subseções):} Declarado via \texttt{\textbackslash subsection\{Título\}}. Desdobra a seção primária (ex: \textbf{1.1.2 Objetivos Específicos}).
+    \item \textbf{Nível Quaternário (Subsubseções):} Declarado via \texttt{\textbackslash subsubsection\{Título\}}. Representa a ramificação mais profunda recomendada no texto (ex: \textit{(a) Dominar o mundo}).
+\end{itemize}
+
+\textbf{Regras de Ouro da Estruturação:}
+\begin{enumerate}
+    \item Jamais digite os números manualmente (ex: \texttt{\textbackslash section\{1.1 Minha Seção\}}). O \LaTeX \ gerencia e atualiza toda a numeração dinamicamente; basta inserir o texto do título.
+    \item Nunca quebre a cadeia hierárquica. Não abra uma \texttt{\textbackslash subsection} sem antes ter declarado uma \texttt{\textbackslash section}.
+    \item Não digite os títulos inteiramente em CAIXA ALTA dentro do comando. Escreva normalmente (ex: \texttt{\textbackslash chapter\{Revisão Bibliográfica\}}). Se a norma exigir maiúsculas no documento final, o template converterá o texto automaticamente durante a compilação, mantendo o seu código limpo e preservando a capitalização correta para o sumário.
+    \item \textbf{Apêndices e Anexos:} Os arquivos já vêm prontos no template (\texttt{zz-apendices.tex} e \\ \texttt{zz-anexos.tex}). Se quiser colocar mais de um apêndice ou anexo, não precisa criar novos arquivos: basta adicionar mais um comando \texttt{\textbackslash chapter\{Título\}} e um rótulo \texttt{\textbackslash label} dentro deles. O \LaTeX \ gera as letras sequenciais (APÊNDICE B, ANEXO B, etc.) e atualiza o Sumário automaticamente.
+\end{enumerate}
+
+\section{Sintaxe Básica e Formatação Textual}
+
+Para os iniciantes na linguagem \LaTeX \, alguns comandos fundamentais substituem os botões tradicionais da interface gráfica:
+
+\begin{itemize}
+    \item \textbf{Comentários (\texttt{\%}):} Qualquer caractere inserido após o símbolo de porcentagem em uma linha é ignorado pelo compilador. É a ferramenta ideal para deixar anotações estruturais no código ou desativar trechos de texto temporariamente sem apagá-los.
+    
+    \begin{atencao}[O Terror do Símbolo de Porcentagem]
+    Embora o \texttt{\%} seja extremamente útil para deixar comentários no código, ele é a causa número um de frases ``desaparecidas'' para os iniciantes. 
+
+    Se você quiser escrever que \textit{``a taxa de acidentes cresceu 50\% neste trecho''} e esquecer de escapar o caractere (digitando apenas \texttt{50\%}), o LaTeX transformará todo o resto do seu parágrafo em um comentário invisível a partir daquele ponto. Sempre utilize a barra invertida para imprimir o símbolo textualmente: \texttt{50\textbackslash\%}.
+    \end{atencao}
+    
+    \item \textbf{Caracteres Reservados:} Similarmente ao caractere de porcentagem (\texttt{\%}), outros símbolos como o \textit{E comercial} (\texttt{\&}), cifrão (\texttt{\$}), \textit{underline} (\texttt{\_}) e \textit{hashtag} (\texttt{\#}) possuem funções matemáticas e estruturais no motor do \LaTeX. Se você digitá-los soltos no texto (ex: ``R\$ 100,00'' ou ``P\&D''), a compilação falhará. É obrigatório ``escapá-los'' com uma barra invertida antes: \texttt{\textbackslash\&}, \texttt{\textbackslash\$}, \texttt{\textbackslash\_}, \texttt{\textbackslash\#}.
+
+    \item \textbf{Itálico (\texttt{\textbackslash textit\{...\}}):} Inclina a fonte. Segundo as normas do PPGT, palavras em língua estrangeira à língua principal do texto devem obrigatoriamente ser escritas em itálico.
+    \item \textbf{Negrito (\texttt{\textbackslash textbf\{...\}}):} Aplica peso à fonte. 
+    
+    \begin{atencao}[Evitar negrito]
+    Atenção ao rigor do PPGT: o manual especifica que palavras que se desejam dar destaque devem ser escritas entre aspas duplas ou com as iniciais em maiúsculo, e não com o negrito, que é reservado estritamente para títulos de seções, numeração de ilustrações e elementos estruturais.
+    \end{atencao}
+
+    \newpage
+    \item \textbf{Listas de Itens e Numerações (\texttt{itemize} e \texttt{enumerate}):} O \LaTeX\ estrutura listas com alinhamento e recuo visual padronizados, dividindo-as em dois ambientes principais:
+    \begin{itemize}
+        \item \textbf{Listas Não Ordenadas (\texttt{itemize}):} Cria listas com marcadores (\textit{bullet points}). Envolve-se o bloco com \texttt{\textbackslash begin\{itemize\}} e \texttt{\textbackslash end\{itemize\}}, declarando cada item com \texttt{\textbackslash item}.
+        \item \textbf{Listas Numeradas (\texttt{enumerate}):} Cria sequências numeradas automaticamente (1, 2, 3...). O funcionamento lógico é idêntico, bastando envolver os itens com \\ \texttt{\textbackslash begin\{enumerate\}} e \texttt{\textbackslash end\{enumerate\}}.
+    \end{itemize}
+
+    \item \textbf{Aspas (Duplas e Simples):} O caractere de aspas retas do teclado (\verb|"|) não deve ser usado no \LaTeX, pois gera aspas verticais de máquina de escrever sem curvatura de abertura e fechamento:
+    \begin{itemize}
+        \item \textbf{Aspas Duplas (\texttt{``...''}):} Utilize duas crases consecutivas para abrir (\verb|``|) e dois apóstrofos simples para fechar (\verb|''|).
+        \item \textbf{Aspas Simples (\texttt{`...'}):} Utilize uma única crase para abrir (\verb|`|) e um apóstrofo simples para fechar (\verb|'|). O manual do PPGT prescreve o uso de aspas simples para citações contidas no interior de outra citação (citação de segunda mão).
+    \end{itemize}
+    \item \textbf{Parágrafos e Quebras de Linha:} O \LaTeX\ opera sob uma lógica estritamente semântica: uma quebra de linha simples (\texttt{Enter}) no código-fonte é interpretada apenas como um espaço entre palavras, permitindo organizar o código livremente sem afetar a mancha de texto final. Para iniciar um \textbf{novo parágrafo} com o recuo e espaçamento normativos do PPGT, basta \textbf{deixar uma linha em branco no código} (ou seja, pressionar \texttt{Enter} duas vezes).
+
+    \begin{atencao}[A Ilusão do Espaçamento e a Quebra Forçada]
+    Dois hábitos comuns herdados de processadores como o Word devem ser evitados:
+    \begin{itemize}
+        \item \textbf{1. Apertar Enter várias vezes para criar espaço:} No Word, se você apertar \texttt{Enter} dez vezes, criará um buraco enorme na página. No LaTeX, não importa se você deixou uma ou vinte linhas em branco no código; o compilador entenderá apenas que um novo parágrafo começou e aplicará exatamente o mesmo espaçamento padrão da norma. O motor tipográfico ignora espaços vazios redundantes.
+        \item \textbf{2. O uso indevido de \texttt{\textbackslash\textbackslash}:} Jamais use duas barras invertidas (\texttt{\textbackslash\textbackslash}) para separar parágrafos no texto corrido. O comando apenas corta a linha bruscamente sem gerar o espaçamento semântico de um parágrafo (reserve-o estritamente para tabelas, equações e quebras manuais de títulos longos).
+    \end{itemize}
+    Para manipular o espaçamento vertical de forma intencional e semântica, utilize os comandos adequados:
+    \begin{itemize}
+        \item \textbf{Espaço vertical pontual:} \texttt{\textbackslash vspace\{2cm\}} para afastar elementos específicos;
+        \item \textbf{Quebra de página:} \texttt{\textbackslash newpage} ou \texttt{\textbackslash clearpage} (lembrando que \texttt{\textbackslash chapter} já inicia uma nova página automaticamente);
+        \item \textbf{Mola elástica até a margem inferior (\texttt{\textbackslash vfill}):} consome todo o espaço residual da página, empurrando o conteúdo seguinte até a margem inferior (muito útil em capas, epígrafes e dedicatórias; diferentemente de \texttt{\textbackslash footnote\{...\}}, que insere notas explicativas de rodapé).
+    \end{itemize}
+    \end{atencao}
+
+    \item \textbf{Equações e Fórmulas Matemáticas (Numeradas, Não Numeradas e Referências):} O \LaTeX\ possui o mecanismo mais avançado do mundo para tipografia matemática, estruturado da seguinte forma:
+    \begin{itemize}
+        \item \textbf{Equações em Linha (\textit{Inline}):} Para expressões que fluem naturalmente no meio da frase, envolva-as com cifrões simples: \texttt{\$E = mc\textasciicircum 2\$} produz $E = mc^2$.
+        \item \textbf{Equações Destacadas de Linha Única (\texttt{equation}):} Para fórmulas individuais de uma só linha que serão discutidas e referenciadas, utilize o ambiente \texttt{\textbackslash begin\{equation\}} e \texttt{\textbackslash end\{equation\}}. A expressão é centralizada e recebe numeração sequencial automática à direita (ex.: (3.1)). \textbf{Atenção:} o ambiente \texttt{equation} não permite quebras de linha com \texttt{\textbackslash\textbackslash} nem alinhamento com \texttt{\&}.
+        \item \textbf{Fórmulas de Múltiplas Linhas (\texttt{align} vs. \texttt{split}):}
+        Para deduzir uma fórmula ao longo de várias etapas ou apresentar um sistema de equações:
+        \begin{itemize}
+            \item \textbf{Múltiplas linhas com numeração individual (\texttt{align}):} Permite quebrar linhas com \texttt{\textbackslash\textbackslash} e definir o ponto de alinhamento vertical com \texttt{\&} (geralmente antes do sinal de igual, ex.: \texttt{\&=}), atribuindo um número independente para \textbf{cada linha da fórmula};
+            \item \textbf{Múltiplas linhas com numeração única (\texttt{split}):} Se você tiver uma derivação de várias linhas alinhadas que deve receber apenas \textbf{um único número global}, aninhe o ambiente \texttt{split} dentro de \texttt{equation}:
+\begin{verbatim}
+\begin{equation}
+  \begin{split}
+    y &= a x^2 + b x + c \\
+      &= x(a x + b) + c
+  \end{split}
+  \label{eq:parabola}
+\end{equation}
+\end{verbatim}
+        \end{itemize}
+        \item \textbf{A Convenção do Asterisco (\texttt{*}) para Equações NÃO Numeradas (\texttt{equation*}, \texttt{align*} e \texttt{\textbackslash[ \textbackslash]}):} No \LaTeX, adicionar um asterisco (\texttt{*}) ao final do nome de um ambiente ou comando estrutural (como \texttt{equation*}, \texttt{align*} ou mesmo \texttt{\textbackslash section*}) é a convenção universal para \textbf{suprimir a numeração automática}, mantendo todo o restante da formatação e do alinhamento intactos:
+        \begin{itemize}
+            \item \textbf{Linha única sem número (\texttt{equation*} ou \texttt{\textbackslash[ \textbackslash]}):} Para deduções rápidas de uma só linha que não serão citadas depois, use \texttt{\textbackslash begin\{equation*\}}...\texttt{\textbackslash end\{equation*\}} ou o atalho equivalente \texttt{\textbackslash[ ... \textbackslash]};
+            \item \textbf{Múltiplas linhas sem número (\texttt{align*}):} Funciona de forma idêntica ao \texttt{align}, mas sem numerar nenhuma linha (ideal para cálculos intermediários). Caso queira omitir o número de apenas uma linha específica dentro de um \texttt{align} numerado normal, insira \texttt{\textbackslash nonumber} antes do \texttt{\textbackslash\textbackslash} daquela linha.
+        \end{itemize}
+        \item \textbf{Como Referenciar Equações no Texto:} Adicione sempre um marcador dentro da equação numerada usando \texttt{\textbackslash label\{eq:nomedaequacao\}}. No texto corrido, \textbf{jamais digite o número da equação à mão}; utilize \texttt{\textbackslash autoref\{eq:nomedaequacao\}}, que imprime o nome completo com maiúscula seguido do número (ex.: \texttt{aplicando a \\ \textbackslash autoref\{eq:modelo\}} gera \textit{aplicando a Equação (3.1)}) como um link clicável direto para a fórmula.
+    \end{itemize}
+    \item \textbf{O Desafio das Tabelas e Quadros:} A formatação nativa de tabelas no \LaTeX \ pode ser frustrante inicialmente. A recomendação de ouro é utilizar ferramentas visuais online, como o \href{https://www.tablesgenerator.com/}{TablesGenerator.com}. Você constrói sua tabela graficamente (ou cola do Excel) e o site gera o código \LaTeX \ pronto para ser copiado para o seu documento. Para inserir um \textbf{Quadro} (destinado a conteúdo textual ou conceitual), basta envolver a estrutura com \texttt{\textbackslash begin\{quadro\}} e \texttt{\textbackslash end\{quadro\}} (em vez de \texttt{table}); o template cuidará de numerá-lo separadamente e listá-lo na Lista de Quadros.
+
+    \item \textbf{Referências Cruzadas Inteligentes (\texttt{\textbackslash autoref}):} Jamais digite textualmente nomes e números como ``Figura 1'' ou ``Tabela 2''. O \LaTeX \ atualiza a numeração dinamicamente de acordo com a posição dos elementos. Adicione um \texttt{\textbackslash label\{nome-do-marcador\}} imediatamente após criar a legenda da sua figura ou tabela, e cite-a no texto exclusivamente com \\ \texttt{\textbackslash autoref\{nome-do-marcador\}}. O comando \texttt{\textbackslash autoref} identifica automaticamente a natureza do elemento e imprime o prefixo correto com a inicial maiúscula (ex: Figura 1, Tabela 2, Seção 3.1), transformando tudo em um link clicável e evitando inconsistências no texto.
+
+    \item \textbf{Links no PDF e o Padrão Monocromático do PPGT (\texttt{hyperref}):} As normas do PPGT e da Biblioteca Central (BCE/UnB) exigem sobriedade tipográfica e texto estritamente monocromático (\textbf{sem links coloridos}). Por isso, o arquivo oficial (\texttt{principal.tex}) já vem configurado com a opção \texttt{hidelinks} no comando \texttt{\textbackslash hypersetup}, mantendo os links 100\% clicáveis no PDF, mas sem caixas visuais ou cores. (Neste manual, mantemos links internos em preto e destacamos apenas URLs externas em azul para fins de consulta).
+    \item \textbf{Hifenização e Quebra de Palavras:} O motor moderno do \LaTeX \ (com os pacotes \texttt{babel} em português e codificação \texttt{T1}) separa silabicamente de forma automática quase 100\% das palavras da língua portuguesa com acentuação correta. Caso surja alguma palavra estrangeira em inglês, nome de software ou termo composto que quebre incorretamente na margem direita (ou cause aviso de \textit{Overfull \textbackslash hbox}), você dispõe de duas soluções:
+    \begin{itemize}
+        \item \textbf{Hífen discricionário no texto (\texttt{\textbackslash-}):} Insira \texttt{\textbackslash-} exatamente onde a palavra pode ser dividida (ex.: \texttt{feed\textbackslash-back} ou \texttt{bench\textbackslash-mark}). O \LaTeX \ só exibirá o hífen se a palavra realmente precisar ser quebrada no fim da linha.
+        \item \textbf{Arquivo global de hifenização (\texttt{formatacao/hifenizacao.tex}):} Para termos técnicos repetidos ao longo do trabalho, declare a regra uma única vez no arquivo \\ \texttt{formatacao/hifenizacao.tex} com o comando \texttt{\textbackslash hyphenation\{feed-back\}}. O compilador aplicará essa separação em todo o documento.
+    \end{itemize}
+\end{itemize}
+
+\section{Configuração Inicial do Documento Principal}
+
+Ao iniciar a redação da sua dissertação, o primeiro passo é preencher os metadados estruturais no preâmbulo do seu arquivo principal (geralmente \texttt{principal.tex}). O template foi arquitetado para receber essas informações essenciais uma única vez e distribuí-las automaticamente para a Capa, Folha de Rosto, Ficha Catalográfica e Folha de Aprovação.
+
+Localize e altere os seguintes comandos de declaração com os seus dados:
+
+\begin{itemize}
+    \item \textbf{Título do Trabalho:} Utilize \texttt{\textbackslash title\{Seu Título Aqui\}}. Se houver subtítulo, a norma exige que seja separado do título principal por dois pontos (:). \textbf{Aviso crítico de geometria:} O título \textbf{não deve ultrapassar 5 linhas} para não comprometer o alinhamento da caixa geométrica azul da capa (caso precise forçar quebras de linha manuais, utilize \texttt{\textbackslash\textbackslash}).
+    \item \textbf{Nome e Contato do Autor:} A lógica de partículas e Ficha Catalográfica exige que o nome seja dividido em \texttt{\textbackslash ultimosobrenomeautor\{...\}} e \texttt{\textbackslash prenomesautor\{...\}}. Preencha também \texttt{\textbackslash autoreemail\{...\}} e \texttt{\textbackslash autorendereco\{...\}}.
+    \item \textbf{Código Cutter da BCE:} Acesse \url{https://ficha.bce.unb.br/ficha/}, gere sua ficha catalográfica na Biblioteca Central (BCE/UnB) e preencha o código fornecido no comando \\ \texttt{\textbackslash codigocutter\{XXXXX\}}.
+    \item \textbf{Palavras-chave:} Declare os termos indexadores individualmente usando os comandos \\ \texttt{\textbackslash palavrachavei\{...\}} até \texttt{\textbackslash palavrachavevi\{...\}}.
+    \item \textbf{Orientador, Coorientador e Banca Examinadora:} Preencha os dados do orientador (nome direto em \texttt{\textbackslash orientadorficha\{...\}} para a folha de rosto, invertido em \\ \texttt{\textbackslash orientadorfichainverso\{Sobrenome, Nome\}} para a ficha catalográfica e formato completo da banca em \texttt{\textbackslash membrodabancai\{...\}}). Caso haja coorientador, basta descomentar o bloco de 4 linhas correspondente (ele é opcional e vem comentado por padrão). Os demais examinadores são configurados em \texttt{\textbackslash membrodabancaii} e \texttt{\textbackslash membrodabancaiii}.
+    \item \textbf{Data da Defesa:} O template possui um extrator automático. Preencha rigorosamente no formato \texttt{\textbackslash date\{AAAA-MM-DD\}} (ex: \texttt{2026-10-23} para o dia 23 de outubro de 2026), e o sistema separará dia, mês por extenso e ano de forma automática nas páginas iniciais.
+    \item \textbf{Dados Acadêmicos e Institucionais:} Defina o escopo do documento preenchendo os comandos \texttt{\textbackslash grau\{Mestre\}}, \texttt{\textbackslash area\{Transportes\}}, \texttt{\textbackslash siglaarea\{ENC\}}, \\ \texttt{\textbackslash tipodemonografia\{Dissertação\}} e \texttt{\textbackslash titulacao\{Mestrado\}}.
+    \item \textbf{Número da Publicação:} O campo \texttt{\textbackslash numpublicacao\{...\}} é opcional (fornecido pela secretaria após a defesa; deixe vazio se ainda não o tiver).
+    \item \textbf{Regras de Hifenização:} O comando \texttt{\textbackslash input\{formatacao/hifenizacao\}} inclui o arquivo \texttt{formatacao/hifenizacao.tex}, onde você pode adicionar regras de separação silábica para estrangeirismos e termos técnicos incomuns à língua portuguesa.
+    \item \textbf{Seleção de Idioma (Português vs. Inglês) e Resumo Estendido:} Por padrão, o documento é redigido em português (\texttt{\textbackslash selectlanguage\{brazilian\}}). Caso você vá redigir sua dissertação em inglês:
+    \begin{enumerate}
+        \item Comente a linha \texttt{\textbackslash selectlanguage\{brazilian\}} e descomente \\ \texttt{\textbackslash selectlanguage\{english\}} no preâmbulo do \texttt{principal.tex} (o template traduzirá títulos de capítulos, tabelas, figuras, apêndices e sumário automaticamente);
+        \item Descomente a linha \texttt{\textbackslash include\{capitulos-pretextuais/00-resumoestendido\}} na seção pré-textual (linha 172), que inclui o \textbf{Resumo Estendido em Língua Portuguesa} (2 a 5 páginas), obrigatório segundo a Resolução do CEPE/UnB para trabalhos em língua estrangeira.
+    \end{enumerate}
+\end{itemize}
+
+\newpage
+\section{Imagens, Citações e Nomenclaturas}
+
+O template conta com atalhos e pacotes configurados para otimizar o fluxo de trabalho e garantir aderência às normas sem esforço manual:
+
+\begin{itemize}
+    \item \textbf{Diretório de Imagens (\texttt{imagens/}):} A declaração \texttt{\textbackslash graphicspath\{\{imagens/\}\}} no preâmbulo define a pasta raiz para os arquivos gráficos. Como sistemas de controle de versão (Git) não salvam diretórios vazios, \textbf{crie manualmente uma pasta chamada \texttt{imagens}} na raiz do seu projeto (no gerenciador de arquivos do seu computador ou clicando no botão \textbf{New Folder} no painel esquerdo do Overleaf) antes de inserir suas figuras. Assim, basta usar o nome do arquivo no comando (ex: \texttt{\textbackslash includegraphics[width=0.8\textbackslash textwidth]\{foto.png\}}). 
+    
+    \begin{atencao}[Nomes de Arquivos de Imagem]
+    A mesma regra dos arquivos \texttt{.tex} se aplica rigorosamente aqui: jamais utilize espaços, acentos ou cedilha nos nomes das suas imagens. Um arquivo chamado \texttt{grafico fluxo.png} fará a compilação falhar silenciosamente. Renomeie sempre para formatos como \texttt{grafico-fluxo.png}.
+    \end{atencao}
+    
+    \item \textbf{Numeração Automática (O fim da neurose):} No Word, inserir uma nova figura no meio do capítulo gera a neurose de ter que caçar e renumerar manualmente todas as imagens e menções subsequentes. No \LaTeX, isso não existe. O compilador numera figuras, tabelas e quadros de forma autônoma. Basta adicionar um \texttt{\textbackslash label\{marcador\}} logo após a legenda e chamá-la no texto com \texttt{\textbackslash autoref\{marcador\}}.
+    
+    \item \textbf{Gestão Bibliográfica e Citações:} As suas referências não são redigidas manualmente no texto. Elas ficam armazenadas estruturalmente em um arquivo com extensão \texttt{.bib} codificado em UTF-8. Recomenda-se o uso de gerenciadores como Mendeley, Zotero ou a exportação do Google Acadêmico para popular esse arquivo. No texto, a formatação muda de acordo com a chamada:
+    \begin{itemize}
+        \item Use \texttt{\textbackslash citet\{chave\}} para citações \textbf{TEXTUAIS} (citação indireta integrada). O autor faz parte da frase e apenas o ano fica entre parênteses.\\ \textit{Exemplo no código:} Segundo \texttt{\textbackslash citet\{davis2004\}}, os acidentes...\\ \textit{Resultado no PDF:} Segundo Davis (2004), os acidentes...
+        \item Use \texttt{\textbackslash citep\{chave\}} para citações com \textbf{PARÊNTESES} (no fim da afirmação). O autor e o ano ficam isolados entre parênteses no final da ideia.\\ \textit{Exemplo no código:} ... na modelagem de acidentes \texttt{\textbackslash citep\{davis2004\}}.\\ \textit{Resultado no PDF:} ... na modelagem de acidentes (DAVIS, 2004).
+    \end{itemize}
+
+    \item \textbf{Siglas e Símbolos:} Para gerar as listas pré-textuais, declare os termos ao longo do texto usando o comando \texttt{\textbackslash nomenclature\{<símbolo ou sigla>\}\{<descrição>\}}. O template oferece os atalhos \texttt{\textbackslash simbolo} e \texttt{\textbackslash sigla}. Fique tranquilo: o motor do \LaTeX \ cuidará de organizar todas as entradas em estrita ordem alfabética de forma autônoma durante a compilação.
+
+    \begin{atencao}[Localização Automática do Arquivo .bib e Como Alterar]
+    O arquivo de estilo \texttt{formatacao/ppgt-unb-format.sty} detecta e inclui automaticamente o seu arquivo de referências na seguinte ordem de busca prioritária:
+    \begin{enumerate}
+        \item \texttt{bibliografia/referencias.bib} (local padrão recomendado para manter a raiz limpa);
+        \item \texttt{referencias.bib} (na raiz do projeto, mantido por compatibilidade).
+    \end{enumerate}
+
+    \textbf{Como alterar o nome ou usar múltiplos arquivos \texttt{.bib}:}\\
+    Graças ao motor moderno \textbf{BibLaTeX + Biber}, você tem total flexibilidade:
+    \begin{itemize}
+        \item Se o seu arquivo tiver outro nome (ex.: \texttt{minhas\_referencias.bib}), basta adicionar no preâmbulo do seu \texttt{principal.tex} a instrução:
+\begin{verbatim}
+\addbibresource{bibliografia/minhas_referencias.bib}
+\end{verbatim}
+        \item Você pode inclusive dividir suas referências em arquivos temáticos (por exemplo, \texttt{artigos.bib} e \texttt{livros.bib}) adicionando múltiplas linhas \texttt{\textbackslash addbibresource\{...\}}. O Biber unificará todas as bases e construirá a lista final em estrita ordem alfabética automaticamente.
+    \end{itemize}
+
+    \textbf{Começando sua bibliografia do zero (base limpa):}\\
+    As referências que acompanham o arquivo padrão \texttt{bibliografia/referencias.bib} são apenas exemplos didáticos incluídos para demonstrar a formatação da norma do PPGT. Quando for escrever a sua dissertação real, \textbf{você pode apagar todo o conteúdo daquele arquivo} e colar diretamente as referências exportadas do seu gerenciador (Zotero, Mendeley, etc.). Apenas lembre-se de remover ou substituir as citações de teste usadas no texto dos capítulos para não gerar avisos de chaves não encontradas.
+    \end{atencao}
+    
+\end{itemize}
+
+\section{Onde Redigir a Dissertação: Arquivo Principal vs. Capítulos}
+
+Uma das principais dúvidas de quem está iniciando no \LaTeX\ ou migrando de trabalhos menores é: \textit{``Onde eu devo digitar o texto da minha dissertação?''}.
+
+\subsection{A Superação do Paradigma do Arquivo Único}
+
+Na maioria dos tutoriais básicos de \LaTeX, bem como na redação de artigos curtos para conferências, relatórios de estágio ou trabalhos de disciplinas (geralmente estruturados com a classe \\ \texttt{\textbackslash documentclass\{article\}}), os usuários são apresentados quase que exclusivamente ao \textbf{paradigma de arquivo único}. Nesse modelo:
+\begin{itemize}
+    \item Existe apenas um único arquivo \texttt{.tex} isolado (por exemplo, \texttt{artigo.tex});
+    \item O autor declara o preâmbulo com pacotes, abre o ambiente com \texttt{\textbackslash begin\{document\}} e digita todo o texto corrido do início ao fim até o \texttt{\textbackslash end\{document\}}.
+\end{itemize}
+
+Para documentos breves de 5 a 15 páginas, o paradigma de arquivo único é perfeitamente funcional. No entanto, quando entramos na escala de uma \textbf{Dissertação de Mestrado ou Tese de Doutorado}, trabalhos que facilmente atingem 100 páginas, com dezenas de tabelas, figuras, centenas de equações matemáticas e ampla bibliografia, a tentativa de concentrar tudo em um único arquivo conduz a um colapso de produtividade:
+\begin{itemize}
+    \item \textbf{Carga Cognitiva e Perda de Foco:} Ter que navegar e rolar uma barra de rolagem de mais de 10.000 linhas de código para encontrar o parágrafo da metodologia que você precisa revisar gera cansaço mental e dispersão.
+    \item \textbf{Degradação de Desempenho no Editor:} Editores de código como o VS Code e plataformas na nuvem como o Overleaf sofrem lentidão perceptível (travamentos no autocompletar de comandos e atraso no cursor) ao manipular arquivos textuais excessivamente volumosos.
+    \item \textbf{Depuração Penosa de Erros de Sintaxe:} Um erro pontual de digitação (como uma chave \texttt{\{} esquecida aberta ou um símbolo de porcentagem \texttt{\%} desatento) dentro de um arquivo monolítico de milhares de linhas transforma a depuração em um pesadelo investigativo.
+    \item \textbf{Conflitos Inviáveis de Colaboração (Git e Overleaf):} Caso seu orientador ou coautor faça anotações na introdução enquanto você trabalha nos resultados, manter todo o texto no mesmo arquivo causará conflitos de mesclagem (\textit{merge conflicts}) constantes e difíceis de solucionar.
+\end{itemize}
+
+Por esses motivos, documentos acadêmicos de grande porte no \LaTeX\ utilizam rigorosamente uma \textbf{arquitetura modular}.
+
+\subsection{A Divisão Estrita de Responsabilidades}
+
+O projeto foi meticulosamente dividido para que cada arquivo tenha uma responsabilidade única e bem definida. Compreender essa divisão é essencial para manter seu trabalho saudável:
+
+\begin{enumerate}
+    \item \textbf{O Arquivo Principal (\texttt{principal.tex}) — O Maestro / Orquestrador:}
+    \begin{itemize}
+        \item Atua estritamente como a espinha dorsal e orquestrador de todo o documento;
+        \item Contém a declaração da classe do documento (\texttt{\textbackslash documentclass[12pt, openright, twoside, a4paper]\{report\}}), o carregamento do pacote de regras do PPGT \\ (\texttt{formatacao/ppgt-unb-format.sty}) e as variáveis institucionais (título, autor, orientador, banca examinadora, data da defesa e metadados da Ficha Catalográfica);
+        \item Inicia o ambiente principal (\texttt{\textbackslash begin\{document\}}), renderiza as capas, os termos formais e gera automaticamente as listas pré-textuais (Sumário, Tabelas, Figuras, Símbolos e Quadros);
+        \item \textbf{O que você NÃO deve fazer:} \textbf{Jamais escreva os parágrafos da sua dissertação no \texttt{principal.tex}.} O arquivo principal não contém o texto corrido da sua pesquisa; ele apenas ``chama'' os capítulos na sequência desejada através dos comandos \texttt{\textbackslash include\{...\}}.
+    \end{itemize}
+
+    \item \textbf{A Pasta de Capítulos (\texttt{capitulos/}) — Onde a Dissertação é Realmente Escrita:}
+    \begin{itemize}
+        \item \textbf{É exclusivamente aqui que você redige o conteúdo da sua pesquisa.}
+        \item Cada capítulo do seu trabalho é um arquivo autônomo e isolado:
+        \begin{itemize}
+            \item \texttt{capitulo1-introducao.tex}: Contextualização, delimitação do problema, hipóteses e objetivos;
+            \item \texttt{capitulo2-revisao.tex}: Revisão da literatura e fundamentação teórica;
+            \item \texttt{capitulo3-materiais-metodos.tex}: Metodologia, coleta de dados, formulações e modelos matemáticos;
+            \item \texttt{capitulo4-resultados-analise.tex}: Experimentos, gráficos, quadros, tabelas e discussão dos dados;
+            \item \texttt{capitulo5-conclusao.tex}: Conclusões gerais e recomendações para trabalhos futuros;
+            \item \texttt{zz-apendices.tex} e \texttt{zz-anexos.tex}: Materiais complementares e autorizações.
+        \end{itemize}
+        \item \textbf{Anatomia dos Arquivos de Capítulos:} Repare com atenção que os arquivos dentro de \texttt{capitulos/} \textbf{não possuem preâmbulo, não possuem comando \texttt{\textbackslash documentclass} e não possuem \texttt{\textbackslash begin\{document\}} nem \texttt{\textbackslash end\{document\}}}. Eles começam diretamente com o comando de nível de capítulo (ex: \texttt{\textbackslash chapter\{INTRODUÇÃO\}}) e seguem direto com o texto corrido, seções (\texttt{\textbackslash section}), subseções (\texttt{\textbackslash subsection}), equações e figuras.
+    \end{itemize}
+
+    \item \textbf{A Pasta Pré-Textual (\texttt{capitulos-pretextuais/}):}
+    \begin{itemize}
+        \item Isola os textos personalizáveis que precedem a introdução: \texttt{00-declaracao\_iag.tex} (declaração obrigatória de uso de Inteligência Artificial Generativa), \\ \texttt{00-dedicatoria.tex}, \texttt{00-agradecimentos.tex}, \texttt{00-resumo.tex}, \\ \texttt{00-abstract.tex} e \texttt{00-resumoestendido.tex} (resumo de 2 a 5 páginas em português exigido quando a dissertação é redigida em inglês).
+    \end{itemize}
+\end{enumerate}
+
+\begin{atencao}[Regra de Ouro: Onde Escrever e Onde Não Escrever]
+Ao abrir o projeto todos os dias para redigir sua pesquisa, lembre-se:
+
+\begin{itemize}
+    \item \textbf{NÃO escreva no \texttt{principal.tex}.} Ele é apenas o maestro que orquestra a montagem do PDF.
+    \item \textbf{ESCREVA nos arquivos da pasta \texttt{capitulos/}.} É lá que sua introdução, fundamentação, metodologia, resultados e conclusões tomam forma de maneira organizada e limpa.
+\end{itemize}
+\end{atencao}
+
+\newpage
+\subsection{Mapeamento Completo da Estrutura de Arquivos}
+
+Para manter o código organizado e facilitar a manutenção, o texto da dissertação não é escrito diretamente no arquivo principal. O repositório está organizado de forma modular:
+
+\begin{itemize}
+    \item \texttt{principal.tex}: Arquivo principal (template para sua dissertação/tese);
+    \item \texttt{manual-usuario.pdf}: Manual completo do usuário e guia de transição Word $\rightarrow$ \LaTeX;
+    \item \texttt{Makefile}: Automação de compilação (\texttt{make}) e limpeza (\texttt{make clean}) via terminal;
+    \item \texttt{.latexmkrc}: Configuração multiplataforma do \texttt{latexmk} para compilação automática de listas (\texttt{makeindex}/\texttt{nomencl});
+    \item \texttt{formatacao/}: Estilos, tipografia e diretrizes visuais:
+    \begin{itemize}
+        \item \texttt{ppgt-unb-format.sty}: Pacote mestre de formatação oficial do PPGT;
+        \item \texttt{hifenizacao.tex}: Regras manuais de separação silábica e termos técnicos;
+        \item \texttt{logotipos/}: Logomarcas oficiais da UnB em PDF vetorial.
+    \end{itemize}
+    \item \texttt{capitulos-pretextuais/}: Elementos pré-textuais da dissertação:
+    \begin{itemize}
+        \item \texttt{00-declaracao\_iag.tex}: Declaração obrigatória de uso de ferramentas de IAG;
+        \item \texttt{00-dedicatoria.tex}: Dedicatória (opcional);
+        \item \texttt{00-agradecimentos.tex}: Agradecimentos (opcional);
+        \item \texttt{00-resumo.tex}: Resumo em língua portuguesa e palavras-chave;
+        \item \texttt{00-abstract.tex}: Abstract em língua inglesa e keywords;
+        \item \texttt{00-resumoestendido.tex}: Resumo estendido em português (obrigatório caso o trabalho seja escrito em inglês).
+    \end{itemize}
+    \item \texttt{capitulos/}: Conteúdo dos capítulos da sua dissertação/tese (\texttt{capitulo1-introducao.tex} até \\ \texttt{capitulo5-conclusao.tex}, além de \texttt{zz-apendices.tex} e \texttt{zz-anexos.tex});
+    \item \texttt{bibliografia/referencias.bib}: Banco de dados de referências no formato BibLaTeX;
+    \item \texttt{imagens/}: Diretório reservado para figuras e gráficos (\textbf{crie esta pasta na raiz do projeto} quando for inserir imagens).
+\end{itemize}
+
+\subsection{Como Adicionar, Renomear ou Reordenar Capítulos}
+
+No meio do arquivo \texttt{principal.tex}, você encontrará o bloco responsável por unir os capítulos textuais:
+
+\begin{verbatim}
+  \include{capitulos/capitulo1-introducao}
+  \include{capitulos/capitulo2-revisao}
+  \include{capitulos/capitulo3-materiais-metodos}
+  \include{capitulos/capitulo4-resultados-analise}
+  \include{capitulos/capitulo5-conclusao}
+\end{verbatim}
+
+Se você precisar alterar o nome de um capítulo, ou adicionar um capítulo inteiramente novo à sua dissertação, siga estes dois passos:
+
+\begin{enumerate}
+    \item Crie o novo arquivo (ou renomeie o existente) diretamente dentro da pasta \texttt{capitulos/}. 
+    
+    \begin{atencao}
+    Jamais utilize espaços, acentos ou caracteres especiais nos nomes dos arquivos (ex: prefira \texttt{capitulo6-discussao.tex} em vez de \texttt{capítulo 6 - discussão.tex}).
+    \end{atencao}
+    
+    \item Atualize o bloco de comandos \texttt{\textbackslash include\{...\}} no \texttt{principal.tex} para refletir o nome exato do novo arquivo, inserindo-o na ordem lógica desejada.
+\end{enumerate}
+
+\subsection{Compilação Seletiva Ultra-Rápida (\texttt{\textbackslash includeonly})}
+
+Conforme sua dissertação for crescendo em volume, o comando \texttt{\textbackslash include} permite acelerar a compilação gerando apenas o capítulo em que você está trabalhando naquele momento, sem perder a numeração de páginas ou referências do restante do documento.
+
+Para o passo a passo completo, exemplos práticos e a explicação detalhada de como os arquivos auxiliares (\texttt{.aux}) mantêm a integridade do trabalho, consulte o \textbf{\hyperref[apendice:includeonly]{Apêndice C: Compilação Seletiva Ultra-Rápida (\texttt{\textbackslash includeonly})}}.
+
+\subsection{Resumo ou Epígrafe do Capítulo (\texttt{\textbackslash resumodocapitulo})}
+
+É possível na redação acadêmica incluir uma breve síntese introdutória (ou epígrafe) logo após o título do capítulo, antes do primeiro parágrafo. Para isso, o template disponibiliza o comando:
+
+{\small
+\begin{verbatim}
+\resumodocapitulo{Breve síntese ou contexto dos tópicos abordados neste capítulo.}
+\end{verbatim}
+}
+
+Esse comando posiciona o texto alinhado à direita em formato itálico com largura proporcional de 50\% da página, com espaçamento vertical ajustado. Vale ressaltar que o manual normativo do PPGT não prevê resumo no início de capítulos (trata-se de um recurso opcional mantido por compatibilidade com a FT/UnB). Por essa razão, o comando vem comentado por padrão no arquivo \texttt{capitulos/capitulo1-introducao.tex}, podendo ser ativado caso o seu orientador aprove essa formatação.
+
+\section{Ambientes de Compilação: Onde escrever e compilar seu código}
+
+Assim como o Word precisa do aplicativo instalado no computador para abrir arquivos \texttt{.docx}, o código \LaTeX \ precisa de um ``motor'' (compilador) e de uma interface (editor) para ler seus arquivos \texttt{.tex} e gerar o PDF final. Existem duas abordagens principais para montar o seu ambiente de trabalho:
+
+\subsection{A Rota da Nuvem: Overleaf}
+
+Para a esmagadora maioria dos iniciantes, o \textbf{Overleaf} (\url{https://www.overleaf.com/}) é o caminho com menor atrito. Trata-se de uma plataforma em nuvem colaborativa que processa tudo nos servidores remotos, sem exigir instalação local (embora sujeita a limites de tempo de compilação nas versões gratuitas).
+
+\subsubsection{Passo a Passo para Carregar o Projeto (.zip) no Overleaf}
+
+\begin{enumerate}
+    \item \textbf{Obter o arquivo .zip:} Baixe o pacote compactado \texttt{.zip} contendo todos os arquivos e pastas do template do PPGT.
+    \item \textbf{Acessar o Overleaf:} Acesse \url{https://www.overleaf.com/} e faça login em sua conta (ou registre-se gratuitamente).
+    \item \textbf{Carregar o Projeto:} No painel inicial (\textit{Dashboard}), clique no botão \textbf{New Project} (Novo Projeto) $\rightarrow$ \textbf{Upload Project} (Carregar Projeto).
+    \item \textbf{Arrastar o arquivo:} Arraste e solte o arquivo \texttt{.zip} na janela do navegador (o Overleaf descompactará toda a árvore de diretórios automaticamente).
+    \item \textbf{Verificar Configurações do Menu:} Clique no botão \textbf{Menu} no canto superior esquerdo e confirme:
+    \begin{itemize}
+        \item \textbf{Compiler:} \texttt{pdfLaTeX};
+        \item \textbf{TeX Live version:} \texttt{2026} (ou a mais recente);
+        \item \textbf{Main document:} \texttt{principal.tex}.
+    \end{itemize}
+    \item \textbf{Compilar:} Abra o arquivo \texttt{principal.tex} e pressione o atalho \texttt{Ctrl + Enter} (ou clique no botão verde \textbf{Recompile}). O PDF da sua dissertação será renderizado no painel à direita.
+    \item \textbf{Edição Modular e Pasta de Imagens:} Edite seus dados em \texttt{principal.tex} e redija os capítulos dentro da pasta \texttt{capitulos/}. Quando for adicionar figuras ou gráficos, \textbf{crie a pasta \texttt{imagens}} na raiz do projeto clicando no ícone \textbf{New Folder} no painel lateral esquerdo do Overleaf e carregue seus arquivos de imagem dentro dela.
+\end{enumerate}
+
+\begin{atencao}[Atenção aos arquivos auxiliares no Overleaf]
+Se desejar limpar a árvore de arquivos no Overleaf, você pode apagar o arquivo \texttt{Makefile} (que é utilizado apenas em terminais locais de Linux/macOS). \textbf{Contudo, jamais apague o arquivo \texttt{.latexmkrc}}, pois o Overleaf o utiliza internamente para processar e gerar a Lista de Símbolos, Nomenclatura e Siglas (\texttt{nomencl}) de forma automática.
+\end{atencao}
+
+\subsection{A Rota Local: Windows, Linux, macOS e IDEs}
+
+Para pesquisadores que preferem trabalhar \textit{offline}, precisam compilar documentos imensos mais rapidamente ou desejam usar o controle de versão do GitHub de forma nativa, é necessário preparar o ambiente local com uma distribuição \LaTeX \ e um editor de código.
+
+\subsubsection{Distribuição \LaTeX \ por Sistema Operacional}
+
+\begin{itemize}
+    \item \textbf{No Windows:}
+    \begin{itemize}
+        \item \textbf{O Motor Tipográfico (MiKTeX):} Baixe e instale o MiKTeX (\url{http://miktex.org}), a distribuição \LaTeX \ padrão para Windows com instalação automática de pacotes sob demanda (\textit{on-the-fly}).
+        \item \textbf{A Dependência Oculta (Strawberry Perl):} O \LaTeX \ depende de scripts externos para gerenciar compilações contínuas (\texttt{latexmk}). No Windows, instale o \textbf{Strawberry Perl} (\url{https://strawberryperl.com/}) para evitar que a compilação via \texttt{latexmk} trave.
+    \end{itemize}
+    \item \textbf{No Linux:} Instale a distribuição completa do TeX Live via gerenciador de pacotes do seu terminal:
+    \begin{itemize}
+        \item \textbf{Debian / Ubuntu / Mint:} \texttt{sudo apt-get install texlive-full}
+        \item \textbf{Fedora / RHEL:} \texttt{sudo dnf install texlive-scheme-full}
+        \item \textbf{Arch Linux:} \texttt{sudo pacman -S texlive-meta}
+    \end{itemize}
+    \item \textbf{No macOS:} Baixe e instale a distribuição completa \textbf{MacTeX} (\url{https://tug.org/mactex/}).
+\end{itemize}
+
+\subsubsection{O Editor de Código (IDE)}
+
+Você precisa de um programa desenhado para escrever código confortavelmente (qualquer editor compatível com codificação UTF-8):
+\begin{itemize}
+    \item \textbf{Visual Studio Code (Recomendado):} Disponível em \url{https://code.visualstudio.com/}. Instalando a extensão oficial \textbf{LaTeX Workshop}, você transforma o VS Code em uma estação de escrita acadêmica leve e moderna, com autocompletar de comandos, realce de sintaxe e pré-visualização sincronizada do PDF.
+    \item \textbf{TeXstudio:} Disponível em \url{http://www.texstudio.org}. É uma alternativa dedicada e pronta para uso, com visualizador de PDF integrado.
+\end{itemize}
+
+\subsubsection{Opções de Compilação Local}
+
+\begin{itemize}
+    \item \textbf{Opção A --- Pelo Editor (VS Code / TeXstudio):} Basta abrir o arquivo \texttt{principal.tex} e acionar o comando padrão de compilação do seu editor. O arquivo \texttt{.latexmkrc} na raiz cuidará da compilação de bibliografia, índices e siglas automaticamente.
+    
+    \item \textbf{Opção B --- Pelo Terminal com \texttt{latexmk}:}
+\begin{verbatim}
+latexmk -pdf principal.tex
+\end{verbatim}
+
+    \item \textbf{Opção C --- Via \texttt{Makefile} (Linux / macOS):}
+\begin{verbatim}
+make        # Compila principal.tex e gera principal.pdf
+make clean  # Limpa arquivos temporários e auxiliares
+\end{verbatim}
+
+    \item \textbf{Opção D --- Compilação Manual Sequencial (100\% sem Perl no Windows):} Veja o bloco detalhado mais abaixo.
+\end{itemize}
+
+\begin{atencao}[Regra de Ouro no VS Code: Clicar no Documento antes de Compilar]
+Ao utilizar o \textbf{Visual Studio Code} com a extensão \textbf{LaTeX Workshop}, há um detalhe operacional fundamental que confunde muitos iniciantes: \textbf{o cursor do teclado/mouse precisa estar ativo dentro do documento \texttt{.tex}} antes de acionar a compilação (seja pelo atalho \texttt{Ctrl+Alt+B}, pelo botão de \textit{Build LaTeX project} na aba lateral do LaTeX ou no menu da barra de status).
+
+Se o foco da janela estiver fora do editor de texto, por exemplo, com o cursor dentro do terminal integrado do VS Code, na árvore de pastas do explorador, no painel de saída (\textit{Output}) ou em um arquivo não-\LaTeX \ (como uma aba de PDF ou arquivo de configurações), a extensão não consegue identificar em qual projeto você está trabalhando e \textbf{o documento simplesmente não compila} (ou acusa que não encontrou o arquivo raiz). Se você clicar para compilar e o processo não iniciar, a solução é simples: \textbf{clique com o mouse dentro de qualquer linha de texto do seu arquivo \texttt{principal.tex} e tente novamente}.
+\end{atencao}
+
+\begin{atencao}[Bloqueio de Arquivo no Windows (Adobe Acrobat Reader)]
+Caso vá compilar localmente via terminal ou VS Code e o compilador acusar o erro:
+\begin{verbatim}
+! I can't write on file 'principal.pdf'.
+\end{verbatim}
+certifique-se de \textbf{fechar a aba do PDF no Adobe Acrobat Reader}. No Windows, o Acrobat bloqueia o arquivo exclusivamente para leitura/gravação enquanto ele estiver aberto na tela.
+
+No visualizador integrado do VS Code (\textit{LaTeX Workshop}) ou em navegadores web (Edge, Chrome, Firefox), esse bloqueio não ocorre e o PDF é atualizado dinamicamente a cada nova compilação.
+\end{atencao}
+
+\begin{atencao}[E se o Perl não funcionar ou o \texttt{latexmk} der erro?]
+O utilitário \texttt{latexmk} é, por natureza, um script escrito na linguagem Perl. Se o seu computador não tiver o interpretador Perl instalado (ou se o Windows acusar que \textit{``'perl' não é reconhecido como um comando interno''}), o \texttt{latexmk} não conseguirá rodar. Para resolver isso sem estresse, existem duas rotas:
+
+\begin{enumerate}
+    \item \textbf{Rota 1: Instalar o Strawberry Perl (Recomendado):} Acesse \url{https://strawberryperl.com/}, baixe o instalador padrão para Windows e reinicie seu terminal ou VS Code. O comando \texttt{latexmk} passará a funcionar de forma totalmente transparente e automática.
+    \item \textbf{Rota 2: Compilação Manual Direta (100\% Independente de Perl):} Os programas principais de diagramação do MiKTeX (\texttt{pdflatex.exe}, \texttt{biber.exe} e \texttt{makeindex.exe}) são binários nativos de Windows e \textbf{não necessitam de Perl}. Você pode executar a compilação completa rodando os seguintes comandos no terminal:
+\begin{verbatim}
+pdflatex -interaction=nonstopmode principal.tex
+biber principal
+makeindex principal.nlo -s nomencl.ist -o principal.nls
+pdflatex -interaction=nonstopmode principal.tex
+pdflatex -interaction=nonstopmode principal.tex
+\end{verbatim}
+    Dica prática: você pode colar essas cinco linhas em um arquivo de texto chamado \texttt{compilar.bat} na raiz da sua dissertação; assim, basta dar um duplo clique nele para recompilar todo o trabalho sem precisar de Perl.
+\end{enumerate}
+\end{atencao}
+
+\section{Tópicos Avançados: Controle de Versão com GitHub}
+
+Para quem está acostumado exclusivamente com o Microsoft Word, o ciclo de vida de um documento costuma terminar em uma pasta caótica cheia de arquivos nomeados como \textit{dissertacao\_final.docx}, \textit{dissertacao\_final\_revisada.docx}, e \textit{dissertacao\_final\_AGORAVAI.docx}. Além disso, o recurso de ``Controlar Alterações'' (Track Changes) do Word pode tornar o texto visualmente poluído e confuso quando há múltiplas revisões do orientador.
+
+Como o \LaTeX \ baseia-se em arquivos de texto puro (arquivos \texttt{.tex}), ele abre as portas para ferramentas profissionais de engenharia de software, sendo o \textbf{Git} (e a plataforma \textbf{GitHub}) a mais famosa delas. 
+
+Em termos simples, o GitHub atua como uma ``máquina do tempo'' e um diário de bordo superpoderoso para a sua dissertação:
+
+\begin{itemize}
+    \item \textbf{O Fim das Cópias Múltiplas:} Você trabalha em um único arquivo (ex: \texttt{principal.tex}). O Git salva o histórico das versões nos bastidores, invisível para você no dia a dia, mantendo sua pasta de trabalho completamente limpa.
+    \item \textbf{Fotografias do Progresso (Commits):} Em vez de apenas apertar ``Salvar'', no Git você faz um \textit{commit} — que é como tirar uma fotografia exata de como seu documento estava naquele segundo, acompanhada de um bilhete explicando o que mudou (ex: \textit{``Adicionada a tabela de resultados no capítulo 3''}). 
+    \item \textbf{Controle de Alterações Cirúrgico:} Se você apagou um parágrafo importante há três meses e precisa dele de volta, o GitHub permite revisitar qualquer ``fotografia'' do passado. Ele mostra exatamente qual linha foi adicionada (em verde) e qual foi apagada (em vermelho), sem poluir a leitura do seu documento atual.
+    \item \textbf{Segurança contra Desastres:} O GitHub hospeda o histórico do seu trabalho na nuvem. Se o seu computador quebrar ou for roubado, todo o seu texto, imagens e bibliografias estão seguros e podem ser baixados em outro computador em segundos.
+\end{itemize}
+
+Embora exija o aprendizado de alguns conceitos novos (como \textit{commit}, \textit{push} e \textit{pull}), usar o GitHub transforma a ansiedade de perder dados em uma tranquilidade absoluta, permitindo que você escreva e reescreva sua pesquisa com total liberdade e rastreabilidade.
+
+\section{Apêndice A: Comportamento das Nomenclaturas e Siglas}
+
+A geração das listas de siglas e símbolos costuma ser um ponto de grande frustração na reta final da escrita de uma dissertação. No fluxo tradicional, o pesquisador anota manualmente cada nova sigla em um arquivo separado e depois luta para colocá-las em estrita ordem alfabética, revisando se não esqueceu nenhuma.
+
+No template do PPGT, esse processo é inteiramente abstraído. O comportamento das nomenclaturas segue uma lógica declarativa e descentralizada:
+
+\begin{itemize}
+    \item \textbf{Declaração Contextual:} Você não precisa manter uma lista separada. Quando utilizar uma sigla pela primeira vez no meio de qualquer capítulo, declare-a imediatamente usando o comando \texttt{\textbackslash sigla\{IBGE\}\{Instituto Brasileiro de Geografia e Estatística\}}. 
+    \item \textbf{Ordenação Alfabética Autônoma:} Não se preocupe com a ordem em que as siglas ou símbolos aparecem no seu texto. Durante o processo de compilação, o motor do \LaTeX \ varre todos os capítulos, coleta cada comando \texttt{\textbackslash sigla} ou \texttt{\textbackslash simbolo} declarado, remove duplicatas automaticamente e processa a lista pré-textual em rigorosa ordem alfabética.
+    \item \textbf{Diferenciação Semântica:} Mantenha a organização lógica do seu código utilizando \\ \texttt{\textbackslash sigla\{...\}\{...\}} para instituições e acrônimos, e \texttt{\textbackslash simbolo\{...\}\{...\}} para variáveis matemáticas e grandezas físicas (ex: \texttt{\textbackslash simbolo\{\$v\_m\$\}\{Velocidade média\}}). O sistema separará e construirá a Lista de Abreviaturas e Siglas e a Lista de Símbolos nas páginas corretas.
+\end{itemize}
+
+\begin{atencao}[A Compilação das Listas]
+Para que a ordenação alfabética seja gerada corretamente, ferramentas auxiliares como o \textit{MakeIndex} entram em ação nos bastidores. Se você estiver usando o Overleaf, isso ocorre de forma invisível. Caso compile localmente, lembre-se de que pode ser necessário compilar o documento duas vezes para que a lista reflita as últimas siglas adicionadas.
+\end{atencao}
+
+\newpage
+\section{Apêndice B: Por que não utilizar o pacote \texttt{abntex2}?}
+
+Uma das primeiras inclinações ao modernizar um documento acadêmico brasileiro é importar o pacote \texttt{abntex2} para gerenciar a formatação. Neste projeto, essa prática foi terminantemente descartada por razões arquiteturais e normativas:
+
+\begin{itemize}
+    \item \textbf{Divergência Normativa Explícita:} O manual de referências do programa é taxativo ao afirmar que estas normas não seguem o padrão definido pela Associação Brasileira de Normas Técnicas (ABNT). A simples inclusão do \texttt{abntex2} envenenaria o documento com padrões estruturais proibidos pela secretaria do programa, que exige formatações singulares como a ausência de ponto final após o ano e recuo de 1,25 cm nas referências.
+    \item \textbf{Legado e Controle de Código:} Mesmo se adotássemos o \texttt{abntex2}, teríamos que modificar profundamente o seu comportamento padrão para forçar o enquadramento nas regras do PPGT. Alterar o núcleo de um pacote externo é tecnicamente custoso e extremamente frágil, pois qualquer atualização futura do \texttt{abntex2} poderia sobrescrever nossas customizações e quebrar a formatação da noite para o dia. Manter nossa própria camada de estilo \\ (\texttt{formatacao/ppgt-unb-format.sty} com BibLaTeX e Biber) isola o documento dessas instabilidades e garante controle total sobre regras críticas.
+\end{itemize}
+
+\section{Apêndice C: Compilação Seletiva Ultra-Rápida (\texttt{\textbackslash includeonly})}
+\label{apendice:includeonly}
+
+Uma das propriedades mais poderosas da divisão modular via comando \texttt{\textbackslash include} (em vez do comando simples \texttt{\textbackslash input}) é o suporte nativo à \textbf{compilação seletiva} através do comando \texttt{\textbackslash includeonly}.
+
+Conforme a sua dissertação ou tese for crescendo em volume — atingindo dezenas ou centenas de páginas com tabelas, ilustrações em alta resolução e centenas de citações bibliográficas —, a compilação completa de todo o documento pode demandar alguns segundos. Para ter uma experiência de escrita fluida, ágil e instantânea enquanto você estiver trabalhando na redação ou revisão de um capítulo específico, o \LaTeX\ oferece o mecanismo nativo do \texttt{\textbackslash includeonly}.
+
+\subsection{Como Ativar a Compilação Seletiva}
+
+No preâmbulo do seu arquivo \texttt{principal.tex} (isto é, em qualquer linha antes do comando \texttt{\textbackslash begin\{document\}}), adicione a instrução informando o caminho do capítulo que você deseja compilar:
+
+\begin{verbatim}
+\includeonly{capitulos/capitulo3-materiais-metodos}
+\end{verbatim}
+
+Ao acionar a compilação no seu editor (VS Code, TeXstudio ou Overleaf), o compilador processará e gerará o arquivo PDF contendo \textbf{exclusivamente as páginas daquele capítulo específico}, concluindo a compilação em 1 a 2 segundos.
+
+\subsection{Por que a Numeração e as Referências Não Quebram? (A Lógica dos Arquivos \texttt{.aux})}
+
+Um receio comum ao compilar apenas um capítulo isolado é a possibilidade de a numeração de páginas, figuras, tabelas e citações ficar errada (como se o capítulo começasse na página 1). No \LaTeX, isso \textbf{não acontece}:
+
+\begin{itemize}
+    \item Ao utilizar o comando \texttt{\textbackslash include\{capitulos/...\}}, o \LaTeX\ gera nos bastidores um arquivo auxiliar individual (\texttt{.aux}) para cada capítulo do projeto (por exemplo, \texttt{capitulo1-introducao.aux}, \texttt{capitulo2-revisao.aux}, etc.);
+    \item Quando o comando \texttt{\textbackslash includeonly\{capitulos/capitulo3-materiais-metodos\}} está ativo, o compilador pula a renderização visual dos capítulos 1 e 2, mas \textbf{lê os arquivos \texttt{.aux} pré-compilados desses capítulos anteriores};
+    \item Com isso, o motor do \LaTeX\ preserva com exatidão matemática:
+    \begin{itemize}
+        \item O número exato da última página do capítulo anterior (iniciando o Capítulo 3 na página correta);
+        \item As numerações sequenciais de equações, tabelas e figuras anteriores;
+        \item Todas as referências cruzadas (\texttt{\textbackslash autoref}) e citações bibliográficas (\texttt{\textbackslash citet} e \texttt{\textbackslash citep}) já mapeadas no trabalho.
+    \end{itemize}
+\end{itemize}
+
+O resultado é um PDF enxuto e ultrarrápido de gerar, com toda a fidelidade matemática e integridade da sua dissertação intactas.
+
+\subsection{Compilando Múltiplos Capítulos em Conjunto}
+
+Caso você queira compilar mais de um capítulo simultaneamente (por exemplo, a metodologia e os resultados para analisar o encadeamento dos tópicos), basta listar os caminhos separados por vírgula (podendo quebrá-los em linhas para evitar que o código ultrapasse a margem da página):
+
+\begin{verbatim}
+\includeonly{
+  capitulos/capitulo3-materiais-metodos,
+  capitulos/capitulo4-resultados-analise
+}
+\end{verbatim}
+
+\subsection{Como Voltar à Compilação Completa da Dissertação}
+
+Quando você terminar a sessão de escrita do dia ou quiser gerar o documento completo para envio ao orientador ou depósito na secretaria, você não precisa apagar a linha: basta desativá-la inserindo o caractere de comentário \texttt{\%} no início:
+
+\begin{verbatim}
+%\includeonly{capitulos/capitulo3-materiais-metodos}
+\end{verbatim}
+
+Ao recompilar, o \LaTeX\ voltará a processar integralmente todos os elementos pré-textuais, capítulos, apêndices e a lista final de referências bibliográficas.
+
+\section{Autoria, Histórico e Licença}
+
+\begin{itemize}
+    \item \textbf{Autor original da base FT-UnB:} \href{https://lara.unb.br/~gaborges/}{Prof. D.Sc. Geovany Araújo Borges (UnB)}.
+    \item \textbf{Colaboradores históricos:} Nathalie Pinheiro, André Calmon, Renan Utida, \href{https://github.com/manoelcampos}{Manoel Campos da Silva Filho} e Gabriel Amaro Baxto.
+    \item \textbf{Adequação às Normas PPGT, Migração para Biber e Documentação (2026):} \href{https://github.com/zaymuel}{Samuel Seixas Martin}.
+\end{itemize}
+
+\subsection{Licença}
+Este trabalho está licenciado sob a licença \textbf{Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)}. É permitido copiar, redistribuir, remixar, transformar e criar a partir deste material em qualquer suporte ou formato, exclusivamente para \textbf{fins não comerciais}, desde que seja atribuído o devido crédito ao(s) autor(es) original(is) e indicado se foram feitas alterações. Consulte os termos completos em: \url{https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br}.
+
+
+\end{document}

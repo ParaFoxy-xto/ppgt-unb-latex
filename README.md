@@ -3,7 +3,7 @@
 Modelo $\LaTeX$ oficial e atualizado para elaboração de dissertações de mestrado e teses de doutorado do [Programa de Pós-Graduação em Transportes (PPGT)](http://www.ppgt.unb.br) do Departamento de Engenharia Civil e Ambiental da [Faculdade de Tecnologia (FT)](http://ft.unb.br) da [Universidade de Brasília (UnB)](http://unb.br).
 
 > [!NOTE]
-> **Nota Informativa**: Este `README.md` é uma versão simplificada do [Manual do Usuário (`manual-usuario-v5.pdf`)](manual-usuario-v5.pdf), reunindo de forma direta e prática as principais orientações de configuração e uso do modelo. Para explicações aprofundadas, justificativas de arquitetura e um guia passo a passo completo, consulte o manual.
+> **Nota Informativa**: Este `README.md` é uma versão simplificada do [Manual do Usuário (`manual-usuario.tex`)](manual-usuario.tex), reunindo de forma direta e prática as principais orientações de configuração e uso do modelo. Para explicações aprofundadas, justificativas de arquitetura e um guia passo a passo completo, consulte o manual ou o documento compilado `manual-usuario.pdf`.
 
 ---
 
@@ -15,7 +15,8 @@ Este modelo foi adaptado e customizado a partir do template da FT/UnB para atend
 - **Hierarquia tipográfica**: 14pt para capítulos e 12pt para seções/subseções.
 - **Espaçamento e Parágrafos**: Espaçamento entre linhas de 1,5, sem recuo na primeira linha e com 18pt de espaçamento entre parágrafos.
 - **Lista de Quadros**: Suporte nativo ao elemento `Quadro` (distinto de Tabelas) com geração de `LISTA DE QUADROS` pré-textual.
-- **Elementos Pré-textuais completos**: Declaração de uso de ferramentas de Inteligência Artificial Generativa (IAG), Folha de Aprovação no padrão PPGT, Ficha Catalográfica no formato do modelo PPGT e Termo de Cessão de Direitos.
+- **Elementos Pré-textuais completos**: Declaração de uso de ferramentas de Inteligência Artificial Generativa (IAG), Folha de Aprovação no padrão PPGT, Ficha Catalográfica no formato do modelo PPGT (ou no da BCE, com o código Cutter) e Termo de Cessão de Direitos.
+- **Formatação igual ao modelo `.docx` oficial do PPGT (19/08/2026)**: legendas em 12pt centralizadas, espaçamento 1,5 do Word, títulos, sumário, folha de rosto, folha de aprovação e ficha catalográfica; 12pt entre as referências, como pedem as normas de redação.
 - **Bibliografia e Citações**: Gerenciamento moderno via **BibLaTeX + Biber** com estilo Autor-Data compatível com as diretrizes do PPGT (unificação por `&`, *et al.* em itálico, `v. X (Y)` e paginação `p.`).
 
 > [!IMPORTANT]
@@ -117,7 +118,7 @@ O repositório está organizado de forma modular para manter a raiz limpa:
 
 ```text
 ├── principal.tex                  # Arquivo principal (boilerplate limpo da sua dissertação)
-├── manual-usuario-v5.pdf          # Manual completo do usuário e guia de transição Word -> LaTeX
+├── manual-usuario.tex             # Manual completo do usuário e guia de transição Word -> LaTeX
 ├── Makefile                       # Automação de compilação e limpeza via terminal
 ├── .latexmkrc                     # Configuração multiplataforma do latexmk (makeindex/nomencl)
 ├── formatacao/                    # Estilos, tipografia e diretrizes visuais
@@ -189,7 +190,7 @@ No preâmbulo de `principal.tex`, preencha as variáveis institucionais:
 - **Idioma do Trabalho (Português vs. Inglês)**:  
   Por padrão, o template está em português (`\selectlanguage{brazilian}`). Caso vá redigir sua pesquisa em inglês:
   1. Comente `\selectlanguage{brazilian}` e descomente `\selectlanguage{english}` no preâmbulo de `principal.tex` (o template traduzirá títulos de capítulos, tabelas, figuras e sumário automaticamente);
-  2. Descomente `\include{capitulos-pretextuais/00-resumoestendido}` na seção pré-textual (logo após o Abstract), que é uma seção obrigatória pela Resolução CEPE/UnB para dissertações em inglês.
+  2. Descomente `\include{capitulos-pretextuais/00-resumoestendido}` na seção pré-textual (linha 172), que é uma seção obrigatória pela Resolução CEPE/UnB para dissertações em inglês.
 - **Título do Trabalho**: `\title{Seu Título Aqui}`.  
   *Aviso crítico:* O título **não deve ultrapassar 5 linhas** para não comprometer a caixa geométrica da capa.
 - **Autor e Partículas**:
@@ -199,9 +200,10 @@ No preâmbulo de `principal.tex`, preencha as variáveis institucionais:
   \prenomesautor{Nome e Outros Sobrenomes}
   ```
 
+- **Ficha Catalográfica**: com `\codigocutter{}` vazio (padrão), a ficha sai no formato do modelo `.docx` do PPGT. Para a versão final, acesse [https://ficha.bce.unb.br/ficha/](https://ficha.bce.unb.br/ficha/), gere sua ficha na BCE e preencha o código fornecido (ex.: `\codigocutter{XXXXX}`); a ficha passa ao formato da BCE.
 - **Data da Defesa**: Preencha estritamente no formato `\date{AAAA-MM-DD}` (ex: `\date{2026-10-23}`). O template extrai o dia, mês por extenso e ano automaticamente.
 - **Orientador e Coorientador**:
-  - `\orientadorficha{Nome}`
+  - `\orientadorficha{Nome}` e `\orientadorfichainverso{Sobrenome, Nome}`
   - O bloco de coorientador é opcional e vem comentado por padrão; descomente apenas se houver coorientador.
 
 ---
@@ -216,15 +218,15 @@ O template adota o sistema **Autor-Data** configurado em conformidade com as exi
   *Exemplo:* `...conforme a literatura \citep{davis2004}.` $\rightarrow$ *...conforme a literatura (DAVIS, 2004).*
 - **Base Limpa**: Todas as referências em `bibliografia/referencias.bib` são exemplos didáticos. Você pode apagar seu conteúdo e colar suas próprias referências exportadas do Zotero, Mendeley ou Google Acadêmico.
 
-Para mais informações, consulte o guia completo no arquivo `manual-usuario-v5.pdf` ou o arquivo `bibliografia/referencias.bib`.
+Para mais informações, consulte o guia completo no arquivo `manual-usuario.tex` ou o arquivo `bibliografia/referencias.bib`.
 
 ---
 
 ## 9. Autoria
 
 - **Autor original da base FT-UnB**: [Prof. D.Sc. Geovany Araújo Borges (UnB)](https://lara.unb.br/~gaborges/).
-- **Adaptação do modelo para o PPGT e adequação ao Modelo Oficial de Dissertação/Tese**: [Gabriel Amaro Baxto](https://github.com/ParaFoxy-xto).
-- **Migração para Biber e Documentação (2026)**: [Samuel Seixas Martin](https://github.com/zaymuel).
+- **Adaptação do modelo para o PPGT e adequação ao Modelo Oficial de Dissertação/Tese (.docx)**: [Gabriel Amaro Baxto](https://github.com/ParaFoxy-xto).
+- **Adequação às Normas PPGT, Migração para Biber e Documentação (2026)**: [Samuel Seixas Martin](https://github.com/zaymuel).
 - **Colaboradores históricos do modelo FT-UnB**: Nathalie Pinheiro, André Calmon, Renan Utida, [Manoel Campos da Silva Filho](https://github.com/manoelcampos).
 
 ## 10. Licença e Direitos de Uso

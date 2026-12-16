@@ -1,0 +1,6 @@
+"templates em outros formatos/**" export-ignore
+normas/** export-ignore
+comparativo.tex export-ignore
+capitulos-comparativo/** export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
